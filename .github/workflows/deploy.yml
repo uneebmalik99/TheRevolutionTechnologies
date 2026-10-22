@@ -1,4 +1,4 @@
-name: Deploy Next.js App to InterServer via FTPS
+name: Deploy Next.js App to InterServer via SSH
 
 on:
   push:
@@ -12,6 +12,8 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout repository
@@ -25,26 +27,27 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      - name: Validate InterServer destination
-        env:
-          SERVER_DIR: ${{ secrets.INTERSERVER_FTP_SERVER_DIR }}
-        run: |
-          if [[ "$SERVER_DIR" != */trt/ || "$SERVER_DIR" == *..* ]]; then
-            echo "Set INTERSERVER_FTP_SERVER_DIR to the FTP path of the TRT directory, ending in /trt/."
-            exit 1
-          fi
-
       - name: Build Next.js app for InterServer
         run: npm run build:interserver
 
-      - name: Deploy to InterServer via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@4.3.0
-        with:
-          server: ${{ secrets.INTERSERVER_FTP_HOST }}
-          username: ${{ secrets.INTERSERVER_FTP_USERNAME }}
-          password: ${{ secrets.INTERSERVER_FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          local-dir: ./out/
-          server-dir: ${{ secrets.INTERSERVER_FTP_SERVER_DIR }}
-          log-level: standard
+      - name: Deploy to InterServer via SSH
+        env:
+          SSH_HOST: ${{ secrets.INTERSERVER_SSH_HOST }}
+          SSH_USER: ${{ secrets.INTERSERVER_SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.INTERSERVER_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.INTERSERVER_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${SSH_HOST:?Set INTERSERVER_SSH_HOST}"
+          : "${SSH_USER:?Set INTERSERVER_SSH_USER}"
+          : "${SSH_PRIVATE_KEY:?Set INTERSERVER_SSH_PRIVATE_KEY}"
+          : "${SSH_KNOWN_HOSTS:?Set INTERSERVER_SSH_KNOWN_HOSTS}"
+          test -f out/index.html
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/interserver_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          trap 'rm -f ~/.ssh/interserver_key' EXIT
+          rsync -rz --chmod=D755,F644 \
+            -e "ssh -p 22 -i $HOME/.ssh/interserver_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20" \
+            ./out/ "${SSH_USER}@${SSH_HOST}:/var/www/trt-staging/"

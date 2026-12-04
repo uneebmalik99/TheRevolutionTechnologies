@@ -4,6 +4,8 @@ import Icon from '../../components/Icon.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import SectionHead from '../../components/SectionHead.astro';
+import Illustration from '../../components/Illustration.astro';
+import { pillarContent } from '../../data/pillar-content';
 import { pillars, countItems, totalServices, catalogue, anchor, process } from '../../data/services';
 ---
 <Base title="Services" description={`Development, customer support, social media marketing and SEO, automation, e-commerce, lead generation and back-office services: ${totalServices} services from The Revolution Technologies.`}>
@@ -13,12 +15,13 @@ import { pillars, countItems, totalServices, catalogue, anchor, process } from '
       <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {pillars.map((p) => (
           <li data-reveal>
-            <a href={`/services/${p.slug}/`} class="card card-hover group flex h-full flex-col p-7">
-              <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={p.icon} class="h-6 w-6" /></span>
-              <h2 class="font-display text-xl font-bold">{p.title}</h2>
-              <p class="mt-1 text-sm font-semibold text-navy-700">{p.headline}</p>
-              <p class="mt-3 flex-1 leading-relaxed">{p.intro}</p>
-              <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-900">{countItems(p)} services <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+            <a href={`/services/${p.slug}/`} class="card card-hover spot group relative flex h-full flex-col overflow-hidden p-7">
+              <Illustration art={pillarContent[p.slug].art} class="pointer-events-none absolute -bottom-8 -right-10 w-56 opacity-[0.18] transition duration-500 group-hover:scale-105 group-hover:opacity-35" />
+              <span class="relative mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={p.icon} class="h-6 w-6" /></span>
+              <h2 class="relative font-display text-xl font-bold">{p.title}</h2>
+              <p class="relative mt-1 text-sm font-semibold text-navy-700">{p.headline}</p>
+              <p class="relative mt-3 flex-1 leading-relaxed">{p.intro}</p>
+              <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-900">{countItems(p)} services <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
             </a>
           </li>
         ))}

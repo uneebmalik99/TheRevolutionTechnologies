@@ -1,0 +1,21 @@
+---
+// Muted looping preview. Loads and plays only while visible; stays a still poster for reduced motion.
+interface Props { src: string; poster: string; class?: string; ratio?: string }
+const { src, poster, class: cls = '', ratio = '4 / 3' } = Astro.props;
+---
+<video class:list={['lazy-video object-cover', cls]} data-src={src} poster={poster} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture style={`aspect-ratio:${ratio}`}></video>
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) {
+          if (!v.src) v.src = v.dataset.src!;
+          v.play().catch(() => {});
+        } else v.pause();
+      }
+    }, { threshold: 0.35 });
+    document.querySelectorAll<HTMLVideoElement>('video.lazy-video').forEach((v) => io.observe(v));
+  }
+</script>

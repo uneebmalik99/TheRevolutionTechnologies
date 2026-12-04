@@ -77,6 +77,19 @@ const org = {
         els.forEach((el) => io.observe(el));
       } else els.forEach((el) => el.classList.add('is-in'));
 
+      // Safety net: anything at or above the viewport bottom is revealed, so jumping to an anchor and scrolling back up never leaves hidden blocks.
+      if (!reduce) {
+        let ticking = false;
+        const sweep = () => { ticking = false; document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)').forEach((el) => { if (!el.hidden && el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add('is-in'); }); };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+      }
+
+      // Pointer spotlight on cards.
+      document.querySelectorAll<HTMLElement>('.spot, [data-spot]').forEach((el) => {
+        el.classList.add('spot');
+        el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`); });
+      });
+
       // Count-up for hero statistics such as "150+".
       document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
         const m = /^(\d+)(.*)$/.exec(el.dataset.count || '');

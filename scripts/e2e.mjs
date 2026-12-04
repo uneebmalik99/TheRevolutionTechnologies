@@ -96,6 +96,17 @@ for (const r of ['/', '/services/', '/services/automation/', '/portfolio/', '/co
   const n = await p.evaluate(() => document.querySelectorAll('[data-reveal]').length);
   ok(hidden === 0 && n > 5, `reveal ${r}: ${n} animated elements, ${hidden} never revealed`);
 }
+// Jump straight to the bottom and back: skipped blocks must still appear
+for (const r of ['/', '/services/development/']) {
+  await p.goto(BASE + r);
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await p.waitForTimeout(300);
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 900) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } });
+  await p.waitForTimeout(900);
+  const hid = await p.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter((e) => !e.hidden && !e.classList.contains('is-in')).length);
+  ok(hid === 0, `fast scroll ${r}: ${hid} blocks stayed hidden`);
+}
 await p.goto(BASE + '/'); await p.waitForTimeout(1500);
 ok((await p.locator('[data-count]').first().innerText()) === '150+', 'stat count-up ends on the real value');
 await p.screenshot({ path: '/tmp/shot-home.png' });

@@ -1,33 +1,44 @@
 import type { ImageMetadata } from 'astro';
-import americanShipping from '../assets/work/american-shipping.png';
-import olfat from '../assets/work/olfat-shipping.png';
-import envoy2 from '../assets/work/envoy-2.png';
-import envoy3 from '../assets/work/envoy-3.png';
-import envoy1 from '../assets/work/envoy-1b.png';
+import americanShipping from '../assets/work/american-shipping.webp';
+import olfat from '../assets/work/olfat-shipping.webp';
+import envoyLuxury from '../assets/work/envoy-luxury.webp';
+import envoyDashboard from '../assets/work/envoy-dashboard.webp';
+import gigaaa from '../assets/work/gigaaa.webp';
+import playdateA from '../assets/work/playdate-a.webp';
+import playdateB from '../assets/work/playdate-b.webp';
+import strongWomen from '../assets/work/strong-women.webp';
 import mesob from '../assets/partners/mesob.jpg';
 import afg from '../assets/partners/afg.webp';
 import line3 from '../assets/partners/3line.webp';
 
-/** Source: the company's portfolio document (4 Dec 2026). Admin/login portals are intentionally not linked. */
+/** Source: the company's portfolio document and media folder (4 Dec 2026). Admin/login portals are intentionally not linked. */
 export const platforms = ['Web', 'iOS', 'Android'] as const;
 export type Platform = (typeof platforms)[number];
 
+export interface Video { src: string; poster: string }
 export interface Project {
   slug: string; title: string; platforms: Platform[];
   links: { label: string; href: string }[];
-  description?: string; image?: ImageMetadata; imageAlt?: string; logo?: boolean;
+  description?: string; image?: ImageMetadata; imageAlt?: string; logo?: boolean; video?: Video;
 }
 
 const web = (href: string, label = 'Visit website') => ({ label, href });
 const ios = (href: string) => ({ label: 'App Store', href });
 const droid = (href: string) => ({ label: 'Google Play', href });
+const vid = (n: string): Video => ({ src: `/media/${n}.mp4`, poster: `/media/${n}.jpg` });
 
 export const projects: Project[] = [
   { slug: 'envoy-hotel', title: 'Envoy Hotel', platforms: ['Web'], links: [web('https://envoyhotel.com/')],
-    description: 'A hotel booking and management platform.', image: envoy2, imageAlt: 'Envoy Hotel booking screen' },
-  { slug: 'meksova', title: 'Meksova', platforms: ['Web'], links: [web('https://meksova.com/')], description: 'A finance business platform with a customer portal.' },
+    description: 'A hotel booking and management platform.', image: envoyLuxury, imageAlt: 'Envoy Hotel dashboard shown on a laptop and phone', video: vid('envoy-hotel') },
+  { slug: 'meksova', title: 'Meksova', platforms: ['Web'], links: [web('https://meksova.com/')], description: 'A finance business platform with a customer portal.', video: vid('meksova') },
   { slug: 'mesob-store', title: 'Mesob Store', platforms: ['Web', 'iOS'], links: [web('https://mesobstore.com/'), ios('https://apps.apple.com/us/app/mesob-store/id1617565954')],
-    description: 'An e-commerce platform with a companion iOS app.', image: mesob, imageAlt: 'Mesob Store logo', logo: true },
+    description: 'An e-commerce platform with a companion iOS app.', image: mesob, imageAlt: 'Mesob Store logo', logo: true, video: vid('mesob-store') },
+  { slug: 'gigaaa', title: 'GIGAAA AI Personal Assistant', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/gigaaa-ai-personal-assistant/id1166854619')],
+    description: 'An AI personal assistant app.', image: gigaaa, imageAlt: 'GIGAAA AI assistant workspace on a laptop and phone', video: vid('gigaaa-ai') },
+  { slug: 'playdate', title: 'Playdate: Single Parent Dating', platforms: ['iOS', 'Android'], links: [ios('https://apps.apple.com/gb/app/playdate-single-parent-dating/id1543519091'), droid('https://play.google.com/store/apps/details?id=com.playdatedatingapp')],
+    image: playdateA, imageAlt: 'Playdate app screens on phones' },
+  { slug: 'strong-women-project', title: 'The Strong Women Project', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/the-strong-women-project/id6781627275')],
+    image: strongWomen, imageAlt: 'The Strong Women Project app screens' },
   { slug: 'nxt-flight', title: 'NXT Flight', platforms: ['Web'], links: [web('https://nxtflight.com/')], description: 'A travel and flight services platform.' },
   { slug: 'afg-shipping', title: 'AFG Shipping', platforms: ['Web', 'iOS'], links: [web('http://afgshipping.com/'), ios('https://apps.apple.com/in/app/afg-shipping/id6748060033')],
     description: 'A shipping and logistics solution on web and iOS.', image: afg, imageAlt: 'AFG Global Shipping logo', logo: true },
@@ -37,14 +48,11 @@ export const projects: Project[] = [
   { slug: 'nrz-pakistan', title: 'NRZ Pakistan', platforms: ['Web'], links: [web('https://nrzpk.com/')] },
   { slug: 'mayfair-uk-immigration', title: 'Mayfair UK Immigration', platforms: ['Web'], links: [web('https://mayfairukimmigration.co.uk/')], description: 'An immigration and consultancy website.' },
   { slug: 'kreenex', title: 'Kreenex', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/kreenex/id1528197105')] },
-  { slug: 'strong-women-project', title: 'The Strong Women Project', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/the-strong-women-project/id6781627275')] },
-  { slug: 'playdate', title: 'Playdate: Single Parent Dating', platforms: ['iOS', 'Android'], links: [ios('https://apps.apple.com/gb/app/playdate-single-parent-dating/id1543519091'), droid('https://play.google.com/store/apps/details?id=com.playdatedatingapp')] },
   { slug: 'culture-forward', title: 'Culture Forward', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/culture-forward/id6478055792')] },
   { slug: 'itp', title: 'ITP', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/itp/id1378157057')] },
   { slug: 'olfat-export', title: 'Olfat Export', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/olfat-export/id6738284927')],
     description: 'Shipping management app with integrated payment processing and route optimization.', image: olfat, imageAlt: 'Olfat mobile app screens' },
   { slug: 'nextup-sports-ai', title: 'NextUp Sports AI', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/nextup-sports-ai/id6612027434')] },
-  { slug: 'gigaaa', title: 'GIGAAA AI Personal Assistant', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/gigaaa-ai-personal-assistant/id1166854619')], description: 'An AI personal assistant app.' },
   { slug: 'galaxy-shipping', title: 'Galaxy Shipping', platforms: ['Android'], links: [droid('https://play.google.com/store/apps/details?id=com.galaxyshipping.app')] },
   { slug: 'american-shipping-and-towing', title: 'American Shipping & Towing', platforms: ['Android'], links: [droid('https://play.google.com/store/apps/details?id=com.americanshippingandtowing')],
     description: 'Mobile solution for logistics management with real-time tracking and automated workflows.', image: americanShipping, imageAlt: 'American Shipping and Towing mobile app screens' },
@@ -56,10 +64,10 @@ export const featured = {
   description: 'A hotel management platform that unifies booking systems, guest services and property operations, with AI-powered insights for personalised service.',
   highlights: ['Streamlined booking and check-in', 'Real-time room availability and inventory management', 'Personalised guest experiences powered by AI insights'],
   href: 'https://envoyhotel.com/',
+  video: vid('envoy-hotel'),
   images: [
-    { src: envoy1, alt: 'Envoy Hotel room search and booking screen' },
-    { src: envoy2, alt: 'Envoy Hotel booking flow' },
-    { src: envoy3, alt: 'Envoy Hotel management view' },
+    { src: envoyLuxury, alt: 'Envoy Hotel dashboard shown on a laptop and phone' },
+    { src: envoyDashboard, alt: 'Envoy Hotel management dashboard with booking calendar' },
   ],
 };
 

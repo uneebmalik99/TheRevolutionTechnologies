@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Illustration from '../components/Illustration.astro';
+import LazyVideo from '../components/LazyVideo.astro';
+import { SITE, STATS } from '../data/site';
+import { featuredPillars, countItems, totalServices, industries, process } from '../data/services';
+import { stack, stackTotal, homeTicker } from '../data/stack';
+import { pillarContent } from '../data/pillar-content';
+import { homeFaqs } from '../data/faq';
+import { projects, featured } from '../data/work';
+import mesob from '../assets/partners/mesob.jpg';
+import afg from '../assets/partners/afg.webp';
+import line3 from '../assets/partners/3line.webp';
+const clients = [{ n: 'Mesob Store', i: mesob }, { n: 'AFG Global Shipping', i: afg }, { n: '3Line Shipping', i: line3 }];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const ticker = [...featuredPillars.map((p) => p.title), ...homeTicker];
+const showcase = ['gigaaa', 'playdate', 'strong-women-project'].map((s) => projects.find((p) => p.slug === s)!);
+const span = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2'];
+---
+<Base title="Software, Automation & Customer Support Company" schema={[faqSchema]}>
+  <span class="open-sweep" aria-hidden="true"></span>
+  <!-- HERO -->
+  <section class="no-reveal relative overflow-hidden bg-navy-950 text-white">
+    <div class="orb pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-blue-500/30 blur-3xl" aria-hidden="true"></div>
+    <div class="orb pointer-events-none absolute -right-24 top-40 h-96 w-96 rounded-full bg-gold-400/20 blur-3xl" style="animation-delay:-6s" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)" aria-hidden="true"></div>
+    <div class="container-x relative grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr]">
+      <div>
+        <p style="--d:0ms" class="enter glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-400"><span class="h-2 w-2 rounded-full bg-gold-400 art-pulse"></span>Software · Automation · Support · Marketing</p>
+        <h1 style="--d:80ms" class="enter font-display text-4xl font-extrabold leading-[1.05] !text-white sm:text-5xl lg:text-[3.75rem]"><span class="sr-only">Technology that moves your business forward</span><span aria-hidden="true"><span class="open-word" style="--w:0">Technology</span> <span class="open-word" style="--w:1">that</span> <span class="open-word text-shine" style="--w:2">moves</span> <span class="open-word text-shine" style="--w:3">your</span> <span class="open-word text-shine" style="--w:4">business</span> <span class="open-word" style="--w:5">forward</span></span></h1>
+        <p style="--d:160ms" class="enter mt-6 max-w-xl text-lg leading-relaxed text-navy-100">We build web and mobile products, automate the busywork, run customer support and grow your brand, as one team. Delivering digital solutions since {SITE.founded} from Rawalpindi, Pakistan.</p>
+        <div style="--d:240ms" class="enter mt-8 flex flex-wrap gap-3"><a href="/contact/" class="btn btn-gold !px-6 !py-3.5 text-base">Book a free discovery call <Icon name="arrow" class="h-4 w-4" /></a><a href="/portfolio/" class="btn btn-ghost-light !px-6 !py-3.5 text-base">View our work</a></div>
+        <dl style="--d:320ms" class="enter mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-white/10 pt-8">
+          {STATS.map((s) => <div><dt class="sr-only">{s.label}</dt><dd data-count={s.value} class="font-display text-3xl font-bold text-white">{s.value}</dd><dd class="mt-1 text-sm text-navy-100">{s.label}</dd></div>)}
+        </dl>
+      </div>
+      <div class="open-visual relative mx-auto w-full max-w-xl">
+        <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-gold-400/25 via-transparent to-blue-500/25 blur-2xl" aria-hidden="true"></div>
+        <div class="art-float relative overflow-hidden rounded-2xl border border-white/15 bg-navy-900 shadow-lift">
+          <div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5"><span class="h-2.5 w-2.5 rounded-full bg-gold-400"></span><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span><span class="h-2.5 w-2.5 rounded-full bg-white/60"></span><span class="ml-3 h-5 flex-1 rounded-md bg-white/10"></span></div>
+          <LazyVideo src="/media/showreel.mp4" poster="/media/showreel.jpg" class="w-full" ratio="16 / 9" />
+        </div>
+        <div class="glass !bg-navy-950/85 art-float-b absolute -left-4 bottom-10 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-400 text-navy-950"><Icon name="code" /></span><span class="text-sm font-semibold text-white">Web &amp; mobile apps</span></div>
+        <div class="glass !bg-navy-950/85 art-float absolute -right-3 top-10 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-navy-900"><Icon name="cpu" /></span><span class="text-sm font-semibold text-white">AI &amp; automation</span></div>
+        <div class="glass !bg-navy-950/85 art-float-b absolute -right-6 bottom-0 hidden items-center gap-3 rounded-2xl px-4 py-3 md:flex"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500 text-white"><Icon name="headset" /></span><span class="text-sm font-semibold text-white">Customer support</span></div>
+      </div>
+    </div>
+    <!-- ticker -->
+    <div class="relative border-t border-white/10 bg-navy-950/60 py-4" aria-hidden="true">
+      <div class="overflow-hidden"><div class="marquee flex w-max gap-10 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.18em] text-white/55">
+        {[0, 1].map(() => ticker.map((t) => <span class="flex items-center gap-10">{t}<span class="text-gold-400">✦</span></span>))}
+      </div></div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section aria-label="Clients" class="border-b border-line bg-white py-8">
+    <div class="container-x flex flex-col items-center gap-6 md:flex-row md:justify-between">
+      <p class="text-sm font-medium text-slate-500">Trusted by teams in shipping, retail and hospitality</p>
+      <ul class="flex flex-wrap items-center justify-center gap-8">{clients.map((c) => <li><Image src={c.i} alt={c.n} height={44} class="h-11 w-auto max-w-[9rem] object-contain grayscale transition hover:grayscale-0" /></li>)}</ul>
+    </div>
+  </section>
+
+  <!-- BENTO -->
+  <section class="section bg-navy-50" id="services">
+    <div class="container-x">
+      <SectionHead eyebrow="What we do" title="Five ways we grow your business" text={`${totalServices} services across development, support, marketing, automation and e-commerce. Pick one or combine them in a single team.`} />
+      <ul class="grid gap-5 lg:grid-cols-6">
+        {featuredPillars.map((p, i) => (
+          <li class={span[i]}>
+            <a href={`/services/${p.slug}/`} class:list={['spot group relative flex h-full min-h-[18rem] flex-col overflow-hidden rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lift', i < 2 ? 'border-navy-900 bg-navy-900 text-white' : 'border-line bg-white']}>
+              <Illustration art={pillarContent[p.slug].art} class:list={['pointer-events-none absolute -bottom-8 -right-10 w-56 transition duration-500 group-hover:scale-105', i < 2 ? 'opacity-90' : 'opacity-[0.13] group-hover:opacity-30']} />
+              <span class:list={['relative mb-5 flex h-12 w-12 items-center justify-center rounded-xl', i < 2 ? 'bg-gold-400 text-navy-950' : 'bg-navy-900 text-gold-400']}><Icon name={p.icon} class="h-6 w-6" /></span>
+              <h3 class:list={['relative font-display text-2xl font-bold', i < 2 && '!text-white']}>{p.title}</h3>
+              <p class:list={['relative mt-1 text-sm font-semibold', i < 2 ? 'text-gold-400' : 'text-navy-700']}>{p.headline}</p>
+              <p class:list={['relative mt-3 max-w-sm flex-1 leading-relaxed', i < 2 ? 'text-navy-100' : '']}>{p.intro}</p>
+              <span class:list={['relative mt-6 inline-flex items-center gap-2 text-sm font-semibold', i < 2 ? 'text-white' : 'text-navy-900']}>{countItems(p)} services <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 text-center text-sm">Also: <a class="font-semibold text-navy-800 underline" href="/services/lead-generation/">lead generation and outreach</a>, <a class="font-semibold text-navy-800 underline" href="/services/back-office/">back-office and specialist support</a>, and <a class="font-semibold text-navy-800 underline" href="/services/">the full catalogue</a>.</p>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section">
+    <div class="container-x">
+      <SectionHead eyebrow="Selected work" title="Products we have built and shipped" />
+      <article class="card grid overflow-hidden lg:grid-cols-[1.15fr_1fr]" data-reveal>
+        <a href={featured.href} target="_blank" rel="noopener noreferrer" class="relative block bg-navy-950" aria-label="Open Envoy Hotel (opens in a new tab)"><LazyVideo src={featured.video.src} poster={featured.video.poster} class="h-full w-full" ratio="4 / 3" /></a>
+        <div class="flex flex-col justify-center p-8 lg:p-12">
+          <p class="eyebrow">{featured.badge}</p>
+          <h3 class="text-3xl font-bold">{featured.title}</h3>
+          <p class="mt-4 leading-relaxed">{featured.description}</p>
+          <ul class="mt-5 space-y-2">{featured.highlights.map((h) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-gold-600" />{h}</li>)}</ul>
+          <div class="mt-7 flex flex-wrap gap-3"><a class="btn btn-navy" href={featured.href} target="_blank" rel="noopener noreferrer">View live site <Icon name="external" class="h-4 w-4" /></a><a class="btn btn-ghost" href="/portfolio/">All {projects.length} projects</a></div>
+        </div>
+      </article>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        {showcase.map((p) => (
+          <li class="card card-hover spot overflow-hidden" data-spot>
+            <Image src={p.image!} alt={p.imageAlt ?? p.title} widths={[400, 700]} sizes="(min-width:768px) 30vw, 90vw" class="aspect-[4/3] w-full object-cover" />
+            <div class="p-5"><p class="text-xs font-semibold uppercase tracking-wider text-navy-700">{p.platforms.join(' · ')}</p><h3 class="mt-1 text-lg font-bold">{p.title}</h3>
+              <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1">{p.links.map((l) => <li><a class="text-sm font-semibold text-navy-700 hover:underline" href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<span class="sr-only"> for {p.title} (opens in a new tab)</span></a></li>)}</ul></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section bg-navy-950 text-white">
+    <div class="container-x">
+      <div class="mx-auto mb-14 max-w-2xl text-center" data-reveal><p class="eyebrow !text-gold-400">How we work</p><h2 class="h-section !text-white">A clear process from first call to launch</h2></div>
+      <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {process.map((s) => <li class="glass spot rounded-2xl p-6" data-spot><span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-400 font-display text-sm font-bold text-navy-950">{s.step}</span><h3 class="mt-4 font-display text-lg font-bold !text-white">{s.title}</h3><p class="mt-2 text-sm leading-relaxed text-navy-100">{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="section">
+    <div class="container-x">
+      <SectionHead eyebrow="Industries" title="Experience across the sectors we serve" />
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {industries.map((x) => <li class="card card-hover spot flex gap-4 p-6" data-spot><span class="lift-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={x.icon} /></span><div><h3 class="font-display text-lg font-bold">{x.title}</h3><p class="mt-1 text-sm leading-relaxed">{x.text}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="section bg-navy-950 text-white">
+    <div class="container-x">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6" data-reveal><div class="max-w-2xl"><p class="eyebrow !text-gold-400">Technology</p><h2 class="h-section !text-white">The stack behind our services</h2><p class="mt-4 text-navy-100">{stackTotal} tools and technologies across nine areas, chosen to fit each project.</p></div><a class="btn btn-gold" href="/technology/">See the full stack</a></div>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {stack.map((s) => { const all = s.rows.flatMap((r) => r.items); return (
+          <li class="glass spot rounded-2xl p-6" data-spot>
+            <h3 class="font-display text-lg font-bold !text-white"><a class="hover:text-gold-400" href={`/technology/#${s.id}`}>{s.title}</a></h3>
+            <ul class="mt-4 flex flex-wrap gap-2">{all.slice(0, 7).map((i) => <li class="rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-navy-100">{i}</li>)}{all.length > 7 && <li class="rounded-full bg-gold-400 px-3 py-1 text-xs font-semibold text-navy-950">+{all.length - 7} more</li>}</ul>
+          </li>); })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-navy-50">
+    <div class="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <SectionHead eyebrow="FAQ" title="Questions, answered" text="Can't find yours? Send us a message and we reply within one business day." />
+      <Faq items={homeFaqs} />
+    </div>
+  </section>
+
+  <div class="pt-16 md:pt-24"><CtaBand secondary={{ label: 'WhatsApp us', href: SITE.whatsapp }} /></div>
+</Base>

@@ -1,53 +1,65 @@
-name: Deploy Next.js App to InterServer via SSH
+name: Build, test and deploy
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 concurrency:
-  group: interserver-deployment
-  cancel-in-progress: false
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx astro check
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
 
-      - name: Install dependencies
-        run: npm install --legacy-peer-deps
-
-      - name: Build Next.js app for InterServer
-        run: npm run build:interserver
-
+  # Deploys the Node server bundle (static pages + the /api/contact endpoint).
+  # Requires a Node 20+ process manager on the server (e.g. systemd or pm2) running dist/server/entry.mjs.
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
       - name: Deploy to InterServer via SSH
         env:
           SSH_HOST: ${{ secrets.INTERSERVER_SSH_HOST }}
           SSH_USER: ${{ secrets.INTERSERVER_SSH_USER }}
           SSH_PRIVATE_KEY: ${{ secrets.INTERSERVER_SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.INTERSERVER_SSH_KNOWN_HOSTS }}
+          DEPLOY_PATH: ${{ secrets.INTERSERVER_DEPLOY_PATH }}
         run: |
           set -euo pipefail
-          : "${SSH_HOST:?Set INTERSERVER_SSH_HOST}"
-          : "${SSH_USER:?Set INTERSERVER_SSH_USER}"
-          : "${SSH_PRIVATE_KEY:?Set INTERSERVER_SSH_PRIVATE_KEY}"
-          : "${SSH_KNOWN_HOSTS:?Set INTERSERVER_SSH_KNOWN_HOSTS}"
-          test -f out/index.html
+          : "${SSH_HOST:?Set INTERSERVER_SSH_HOST}" "${SSH_USER:?Set INTERSERVER_SSH_USER}" "${SSH_PRIVATE_KEY:?Set INTERSERVER_SSH_PRIVATE_KEY}" "${SSH_KNOWN_HOSTS:?Set INTERSERVER_SSH_KNOWN_HOSTS}" "${DEPLOY_PATH:?Set INTERSERVER_DEPLOY_PATH}"
+          test -f dist/client/index.html
           umask 077
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/interserver_key
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          trap 'rm -f ~/.ssh/interserver_key' EXIT
-          rsync -rz --chmod=D755,F644 \
-            -e "ssh -p 22 -i $HOME/.ssh/interserver_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20" \
-            ./out/ "${SSH_USER}@${SSH_HOST}:/var/www/trt-staging/"
+          trap 'rm -f ~/.ssh/deploy_key' EXIT
+          rsync -rz --delete --chmod=D755,F644 \
+            -e "ssh -p 22 -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20" \
+            ./dist/ "${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH%/}/dist/"

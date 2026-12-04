@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../data/site';
+import { generalFaqs } from '../data/faq';
+const mapQ = encodeURIComponent('Aries Tower, Maryam Business Center, Murree Rd, Shamsabad, Rawalpindi');
+---
+<Base title="Contact" description="Contact The Revolution Technologies for a free discovery call about development, automation, customer support or marketing. Rawalpindi, Pakistan.">
+  <PageHeader eyebrow="Contact" title="Let's talk about your project" description="Send us a message and we reply within one business day." />
+  <section class="section">
+    <div class="container-x grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
+      <ContactForm />
+      <aside class="grid content-start gap-5" aria-label="Contact details">
+        <ul class="card grid gap-5 p-6">
+          <li class="flex gap-3"><Icon name="mail" class="mt-0.5 h-5 w-5 shrink-0 text-gold-600" /><div><p class="font-semibold text-navy-900">Email</p><a class="break-all hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></div></li>
+          <li class="flex gap-3"><Icon name="call" class="mt-0.5 h-5 w-5 shrink-0 text-gold-600" /><div><p class="font-semibold text-navy-900">Phone</p>{SITE.phones.map((p) => <a class="block hover:underline" href={p.href}>{p.label}</a>)}</div></li>
+          <li class="flex gap-3"><Icon name="whatsapp" class="mt-0.5 h-5 w-5 shrink-0 text-gold-600" /><div><p class="font-semibold text-navy-900">WhatsApp</p><a class="hover:underline" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">Chat with us<span class="sr-only"> (opens in a new tab)</span></a></div></li>
+          <li class="flex gap-3"><Icon name="pin" class="mt-0.5 h-5 w-5 shrink-0 text-gold-600" /><div><p class="font-semibold text-navy-900">Office</p><p>{SITE.address}</p></div></li>
+        </ul>
+        <a class="btn btn-ghost" href={`https://www.google.com/maps/search/?api=1&query=${mapQ}`} target="_blank" rel="noopener noreferrer">Open in Google Maps <Icon name="external" class="h-4 w-4" /></a>
+      </aside>
+    </div>
+  </section>
+  <section class="section bg-navy-50"><div class="container-x max-w-3xl"><h2 class="mb-8 text-center text-3xl font-bold">Before you write</h2><Faq items={generalFaqs} /></div></section>
+</Base>

@@ -1,0 +1,39 @@
+---
+import { countItems } from '../data/services';
+const { p } = Astro.props;
+const lines = [
+  { k: 'Trigger', t: 'New enquiry arrives on WhatsApp' },
+  { k: 'Step 1', t: 'AI reads it and checks the CRM' },
+  { k: 'Step 2', t: 'Replies with options and a booking link' },
+  { k: 'Step 3', t: 'Logs the lead and alerts your team' },
+  { k: 'Fallback', t: 'Hands over to a person if unsure' },
+];
+---
+<section class="no-reveal relative overflow-hidden bg-navy-950 text-white">
+  <div class="au-arc pointer-events-none absolute left-1/2 top-[-28rem] h-[44rem] w-[70rem] -translate-x-1/2 rounded-full" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image:radial-gradient(#fff 1px,transparent 1px);background-size:28px 28px" aria-hidden="true"></div>
+  <div class="container-x relative py-14 md:py-20">
+    <nav aria-label="Breadcrumb" class="enter mb-6 text-sm text-navy-100"><a class="hover:text-gold-400" href="/services/">Services</a> <span aria-hidden="true">/</span> <span class="text-white">{p.title}</span></nav>
+    <div class="mx-auto max-w-3xl text-center">
+      <p style="--d:40ms" class="enter glass mx-auto inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-navy-100"><span class="au-dot h-2 w-2 rounded-full bg-gold-400"></span>AI agents and workflow automation</p>
+      <h1 style="--d:120ms" class="enter mt-6 font-display text-4xl font-extrabold leading-[1.08] !text-white md:text-6xl">Automate the work <span class="text-gold-400">nobody should be doing by hand</span></h1>
+      <p style="--d:200ms" class="enter mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-navy-100">{p.intro}</p>
+      <div style="--d:280ms" class="enter mt-8 flex flex-wrap justify-center gap-3"><a class="btn btn-gold" href="/contact/">Book an automation audit</a><a class="btn btn-ghost-light" href="#services">See all {countItems(p)} services</a></div>
+    </div>
+
+    <div style="--d:360ms" class="enter-pop mx-auto mt-14 max-w-3xl">
+      <div class="au-panel overflow-hidden rounded-2xl border border-white/15 bg-navy-900/80 shadow-lift backdrop-blur" role="img" aria-label="Example of an automation running: a new enquiry arrives, AI replies, the lead is logged and a person is alerted if needed.">
+        <div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5"><span class="h-2.5 w-2.5 rounded-full bg-gold-400"></span><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span><span class="h-2.5 w-2.5 rounded-full bg-white/60"></span><span class="ml-3 text-xs text-navy-100">example workflow · illustrative</span></div>
+        <ol class="space-y-2 p-5 text-left font-mono text-sm md:p-6" aria-hidden="true">
+          {lines.map((l, i) => (
+            <li class="au-line flex items-start gap-3 rounded-lg bg-white/5 px-3 py-2.5" style={`--i:${i}`}>
+              <span class="au-tick mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-400 text-[11px] font-bold text-navy-950">✓</span>
+              <span><span class="text-gold-400">{l.k}</span> <span class="text-navy-100">·</span> <span class="text-white">{l.t}</span></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="mt-3 text-center text-xs text-navy-100">Illustration of the kind of flow we build. Your flows are designed around your own tools and rules.</p>
+    </div>
+  </div>
+</section>

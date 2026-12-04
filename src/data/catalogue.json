@@ -1,0 +1,637 @@
+[
+ {
+  "title": "Lead Generation",
+  "subs": [
+   {
+    "title": "Lead Research & Lists",
+    "items": [
+     {
+      "name": "Verified B2B Lead Generation",
+      "desc": "named decision-makers with published business emails"
+     },
+     {
+      "name": "Custom Lead List Building",
+      "desc": "lists built to your niche, city and company size"
+     },
+     {
+      "name": "Signal-Based Prospect Research",
+      "desc": "buyers found by live signals: hiring, expansion, bad reviews"
+     },
+     {
+      "name": "Data Enrichment & Email Verification",
+      "desc": "lists cleaned, enriched and verified"
+     },
+     {
+      "name": "Business Data Collection & Research",
+      "desc": "verified business data from public sources"
+     },
+     {
+      "name": "Contact Database Building",
+      "desc": "large, clean contact databases for your market"
+     }
+    ]
+   },
+   {
+    "title": "Lead Data Management",
+    "items": [
+     {
+      "name": "CRM Cleanup & Data Hygiene",
+      "desc": "duplicates, dead emails and junk removed"
+     },
+     {
+      "name": "Email List Cleaning & Validation",
+      "desc": "lists validated so campaigns bounce less"
+     },
+     {
+      "name": "Lead Follow-Up & Nurturing",
+      "desc": "structured follow-ups until a decision"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Outreach & Appointment Setting",
+  "subs": [
+   {
+    "title": "Email Outreach",
+    "items": [
+     {
+      "name": "Cold Email Outreach",
+      "desc": "personalised cold campaigns from managed mailboxes"
+     },
+     {
+      "name": "Cold Email Campaign Management",
+      "desc": "sending, sequencing and inbox handling"
+     },
+     {
+      "name": "Cold Email Infrastructure (Done-For-You)",
+      "desc": "domains, mailboxes, warm-up, deliverability"
+     },
+     {
+      "name": "Instant Lead Response (ILR)",
+      "desc": "every enquiry answered within minutes"
+     }
+    ]
+   },
+   {
+    "title": "Social & Form Outreach",
+    "items": [
+     {
+      "name": "LinkedIn Outreach",
+      "desc": "connections and DM conversations with target buyers"
+     },
+     {
+      "name": "Instagram DM Outreach",
+      "desc": "DM campaigns to niche business accounts"
+     },
+     {
+      "name": "Facebook Outreach & Group Engagement",
+      "desc": "page inbox and buyer-group engagement"
+     },
+     {
+      "name": "Contact-Form Outreach",
+      "desc": "website enquiry forms filled and followed up"
+     }
+    ]
+   },
+   {
+    "title": "Messaging Outreach",
+    "items": [
+     {
+      "name": "WhatsApp Outreach Campaigns",
+      "desc": "personalised campaigns to verified business numbers"
+     }
+    ]
+   },
+   {
+    "title": "Meeting Conversion",
+    "items": [
+     {
+      "name": "Appointment Setting",
+      "desc": "outreach worked through to confirmed meetings"
+     },
+     {
+      "name": "Webinar Registration Outreach",
+      "desc": "outbound campaigns that fill webinar seats"
+     }
+    ]
+   },
+   {
+    "title": "Industry Outreach Programs",
+    "items": [
+     {
+      "name": "Outbound for Software Houses",
+      "desc": "buyer outreach under your software brand"
+     },
+     {
+      "name": "Buyer Development — Pakistan Exporters",
+      "desc": ""
+     },
+     {
+      "name": "Buyer Development — Turkey Exporters",
+      "desc": ""
+     },
+     {
+      "name": "Buyer Development — Afghan Exporters",
+      "desc": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "AI & Automation",
+  "subs": [
+   {
+    "title": "AI Front Desk",
+    "items": [
+     {
+      "name": "AI Receptionist",
+      "desc": "answers, qualifies and books, day and night"
+     },
+     {
+      "name": "AI Chatbots",
+      "desc": "website chatbots trained on your business"
+     },
+     {
+      "name": "AI Voice Agents",
+      "desc": "inbound voice agents that take calls and book"
+     }
+    ]
+   },
+   {
+    "title": "AI Agents & Industry Systems",
+    "items": [
+     {
+      "name": "Custom AI Agent Development",
+      "desc": "purpose-built agents for your workflows"
+     },
+     {
+      "name": "Industry Software Packages",
+      "desc": "packaged builds for dealers, hotels, fleets, clinics"
+     },
+     {
+      "name": "Hotel Management System",
+      "desc": "booking, guest and operations system for hotels"
+     }
+    ]
+   },
+   {
+    "title": "Workflow Automation",
+    "items": [
+     {
+      "name": "n8n Workflow Automation",
+      "desc": "CRM, inbox, forms and tools connected in one flow"
+     },
+     {
+      "name": "CRM Automation & Integration",
+      "desc": "pipelines and data flows automated"
+     },
+     {
+      "name": "Lead Response Automation",
+      "desc": "instant follow-up across email, SMS and WhatsApp"
+     },
+     {
+      "name": "WhatsApp Automation",
+      "desc": "automated replies, follow-ups and booking flows"
+     },
+     {
+      "name": "Email & Inbox Automation",
+      "desc": "triage, tagging, drafting, follow-up"
+     },
+     {
+      "name": "Document Automation",
+      "desc": "documents generated, filled and filed automatically"
+     }
+    ]
+   },
+   {
+    "title": "Business Automation",
+    "items": [
+     {
+      "name": "Reporting & Dashboard Automation",
+      "desc": "reports produced automatically"
+     },
+     {
+      "name": "RevOps Automation",
+      "desc": "the glue between marketing, sales and delivery"
+     },
+     {
+      "name": "E-commerce Automation",
+      "desc": "order, inventory and customer flows automated"
+     },
+     {
+      "name": "Content Automation Pipelines",
+      "desc": "scripts, media and posting on a system"
+     },
+     {
+      "name": "AI Video Generation Pipelines",
+      "desc": "AI video ads and listings at scale"
+     }
+    ]
+   },
+   {
+    "title": "Automation Consulting",
+    "items": [
+     {
+      "name": "Automation Audit",
+      "desc": "full workflow review with a fix-and-build roadmap"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Customer Support & Cold Calling",
+  "subs": [
+   {
+    "title": "Customer Support",
+    "items": [
+     {
+      "name": "Customer Support Teams",
+      "desc": "dedicated agents, your hours, tools and scripts"
+     },
+     {
+      "name": "Phone Answering & Call Handling",
+      "desc": "calls answered in your business name"
+     },
+     {
+      "name": "After-Hours Answering",
+      "desc": "cover when your team is off"
+     },
+     {
+      "name": "Virtual Receptionist Services",
+      "desc": "a human front desk for calls and bookings"
+     },
+     {
+      "name": "CSR Outsourcing (Pakistan)",
+      "desc": "full support teams set up and managed"
+     },
+     {
+      "name": "E-commerce Customer Service",
+      "desc": "Amazon and Shopify messages handled daily"
+     }
+    ]
+   },
+   {
+    "title": "Cold Calling",
+    "items": [
+     {
+      "name": "Outbound Calling & Telemarketing",
+      "desc": "trained callers for outreach and booking"
+     },
+     {
+      "name": "Telecaller Services",
+      "desc": "dedicated telecallers for follow-up and lead calling"
+     }
+    ]
+   },
+   {
+    "title": "Dispatch Services",
+    "items": [
+     {
+      "name": "Taxi Dispatch",
+      "desc": "UK and US taxi firms, shift-based cover"
+     },
+     {
+      "name": "Trucking Dispatch",
+      "desc": "load coordination and driver communication"
+     },
+     {
+      "name": "Driver Recruiting",
+      "desc": "sourcing, screening and follow-up pipelines"
+     },
+     {
+      "name": "Towing Dispatch",
+      "desc": "24/7 job intake and driver coordination"
+     },
+     {
+      "name": "Home Services Dispatch & Support",
+      "desc": "booking and dispatch for trades"
+     },
+     {
+      "name": "Roofing Company Support",
+      "desc": "enquiry handling and office support"
+     },
+     {
+      "name": "HVAC Company Support",
+      "desc": "lead capture, booking and follow-up"
+     }
+    ]
+   },
+   {
+    "title": "Live Chat Support",
+    "items": [
+     {
+      "name": "TikTok Shop Live Chat Support",
+      "desc": "fast chat that holds your shop rating"
+     },
+     {
+      "name": "Shopee & Lazada Chat Support",
+      "desc": "marketplace chat to platform standards"
+     },
+     {
+      "name": "Hotel Front-Desk & Guest Support",
+      "desc": "guest messaging and front-desk cover"
+     },
+     {
+      "name": "STR Guest Communications",
+      "desc": "guest messaging for short-term rentals"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Website Development",
+  "subs": [
+   {
+    "title": "Business Websites",
+    "items": [
+     {
+      "name": "Web Development",
+      "desc": "fast websites that turn visitors into enquiries"
+     },
+     {
+      "name": "Landing Pages",
+      "desc": "single-purpose pages built to convert"
+     },
+     {
+      "name": "E-commerce Websites",
+      "desc": "stores built and connected to payments"
+     },
+     {
+      "name": "Website Redesign",
+      "desc": "old sites rebuilt modern, fast, mobile-first"
+     }
+    ]
+   },
+   {
+    "title": "Web Applications",
+    "items": [
+     {
+      "name": "Web App Development",
+      "desc": "dashboards, portals and internal tools"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "App Development",
+  "subs": [
+   {
+    "title": "Mobile Apps",
+    "items": [
+     {
+      "name": "Mobile App Development",
+      "desc": "iOS, Android and cross-platform apps, MVP to full product"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "SEO & Search Visibility",
+  "subs": [
+   {
+    "title": "Local SEO",
+    "items": [
+     {
+      "name": "Local SEO & Google Business Profile",
+      "desc": "get found in local search and maps"
+     }
+    ]
+   },
+   {
+    "title": "Organic & AI Search",
+    "items": [
+     {
+      "name": "SEO Content",
+      "desc": "articles and pages written to rank and convert"
+     },
+     {
+      "name": "GEO",
+      "desc": "AI Search Visibility — get cited by ChatGPT, Gemini and AI answers"
+     }
+    ]
+   },
+   {
+    "title": "Reputation",
+    "items": [
+     {
+      "name": "Review Generation",
+      "desc": "happy customers turned into Google reviews"
+     },
+     {
+      "name": "Review Monitoring & Response",
+      "desc": "every review tracked and answered"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Digital Marketing & Creative",
+  "subs": [
+   {
+    "title": "Social Media",
+    "items": [
+     {
+      "name": "Social Media Management",
+      "desc": "content, posting and engagement, daily"
+     },
+     {
+      "name": "Social Media Content Production",
+      "desc": "posts, carousels and reels produced"
+     },
+     {
+      "name": "LinkedIn Company Page Management",
+      "desc": "setup, positioning, daily engagement"
+     }
+    ]
+   },
+   {
+    "title": "Video & Content",
+    "items": [
+     {
+      "name": "Short-Form Video Editing",
+      "desc": "reels and shorts for all platforms"
+     },
+     {
+      "name": "YouTube Video Production",
+      "desc": "full videos produced end to end"
+     },
+     {
+      "name": "Content Repurposing",
+      "desc": "one video into clips, posts and shorts"
+     },
+     {
+      "name": "UGC Ads",
+      "desc": "creator-style ad videos for paid social"
+     },
+     {
+      "name": "Motion Graphics & Animation",
+      "desc": "animated posts and explainers"
+     },
+     {
+      "name": "Podcast Editing",
+      "desc": "podcasts edited, clipped and published"
+     }
+    ]
+   },
+   {
+    "title": "Design & Brand",
+    "items": [
+     {
+      "name": "UI/UX Design",
+      "desc": "clean, conversion-focused design for web and mobile"
+     },
+     {
+      "name": "Logo & Brand Identity",
+      "desc": "logos and brand kits that look established"
+     },
+     {
+      "name": "Proposal & Pitch Preparation",
+      "desc": "demos, proposals and pitch documents"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Back Office & Specialist Services",
+  "subs": [
+   {
+    "title": "Finance Admin",
+    "items": [
+     {
+      "name": "Bookkeeping",
+      "desc": "QuickBooks, Zoho, SAP and Excel, kept current weekly"
+     },
+     {
+      "name": "Accountancy Overflow Support",
+      "desc": "extra hands for UK/IE practices"
+     }
+    ]
+   },
+   {
+    "title": "Admin & Virtual Assistance",
+    "items": [
+     {
+      "name": "Virtual Assistant Services",
+      "desc": "reliable remote assistants for daily admin"
+     },
+     {
+      "name": "Data Entry & Processing",
+      "desc": "accurate, fast data entry"
+     },
+     {
+      "name": "Team Training & SOP Setup",
+      "desc": "teams trained, with written SOPs"
+     }
+    ]
+   },
+   {
+    "title": "Real Estate Support",
+    "items": [
+     {
+      "name": "Real Estate Transaction Coordination",
+      "desc": "US files, contract to close"
+     },
+     {
+      "name": "Property Management Support",
+      "desc": "tenant comms and maintenance admin (AU)"
+     }
+    ]
+   },
+   {
+    "title": "Healthcare & Care Admin",
+    "items": [
+     {
+      "name": "Dental Patient Reactivation",
+      "desc": "lapsed-patient recall, US/CA practices"
+     },
+     {
+      "name": "NDIS Admin Support",
+      "desc": "rostering and admin for Australian NDIS providers"
+     }
+    ]
+   },
+   {
+    "title": "Legal & Education Support",
+    "items": [
+     {
+      "name": "Law Firm Intake",
+      "desc": "new-client intake and follow-up, US law firms"
+     },
+     {
+      "name": "Admissions Counselling Support",
+      "desc": "enquiry handling for coaching and edtech"
+     }
+    ]
+   },
+   {
+    "title": "E-commerce Operations",
+    "items": [
+     {
+      "name": "E-commerce Store Operations",
+      "desc": "product, order and customer operations"
+     },
+     {
+      "name": "Cart Recovery Campaigns",
+      "desc": "abandoned carts chased on every channel"
+     }
+    ]
+   },
+   {
+    "title": "Construction (MIA Estimators)",
+    "items": [
+     {
+      "name": "QS & Cost Estimation",
+      "desc": "quantity surveying for Gulf projects"
+     },
+     {
+      "name": "BOQ Preparation",
+      "desc": "detailed bills of quantities, contractor-ready"
+     },
+     {
+      "name": "Quantity Takeoffs",
+      "desc": "accurate takeoffs from drawings"
+     }
+    ]
+   },
+   {
+    "title": "Specialist Verticals",
+    "items": [
+     {
+      "name": "Business Setup Support (UAE)",
+      "desc": "enquiry handling for formation consultants"
+     },
+     {
+      "name": "Wedding Venue Enquiry Handling",
+      "desc": "response and viewing bookings, UK"
+     },
+     {
+      "name": "Church Media & Admin Support",
+      "desc": "media and office support, US churches"
+     },
+     {
+      "name": "Maintenance Contract Support",
+      "desc": "outreach and admin for service firms"
+     }
+    ]
+   },
+   {
+    "title": "Research",
+    "items": [
+     {
+      "name": "Market & Competitor Research",
+      "desc": "clear reports on market, buyers, competitors"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+const items = [
+  { icon: 'cpu', t: 'AI receptionist', d: 'Answers, qualifies and books, day and night.' },
+  { icon: 'headset', t: 'Chatbots and voice agents', d: 'Website chat and inbound calls handled for you.' },
+  { icon: 'zap', t: 'n8n workflows', d: 'CRM, inbox, forms and tools connected in one flow.' },
+  { icon: 'whatsapp', t: 'WhatsApp automation', d: 'Replies, follow-ups and booking flows.' },
+  { icon: 'mail', t: 'Email and inbox', d: 'Triage, tagging, drafting and follow-up.' },
+  { icon: 'book', t: 'Document automation', d: 'Documents generated, filled and filed for you.' },
+  { icon: 'trending', t: 'Reports and dashboards', d: 'Reports that produce themselves.' },
+  { icon: 'bag', t: 'E-commerce flows', d: 'Orders, inventory and customer messages.' },
+];
+const inputs = ['Forms and website', 'WhatsApp and SMS', 'Email inbox', 'CRM and sheets'];
+const outputs = ['Instant replies', 'Bookings made', 'Records updated', 'Team alerted'];
+const tools = ['n8n', 'WhatsApp', 'Email', 'CRM', 'Google Sheets', 'Web forms', 'Calendars', 'Payments', 'Webhooks and APIs'];
+---
+<section class="section">
+  <div class="container-x">
+    <SectionHead eyebrow="What we automate" title="Eight places most teams lose hours" text="Start with one, add the rest when it pays off." />
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((i) => (
+        <li class="card card-hover spot p-6" data-spot><span class="lift-icon mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={i.icon} class="h-6 w-6" /></span><h3 class="font-display text-lg font-bold">{i.t}</h3><p class="mt-2 text-sm leading-relaxed">{i.d}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section bg-navy-950 text-white">
+  <div class="container-x">
+    <div class="mb-12 max-w-2xl" data-reveal><p class="eyebrow !text-gold-400">Watch it flow</p><h2 class="h-section !text-white">Inputs in, finished work out</h2><p class="mt-4 text-navy-100">Anything that arrives is read, decided on and routed by the automation, with a person in the loop where judgement is needed.</p></div>
+    <div class="grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+      <ul class="space-y-3">{inputs.map((t, i) => <li class="au-node glass rounded-xl px-4 py-3 text-sm" style={`--i:${i}`}>{t}</li>)}</ul>
+      <div class="au-flow hidden h-1 w-16 lg:block" aria-hidden="true"></div>
+      <div class="au-core mx-auto flex h-40 w-40 flex-col items-center justify-center rounded-full border border-gold-400/50 bg-navy-900 text-center shadow-lift">
+        <Icon name="cpu" class="h-9 w-9 text-gold-400" /><span class="mt-2 font-display text-sm font-bold">Automation core</span><span class="text-[11px] text-navy-100">AI + rules</span>
+      </div>
+      <div class="au-flow hidden h-1 w-16 lg:block" aria-hidden="true"></div>
+      <ul class="space-y-3">{outputs.map((t, i) => <li class="au-node glass rounded-xl px-4 py-3 text-sm" style={`--i:${i + 2}`}>{t}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-x grid gap-10 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">Estimate</p><h2 class="h-section">How much time could this free up?</h2>
+      <p class="mt-4 leading-relaxed">Enter your own numbers. This is a simple calculation from what you type, not a promise of results. The audit gives you a real figure.</p>
+    </div>
+    <form id="au-calc" class="card space-y-5 p-6 md:p-8" onsubmit="return false" aria-label="Automation time estimate">
+      <label class="block text-sm font-medium">Repeat tasks per week<input class="field mt-1" aria-label="Repeat tasks per week" id="au-n" type="number" min="0" max="100000" value="100" inputmode="numeric" /></label>
+      <label class="block text-sm font-medium">Minutes per task<input class="field mt-1" aria-label="Minutes per task" id="au-m" type="number" min="0" max="1000" value="6" inputmode="numeric" /></label>
+      <label class="block text-sm font-medium">Share you expect to automate: <output id="au-pv" class="font-bold">60%</output><input aria-label="Share of work you expect to automate" class="mt-2 w-full accent-[#082E53]" id="au-p" type="range" min="10" max="100" step="5" value="60" /></label>
+      <div class="rounded-xl bg-navy-900 p-5 text-white" aria-live="polite"><p class="text-sm text-navy-100">Estimated hours freed per month</p><p class="font-display text-4xl font-extrabold text-gold-400" id="au-out">0</p></div>
+      <a class="btn btn-navy w-full" href="/contact/">Get a real figure with an audit</a>
+    </form>
+  </div>
+</section>
+
+<section class="section bg-navy-50">
+  <div class="container-x">
+    <SectionHead eyebrow="Integrations" title="Works with the tools you already use" text="Most tools that offer an API, webhook or integration can be connected. We confirm yours in the audit." />
+    <ul class="flex flex-wrap justify-center gap-3">{tools.map((t) => <li class="rounded-full border border-navy-900/15 bg-white px-5 py-2.5 text-sm font-medium text-navy-800 shadow-sm">{t}</li>)}</ul>
+  </div>
+</section>
+
+<script>
+  const n = document.getElementById('au-n') as HTMLInputElement | null;
+  if (n) {
+    const m = document.getElementById('au-m') as HTMLInputElement, p = document.getElementById('au-p') as HTMLInputElement;
+    const out = document.getElementById('au-out')!, pv = document.getElementById('au-pv')!;
+    const calc = () => {
+      const a = Math.max(0, Number(n.value) || 0), b = Math.max(0, Number(m.value) || 0), s = Number(p.value) || 0;
+      pv.textContent = s + '%';
+      out.textContent = Math.round(((a * b * 52) / 12 / 60) * (s / 100)).toLocaleString('en');
+    };
+    [n, m, p].forEach((e) => e.addEventListener('input', calc));
+    calc();
+  }
+</script>

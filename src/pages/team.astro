@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { team, initials } from '../data/team';
+const groups = [{ id: 'Leadership', title: 'Leaders guiding the company' }, { id: 'Team', title: 'The team delivering your projects' }] as const;
+---
+<Base title="Our Team" description="Meet the leadership and team at The Revolution Technologies: CEO, managing director, business analysis, engineering, customer support and sales.">
+  <PageHeader eyebrow="Our team" title="The people behind the work" description="Business analysis, engineering, customer support and sales, working as one team." />
+  {groups.map((g, i) => (
+    <section class:list={['section', i % 2 === 1 && 'bg-navy-50']}>
+      <div class="container-x"><SectionHead eyebrow={g.id} title={g.title} />
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {team.filter((m) => m.group === g.id).map((m) => (
+            <li class="card card-hover p-6 text-center" data-reveal>
+              <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-navy-900 font-display text-3xl font-bold text-gold-400" aria-hidden="true">{initials(m.name)}</div>
+              <h3 class="mt-5 font-display text-lg font-bold">{m.name}</h3>
+              <p class="mt-1 text-sm font-semibold text-navy-700">{m.title}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <div class="pt-16 md:pt-24"><CtaBand title="Want to join us?" text="See our open roles or send us your resume." primary={{ label: 'View careers', href: '/careers/' }} secondary={{ label: 'Contact us', href: '/contact/' }} /></div>
+</Base>

@@ -20,7 +20,7 @@ for (const [vp, [width, height]] of Object.entries(viewports)) {
   const errors = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(String(e)));
-  page.on('requestfailed', (r) => errors.push(`requestfailed ${r.url()}`));
+  page.on('requestfailed', (r) => { if (/\.(mp4|webm)$/.test(r.url()) && /ABORTED/.test(r.failure()?.errorText || '')) return; errors.push(`requestfailed ${r.url()}`); });
   for (const r of routes) {
     const res = await page.goto(BASE + r, { waitUntil: 'networkidle' });
     const tag = `[${vp}] ${r}`;

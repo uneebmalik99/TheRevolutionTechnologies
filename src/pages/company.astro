@@ -39,6 +39,7 @@ const milestones = [
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{values.map((v) => <li class="card p-6" data-reveal><span class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={v.icon} /></span><h3 class="font-display text-lg font-bold">{v.title}</h3><p class="mt-2 text-sm leading-relaxed">{v.text}</p></li>)}</ul></div></section>
   <section class="section"><div class="container-x"><SectionHead eyebrow="Milestones" title="Our journey" />
     <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{milestones.map((m) => <li class="border-t-4 border-gold-400 pt-4" data-reveal><p class="font-display text-3xl font-extrabold text-navy-900">{m.year}</p><h3 class="mt-2 font-display font-bold">{m.title}</h3><p class="mt-1 text-sm">{m.text}</p></li>)}</ol></div></section>
+  <section class="section"><div class="container-x flex flex-wrap items-center justify-between gap-6"><div class="max-w-2xl"><p class="eyebrow">Technology</p><h2 class="h-section">Built on proven tools</h2><p class="mt-4 leading-relaxed">From React and Flutter to n8n and OpenAI, see every technology we use across our services.</p></div><a class="btn btn-navy" href="/technology/">View our technology stack</a></div></section>
   <section class="section bg-navy-50"><div class="container-x max-w-3xl"><h2 class="mb-8 text-center text-3xl font-bold">Working with us</h2><Faq items={engagementFaqs} /></div></section>
   <div class="pt-16 md:pt-24"><CtaBand /></div>
 </Base>

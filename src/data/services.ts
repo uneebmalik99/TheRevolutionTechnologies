@@ -91,4 +91,3 @@ export const industries = [
   { icon: 'settings', title: 'Software houses', text: 'Outbound and delivery capacity under your own brand.' },
 ];
 
-export const technologies = ['React', 'Next.js', 'Astro', 'Node.js', 'TypeScript', 'Python', 'Flutter', 'React Native', 'Swift', 'AWS', 'Docker', 'PostgreSQL', 'MongoDB', 'GraphQL', 'n8n'];

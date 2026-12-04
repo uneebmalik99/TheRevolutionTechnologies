@@ -109,3 +109,33 @@ details > summary + * { animation: rise .3s ease both; }
 .spot:hover::before { opacity: 1; }
 .glass { background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .16); backdrop-filter: blur(10px); }
 @media (prefers-reduced-motion: reduce) { .art-float, .art-float-b, .art-pulse, .art-flow, .art-draw, .orb, .text-shine { animation: none; } .text-shine { color: var(--color-gold-400); background: none; } }
+
+/* Opening animation (home, once per session) */
+/* Opening animation (home hero): words rise out of a blur, the hero visual unmasks, a gold line sweeps the header */
+.open-word { display: inline-block; opacity: 0; transform: translateY(.6em) rotateX(-40deg); filter: blur(10px); animation: open-word .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--w) * 90ms + 150ms); transform-origin: 50% 100%; }
+.open-visual { animation: open-visual 1.4s .35s cubic-bezier(.2,.8,.2,1) backwards; }
+.open-sweep { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: linear-gradient(90deg, transparent, var(--color-gold-400), transparent); transform: translateX(-100%); animation: open-sweep 1.4s .1s ease-out both; pointer-events: none; }
+@keyframes open-word { to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes open-visual { from { opacity: 0; clip-path: inset(0 100% 0 0 round 1rem); transform: scale(.94); } to { opacity: 1; clip-path: inset(-30% -30% -30% -30% round 1rem); transform: none; } }
+@keyframes open-sweep { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .open-word, .open-visual { animation: none; opacity: 1; transform: none; filter: none; clip-path: none; } .open-sweep { display: none; } }
+
+/* Automation page */
+.au-arc { background: radial-gradient(closest-side, rgb(30 111 217 / .45), rgb(254 206 60 / .10) 55%, transparent 75%); filter: blur(30px); animation: au-breathe 9s ease-in-out infinite; }
+.au-dot { animation: au-pulse 1.8s ease-in-out infinite; }
+.au-line { opacity: 0; transform: translateY(8px); animation: au-line 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.9s + .6s); }
+.au-line .au-tick { animation: au-pop 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.9s + .9s); }
+.au-flow { background: repeating-linear-gradient(90deg, var(--color-gold-400) 0 8px, transparent 8px 16px); background-size: 16px 100%; animation: au-dash 0.8s linear infinite; border-radius: 4px; opacity: .8; }
+.au-core { animation: au-glow 3.2s ease-in-out infinite; }
+.au-node { animation: au-node 6s ease-in-out infinite; animation-delay: calc(var(--i) * .5s); }
+@keyframes au-breathe { 50% { transform: translateX(-50%) scale(1.08); opacity: .8; } }
+@keyframes au-pulse { 50% { transform: scale(1.6); opacity: .4; } }
+@keyframes au-line { 0%, 4% { opacity: 0; transform: translateY(8px); } 10%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-4px); } }
+@keyframes au-pop { 0%, 6% { transform: scale(.4); } 12% { transform: scale(1.25); } 18%, 100% { transform: scale(1); } }
+@keyframes au-dash { to { background-position: 16px 0; } }
+@keyframes au-glow { 50% { box-shadow: 0 0 40px rgb(254 206 60 / .35); } }
+@keyframes au-node { 50% { border-color: rgb(254 206 60 / .6); transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .au-line { opacity: 1; transform: none; animation: none; }
+  .au-arc, .au-dot, .au-line .au-tick, .au-flow, .au-core, .au-node { animation: none; }
+}

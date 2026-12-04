@@ -12,7 +12,7 @@ export const engagementFaqs: Faq[] = [
   { q: 'How do you keep us informed during the project?', a: 'You get a dedicated point of contact, access to the project board and a working demo at the end of each sprint. Priorities are reviewed together so the roadmap stays aligned with your business.' },
 ];
 export const techFaqs: Faq[] = [
-  { q: 'What technologies do you work with?', a: 'On the web we use React, Next.js, Astro, Node.js and Python; for mobile we use Flutter and React Native as well as native iOS and Android. We deploy to cloud platforms such as AWS and use PostgreSQL or MongoDB for data, choosing the right tool for each project rather than forcing one stack.' },
+  { q: 'What technologies do you work with?', a: 'On the web we use React, Next.js, Node.js, Python and PHP (Laravel); for mobile we use Flutter and React Native as well as native iOS and Android. We deploy to cloud platforms such as AWS, Google Cloud and Azure, and for AI and automation we work with OpenAI, Anthropic Claude, Google Gemini, n8n and more. The full list is on our Technology page, and we choose the right tool for each project rather than forcing one stack.' },
   { q: 'Can you add AI features to a product we already have?', a: 'Yes. We integrate assistants, chat, document search, recommendations and automation into existing web and mobile products, with attention to cost control and reliability.' },
 ];
 export const hiringFaqs: Faq[] = [

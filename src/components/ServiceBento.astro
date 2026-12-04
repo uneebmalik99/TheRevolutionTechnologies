@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { anchor, type Sub } from '../data/services';
+interface Props { groups: Sub[] }
+const { groups } = Astro.props;
+---
+<div class="grid gap-6 lg:grid-cols-2">
+  {groups.map((g, gi) => (
+    <section id={anchor(g.title)} aria-labelledby={`h-${anchor(g.title)}`} class:list={['spot relative overflow-hidden rounded-3xl border p-7 md:p-8', gi % 3 === 0 ? 'border-navy-900 bg-navy-900 text-white lg:col-span-2' : 'border-line bg-white']} data-reveal data-spot>
+      <div class="mb-6 flex items-center gap-4">
+        <span class:list={['font-display text-4xl font-extrabold', gi % 3 === 0 ? 'text-gold-400' : 'text-gold-500']}>{String(gi + 1).padStart(2, '0')}</span>
+        <div><h3 id={`h-${anchor(g.title)}`} class:list={['font-display text-xl font-bold md:text-2xl', gi % 3 === 0 ? '!text-white' : 'text-navy-900']}>{g.title}</h3><p class:list={['text-sm', gi % 3 === 0 ? 'text-navy-100' : '']}>{g.items.length} {g.items.length === 1 ? 'service' : 'services'}</p></div>
+      </div>
+      <ul class:list={['grid gap-3', gi % 3 === 0 ? 'md:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2']}>
+        {g.items.map((it) => (
+          <li class:list={['group flex gap-3 rounded-2xl p-4 transition', gi % 3 === 0 ? 'bg-white/5 hover:bg-white/10' : 'bg-navy-50 hover:bg-gold-400/15']}>
+            <Icon name="check-circle" class="mt-0.5 h-5 w-5 shrink-0 text-gold-500" />
+            <div><p class:list={['font-display font-semibold', gi % 3 === 0 ? 'text-white' : 'text-navy-900']}>{it.name}</p>{it.desc && <p class:list={['mt-1 text-sm leading-relaxed', gi % 3 === 0 ? 'text-navy-100' : '']}>{it.desc}</p>}</div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

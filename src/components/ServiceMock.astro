@@ -1,0 +1,62 @@
+---
+// Illustrative UI mock-ups for service page heroes. Built from HTML and CSS; labelled as illustrations, no real data.
+interface Props { kind: 'support' | 'marketing' | 'ecommerce' | 'leads' | 'backoffice' }
+const { kind } = Astro.props;
+const chat = [
+  { me: false, t: 'Hi, where is my order?' },
+  { me: true, t: 'Hello! Let me check that for you now.' },
+  { me: true, t: 'It ships today. Tracking link sent.' },
+  { me: false, t: 'Great, thank you!' },
+];
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const posts = [['Reel', 'bg-gold-400 text-navy-950'], ['Post', 'bg-blue-500 text-white'], ['', ''], ['Story', 'bg-white text-navy-900'], ['Post', 'bg-blue-500 text-white'], ['Reel', 'bg-gold-400 text-navy-950'], ['', '']];
+const funnel = [['Prospects found', '100%'], ['Verified emails', '78%'], ['Messages sent', '60%'], ['Replies', '34%'], ['Meetings booked', '18%']];
+const tasks = ['Invoices reconciled', 'Calendar updated', 'Documents filed', 'Client records synced', 'Weekly report sent'];
+---
+<div class="sm-wrap relative mx-auto w-full max-w-lg" role="img" aria-label={`Illustration of a ${kind} workspace`}>
+  <div class="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-gold-400/25 via-transparent to-blue-500/30 blur-2xl" aria-hidden="true"></div>
+  <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-navy-900 shadow-lift" aria-hidden="true">
+    <div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5"><span class="h-2.5 w-2.5 rounded-full bg-gold-400"></span><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span><span class="h-2.5 w-2.5 rounded-full bg-white/60"></span><span class="ml-3 text-[11px] text-navy-100">illustration</span></div>
+    <div class="p-5">
+      {kind === 'support' && (
+        <div class="space-y-2.5">
+          {chat.map((m, i) => <div class={['sm-in max-w-[80%] rounded-2xl px-4 py-2.5 text-sm', m.me ? 'ml-auto bg-gold-400 text-navy-950' : 'bg-white/10 text-white'].join(' ')} style={`--i:${i}`}>{m.t}</div>)}
+          <div class="sm-in flex items-center gap-2 pt-2 text-xs text-navy-100" style="--i:4"><span class="sm-dots"><i></i><i></i><i></i></span>Agent is typing</div>
+        </div>
+      )}
+      {kind === 'marketing' && (
+        <div>
+          <p class="mb-3 text-xs text-navy-100">Content calendar</p>
+          <div class="grid grid-cols-7 gap-2 text-center text-[11px] text-navy-100">{days.map((d) => <span>{d}</span>)}</div>
+          <div class="mt-2 grid grid-cols-7 gap-2">{posts.map((p, i) => <div class={['sm-in flex h-16 items-center justify-center rounded-lg text-[11px] font-semibold', p[1] || 'border border-dashed border-white/20'].join(' ')} style={`--i:${i}`}>{p[0]}</div>)}</div>
+          <div class="mt-4 flex items-end gap-1.5">{[30, 46, 38, 62, 54, 78, 90].map((h, i) => <span class="sm-bar flex-1 rounded-t bg-gold-400/80" style={`height:${h * 0.6}px;--i:${i}`}></span>)}</div>
+          <p class="mt-2 text-[11px] text-navy-100">Reach trend (example shape only)</p>
+        </div>
+      )}
+      {kind === 'ecommerce' && (
+        <div class="grid grid-cols-[1.2fr_1fr] gap-4">
+          <div class="space-y-3">{['Product page', 'Checkout', 'Order alerts'].map((t, i) => <div class="sm-in flex items-center gap-3 rounded-xl bg-white/10 p-3" style={`--i:${i}`}><span class="h-10 w-10 rounded-lg bg-gradient-to-br from-gold-400 to-blue-500"></span><span><span class="block text-sm font-semibold text-white">{t}</span><span class="block h-2 w-20 rounded bg-white/20"></span></span></div>)}</div>
+          <div class="sm-in rounded-xl bg-white p-4 text-navy-900" style="--i:3"><p class="text-xs font-semibold">Cart</p><div class="mt-3 space-y-2"><span class="block h-2 rounded bg-navy-100"></span><span class="block h-2 w-3/4 rounded bg-navy-100"></span></div><span class="mt-5 block rounded-lg bg-navy-900 py-2 text-center text-xs font-semibold text-white">Checkout</span></div>
+        </div>
+      )}
+      {kind === 'leads' && (
+        <div class="space-y-2.5">{funnel.map((f, i) => <div class="sm-in" style={`--i:${i}`}><div class="mb-1 flex justify-between text-[11px] text-navy-100"><span>{f[0]}</span></div><div class="h-7 rounded-lg bg-white/10"><div class="sm-fill h-7 rounded-lg bg-gradient-to-r from-gold-400 to-blue-500" style={`width:${f[1]};--i:${i}`}></div></div></div>)}<p class="pt-1 text-[11px] text-navy-100">Funnel stages (example shape only, not results)</p></div>
+      )}
+      {kind === 'backoffice' && (
+        <ul class="space-y-2.5">{tasks.map((t, i) => <li class="sm-in flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-sm text-white" style={`--i:${i}`}><span class="flex h-5 w-5 items-center justify-center rounded-full bg-gold-400 text-[11px] font-bold text-navy-950">✓</span>{t}</li>)}</ul>
+      )}
+    </div>
+  </div>
+</div>
+<style is:global>
+  .sm-in { opacity: 0; transform: translateY(10px); animation: sm-in .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 140ms + 500ms); }
+  .sm-bar { transform-origin: bottom; transform: scaleY(0); animation: sm-bar .8s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 90ms + 900ms); }
+  .sm-fill { transform-origin: left; transform: scaleX(0); animation: sm-fill 1s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 140ms + 700ms); }
+  .sm-dots i { display: inline-block; width: 6px; height: 6px; margin-right: 3px; border-radius: 50%; background: var(--color-gold-400); animation: sm-dot 1.2s ease-in-out infinite; }
+  .sm-dots i:nth-child(2) { animation-delay: .15s; } .sm-dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes sm-in { to { opacity: 1; transform: none; } }
+  @keyframes sm-bar { to { transform: scaleY(1); } }
+  @keyframes sm-fill { to { transform: scaleX(1); } }
+  @keyframes sm-dot { 50% { transform: translateY(-4px); opacity: .5; } }
+  @media (prefers-reduced-motion: reduce) { .sm-in, .sm-bar, .sm-fill { opacity: 1; transform: none; animation: none; } .sm-dots i { animation: none; } }
+</style>

@@ -5,17 +5,24 @@ const { src, poster, class: cls = '', ratio = '4 / 3' } = Astro.props;
 ---
 <video class:list={['lazy-video object-cover', cls]} data-src={src} poster={poster} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture style={`aspect-ratio:${ratio}`}></video>
 <script>
+  // One video plays at a time: the most visible one. Others pause, so the browser decodes a single stream.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const v = e.target as HTMLVideoElement;
-        if (e.isIntersecting) {
-          if (!v.src) v.src = v.dataset.src!;
-          v.play().catch(() => {});
-        } else v.pause();
-      }
-    }, { threshold: 0.35 });
+  const w = window as unknown as { __vid?: boolean };
+  if (!reduce && 'IntersectionObserver' in window && !w.__vid) {
+    w.__vid = true;
+    const ratios = new Map<HTMLVideoElement, number>();
+    let current = null as HTMLVideoElement | null;
+    const pick = () => {
+      let best = null as HTMLVideoElement | null, br = 0;
+      ratios.forEach((r, v) => { if (r > br) { br = r; best = v; } });
+      if (br < 0.35) best = null;
+      if (best === current) return;
+      if (current) current.pause();
+      current = best;
+      if (current) { if (!current.src) current.src = current.dataset.src!; current.play().catch(() => {}); }
+    };
+    const io = new IntersectionObserver((entries) => { entries.forEach((e) => ratios.set(e.target as HTMLVideoElement, e.isIntersecting ? e.intersectionRatio : 0)); pick(); }, { threshold: [0, 0.35, 0.6, 0.9] });
     document.querySelectorAll<HTMLVideoElement>('video.lazy-video').forEach((v) => io.observe(v));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { current?.pause(); } else { const c = current; current = null; if (c) { current = c; c.play().catch(() => {}); } } });
   }
 </script>

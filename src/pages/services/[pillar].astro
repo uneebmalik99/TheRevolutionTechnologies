@@ -2,9 +2,9 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import ServiceGroups from '../../components/ServiceGroups.astro';
+import ServiceBento from '../../components/ServiceBento.astro';
+import ServiceMock from '../../components/ServiceMock.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import Illustration from '../../components/Illustration.astro';
 import LazyVideo from '../../components/LazyVideo.astro';
 import AutomationHero from '../../components/AutomationHero.astro';
 import AutomationSections from '../../components/AutomationSections.astro';
@@ -19,6 +19,8 @@ export function getStaticPaths() { return pillars.map((p) => ({ params: { pillar
 const { p } = Astro.props;
 const c = pillarContent[p.slug];
 const techSections = stackFor(p.slug);
+const mockKind: Record<string, 'support' | 'marketing' | 'ecommerce' | 'leads' | 'backoffice'> = { 'customer-support': 'support', 'social-media-marketing': 'marketing', ecommerce: 'ecommerce', 'lead-generation': 'leads', 'back-office': 'backoffice' };
+const names = p.groups.flatMap((g) => g.items.map((i) => i.name));
 const others = pillars.filter((x) => x.slug !== p.slug);
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const schema = [faqSchema, { '@context': 'https://schema.org', '@type': 'Service', name: p.title, description: p.intro, provider: { '@type': 'Organization', name: 'The Revolution Technologies' },
@@ -26,38 +28,52 @@ const schema = [faqSchema, { '@context': 'https://schema.org', '@type': 'Service
 ---
 <Base title={`${p.title} Services`} description={`${p.intro} ${countItems(p)} services.`} schema={schema}>
   {p.slug === 'automation' && <AutomationHero p={p} />}
-  {p.slug !== 'automation' && <section class="no-reveal relative overflow-hidden bg-navy-900 text-white">
-    <div class="orb pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-blue-500/25 blur-3xl" aria-hidden="true"></div>
-    <div class="orb pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-gold-400/15 blur-3xl" style="animation-delay:-5s" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:48px 48px" aria-hidden="true"></div>
-    <div class="container-x relative grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
-      <div>
-        <nav aria-label="Breadcrumb" class="enter mb-5 text-sm text-navy-100"><a class="hover:text-gold-400" href="/services/">Services</a> <span aria-hidden="true">/</span> <span class="text-white">{p.title}</span></nav>
-        <h1 style="--d:80ms" class="enter font-display text-4xl font-extrabold leading-[1.1] !text-white md:text-5xl">{p.headline}</h1>
-        <p style="--d:160ms" class="enter mt-5 max-w-xl text-lg leading-relaxed text-navy-100">{p.intro}</p>
-        <div style="--d:240ms" class="enter mt-8 flex flex-wrap gap-3"><a class="btn btn-gold" href="/contact/">Get a free consultation</a><a class="btn btn-ghost-light" href="#services">See all {countItems(p)} services</a></div>
+  {p.slug !== 'automation' && (
+    <section class="no-reveal relative overflow-hidden bg-navy-950 text-white">
+      <div class="orb pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-blue-500/30 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-gold-400/15 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image:radial-gradient(#fff 1px,transparent 1px);background-size:28px 28px" aria-hidden="true"></div>
+      <div class="container-x relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <nav aria-label="Breadcrumb" class="enter mb-6 text-sm text-navy-100"><a class="hover:text-gold-400" href="/services/">Services</a> <span aria-hidden="true">/</span> <span class="text-white">{p.title}</span></nav>
+          <p style="--d:40ms" class="enter glass mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-400"><Icon name={p.icon} class="h-4 w-4" />{p.title}</p>
+          <h1 style="--d:100ms" class="enter font-display text-4xl font-extrabold leading-[1.06] !text-white md:text-5xl lg:text-[3.4rem]">{p.headline}</h1>
+          <p style="--d:180ms" class="enter mt-6 max-w-xl text-lg leading-relaxed text-navy-100">{p.intro}</p>
+          <div style="--d:260ms" class="enter mt-8 flex flex-wrap gap-3"><a class="btn btn-gold !px-6 !py-3.5" href="/contact/">Get a free consultation</a><a class="btn btn-ghost-light !px-6 !py-3.5" href="#services">See all {countItems(p)} services</a></div>
+          <ul style="--d:340ms" class="enter mt-9 flex flex-wrap gap-2">{p.groups.map((g) => <li><a href={`#${anchor(g.title)}`} class="inline-flex rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-navy-100 transition hover:border-gold-400 hover:text-gold-400">{g.title}</a></li>)}</ul>
+        </div>
+        <div class="open-visual relative">
+          {p.slug === 'development'
+            ? <div class="relative"><div class="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-gold-400/25 via-transparent to-blue-500/30 blur-2xl" aria-hidden="true"></div><div class="relative overflow-hidden rounded-2xl border border-white/15 bg-navy-950 shadow-lift"><div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5"><span class="h-2.5 w-2.5 rounded-full bg-gold-400"></span><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span><span class="h-2.5 w-2.5 rounded-full bg-white/60"></span></div><LazyVideo src="/media/full-stack.mp4" poster="/media/full-stack.jpg" class="w-full" ratio="16 / 9" /></div></div>
+            : <ServiceMock kind={mockKind[p.slug]} />}
+        </div>
       </div>
-      <div class="enter-pop relative">
-        {p.slug === 'development'
-          ? <div class="overflow-hidden rounded-2xl border border-white/15 bg-navy-950 shadow-lift"><div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5"><span class="h-2.5 w-2.5 rounded-full bg-gold-400"></span><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span><span class="h-2.5 w-2.5 rounded-full bg-white/60"></span></div><LazyVideo src="/media/full-stack.mp4" poster="/media/full-stack.jpg" class="w-full" ratio="16 / 9" /></div>
-          : <Illustration art={c.art} class="mx-auto w-full max-w-lg" />}
-      </div>
+    </section>
+  )}
+
+  <section class="overflow-hidden border-y border-line bg-white py-4" aria-hidden="true">
+    <div class="marquee flex w-max gap-10 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.14em] text-navy-700">
+      {[0, 1].map(() => names.map((n) => <span class="flex items-center gap-10">{n}<span class="text-gold-500">✦</span></span>))}
     </div>
-  </section>}
+  </section>
 
   <section class="section">
     <div class="container-x grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
       <div><p class="eyebrow">Overview</p><h2 class="h-section">What this means for your business</h2><p class="mt-5 text-lg leading-relaxed">{c.lead}</p></div>
-      <div class="card p-6 md:p-8"><h3 class="font-display text-lg font-bold">Who it is for</h3><ul class="mt-4 space-y-3">{c.forWho.map((w) => <li class="flex gap-3"><Icon name="check-circle" class="mt-0.5 h-5 w-5 shrink-0 text-gold-600" /><span>{w}</span></li>)}</ul></div>
+      <div class="rounded-3xl bg-navy-900 p-7 text-white md:p-9"><h3 class="font-display text-lg font-bold !text-white">Who it is for</h3><ul class="mt-5 space-y-4">{c.forWho.map((w) => <li class="flex gap-3"><Icon name="check-circle" class="mt-0.5 h-5 w-5 shrink-0 text-gold-400" /><span class="text-navy-100">{w}</span></li>)}</ul></div>
     </div>
   </section>
 
   <section class="section bg-navy-50 !pt-0 md:!pt-0">
     <div class="container-x pt-16 md:pt-24">
       <SectionHead eyebrow="Why it works" title="What you get" />
-      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {c.benefits.map((b) => (
-          <li class="card card-hover spot p-6" data-spot><span class="lift-icon mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={b.icon} class="h-6 w-6" /></span><h3 class="font-display text-lg font-bold">{b.title}</h3><p class="mt-2 text-sm leading-relaxed">{b.text}</p></li>
+      <ul class="grid gap-6 sm:grid-cols-2">
+        {c.benefits.map((b, i) => (
+          <li class="card card-hover spot relative flex gap-5 overflow-hidden p-7" data-spot>
+            <span class="absolute right-5 top-3 font-display text-6xl font-extrabold text-navy-900/5" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="lift-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-navy-900 text-gold-400"><Icon name={b.icon} class="h-7 w-7" /></span>
+            <div><h3 class="font-display text-xl font-bold">{b.title}</h3><p class="mt-2 leading-relaxed">{b.text}</p></div>
+          </li>
         ))}
       </ul>
     </div>
@@ -76,7 +92,7 @@ const schema = [faqSchema, { '@context': 'https://schema.org', '@type': 'Service
   <section class="section" id="services">
     <div class="container-x"><SectionHead eyebrow="Services" title={`${countItems(p)} ways we can help`} text="Pick what you need now. Everything can be combined in one team." />
       <ul class="mb-10 flex flex-wrap gap-2">{p.groups.map((g) => <li><a href={`#${anchor(g.title)}`} class="inline-flex rounded-full border border-navy-900/15 px-3.5 py-1.5 text-sm font-medium text-navy-800 transition hover:border-navy-900 hover:bg-navy-900 hover:text-white">{g.title}</a></li>)}</ul>
-      <ServiceGroups groups={p.groups} />
+      <ServiceBento groups={p.groups} />
     </div>
   </section>
 
@@ -92,10 +108,11 @@ const schema = [faqSchema, { '@context': 'https://schema.org', '@type': 'Service
 
   <section class="section bg-navy-950 text-white">
     <div class="container-x">
-      <div class="mb-12 max-w-2xl" data-reveal><p class="eyebrow !text-gold-400">How we work</p><h2 class="h-section !text-white">From first call to steady results</h2></div>
-      <ol class="relative grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="mb-14 max-w-2xl" data-reveal><p class="eyebrow !text-gold-400">How we work</p><h2 class="h-section !text-white">From first call to steady results</h2></div>
+      <ol class="relative grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <span class="pointer-events-none absolute left-0 right-0 top-5 hidden h-px bg-gradient-to-r from-gold-400/0 via-gold-400/60 to-gold-400/0 lg:block" aria-hidden="true"></span>
         {c.steps.map((s, i) => (
-          <li class="glass spot rounded-2xl p-6" data-spot><span class="flex h-10 w-10 items-center justify-center rounded-full bg-gold-400 font-display text-sm font-bold text-navy-950">{String(i + 1).padStart(2, '0')}</span><h3 class="mt-4 font-display text-lg font-bold !text-white">{s.title}</h3><p class="mt-2 text-sm leading-relaxed text-navy-100">{s.text}</p></li>
+          <li class="relative"><span class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-gold-400 font-display text-sm font-bold text-navy-950 ring-8 ring-navy-950">{String(i + 1).padStart(2, '0')}</span><h3 class="mt-5 font-display text-lg font-bold !text-white">{s.title}</h3><p class="mt-2 text-sm leading-relaxed text-navy-100">{s.text}</p></li>
         ))}
       </ol>
     </div>

@@ -81,15 +81,30 @@ const org = {
 
       // Safety net: anything at or above the viewport bottom is revealed, so jumping to an anchor and scrolling back up never leaves hidden blocks.
       if (!reduce) {
+        let pending = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
         let ticking = false;
-        const sweep = () => { ticking = false; document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)').forEach((el) => { if (!el.hidden && el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add('is-in'); }); };
-        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+        const sweep = () => {
+          ticking = false;
+          const lim = window.innerHeight * 0.94;
+          pending = pending.filter((el) => { if (el.classList.contains('is-in')) return false; if (!el.hidden && el.getBoundingClientRect().top < lim) { el.classList.add('is-in'); return false; } return true; });
+          if (!pending.length) window.removeEventListener('scroll', onScroll);
+        };
+        const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } };
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      // Pause looping illustrations that are off screen.
+      if ('IntersectionObserver' in window) {
+        const ill = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('paused', !e.isIntersecting)), { rootMargin: '80px' });
+        document.querySelectorAll('svg.illo').forEach((el) => ill.observe(el));
       }
 
       // Pointer spotlight on cards.
       document.querySelectorAll<HTMLElement>('.spot, [data-spot]').forEach((el) => {
         el.classList.add('spot');
-        el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`); });
+        let r: DOMRect, raf = 0, px = 0, py = 0;
+        el.addEventListener('pointerenter', () => { r = el.getBoundingClientRect(); });
+        el.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!r) r = el.getBoundingClientRect(); if (!raf) raf = requestAnimationFrame(() => { raf = 0; el.style.setProperty('--mx', `${px - r.left}px`); el.style.setProperty('--my', `${py - r.top}px`); }); });
       });
 
       // Count-up for hero statistics such as "150+".

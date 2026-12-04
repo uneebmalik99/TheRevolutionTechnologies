@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import Icon from './Icon.astro';
+import { NAV } from '../data/site';
+import { pillars } from '../data/services';
+const path = Astro.url.pathname;
+const active = (href: string) => path === href || path.startsWith(href);
+---
+<header id="site-header" class="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+  <div class="container-x flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+    <a href="/" class="flex shrink-0 items-center" aria-label="The Revolution Technologies — home">
+      <Image src={logo} alt="The Revolution Technologies" height={48} loading="eager" class="h-10 w-auto md:h-12" />
+    </a>
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        <li class="relative" id="svc-wrap">
+          <button type="button" id="svc-btn" aria-expanded="false" aria-controls="svc-panel" class:list={['nav-link inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors hover:text-navy-900', path.startsWith('/services') ? 'text-navy-900' : 'text-slate-600']}>Services <Icon name="chevron" class="h-4 w-4 transition-transform duration-200 svc-chev" /></button>
+          <div id="svc-panel" data-open="false" class="dropdown absolute left-0 top-full z-50 mt-2 w-[22rem] rounded-2xl border border-line bg-white p-2 shadow-lift">
+            <a href="/services/" style="--i:0" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-navy-900 hover:bg-navy-50">All services</a>
+            {pillars.map((p, i) => (
+              <a href={`/services/${p.slug}/`} style={`--i:${i + 1}`} class="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-navy-50">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy-800"><Icon name={p.icon} class="h-4 w-4" /></span>
+                <span><span class="block text-sm font-semibold text-navy-900">{p.title}</span><span class="block text-xs text-slate-500">{p.headline}</span></span>
+              </a>
+            ))}
+          </div>
+        </li>
+        {NAV.map((n) => (
+          <li>
+            <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}
+               class:list={['nav-link rounded-lg px-3.5 py-2 text-sm font-medium transition-colors hover:text-navy-900', active(n.href) ? 'text-navy-900' : 'text-slate-600']}>{n.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="/contact/" class="btn btn-gold hidden sm:inline-flex">Start a project</a>
+      <button id="menu-btn" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-navy-900 hover:bg-navy-50 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <Icon name="menu" class="h-6 w-6 menu-open" /><Icon name="close" class="hidden h-6 w-6 menu-close" />
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" data-open="false" class="mobile-panel border-t border-line bg-white lg:hidden">
+   <div>
+    <nav aria-label="Mobile" class="container-x py-4">
+      <ul class="grid gap-1">
+        <li style="--i:0"><a href="/services/" class="block rounded-lg px-3 py-3 text-base font-semibold text-navy-900 hover:bg-navy-50">Services</a>
+          <ul class="mb-1 ml-3 border-l border-line pl-3">{pillars.map((p) => <li><a href={`/services/${p.slug}/`} class="block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-navy-50">{p.title}</a></li>)}</ul></li>
+        {NAV.map((n, i) => (
+          <li style={`--i:${i + 1}`}><a href={n.href} aria-current={active(n.href) ? 'page' : undefined} class="block rounded-lg px-3 py-3 text-base font-medium text-navy-900 hover:bg-navy-50 aria-[current=page]:bg-navy-50">{n.label}</a></li>
+        ))}
+        <li class="pt-2" style="--i:8"><a href="/contact/" class="btn btn-gold w-full">Start a project</a></li>
+      </ul>
+    </nav>
+   </div>
+  </div>
+</header>
+<script>
+  const sb = document.getElementById('svc-btn') as HTMLButtonElement;
+  const sp = document.getElementById('svc-panel') as HTMLElement;
+  const sw = document.getElementById('svc-wrap') as HTMLElement;
+  const isOpen = () => sp.dataset.open === 'true';
+  const setSvc = (open: boolean) => { sb.setAttribute('aria-expanded', String(open)); sp.dataset.open = String(open); sb.querySelector('.svc-chev')?.classList.toggle('rotate-180', open); sp.querySelectorAll('a').forEach((a) => ((a as HTMLElement).tabIndex = open ? 0 : -1)); };
+  setSvc(false);
+  sb.addEventListener('click', () => setSvc(!isOpen()));
+  document.addEventListener('click', (e) => { if (!sw.contains(e.target as Node)) setSvc(false); });
+  sw.addEventListener('focusout', (e) => { if (!sw.contains((e as FocusEvent).relatedTarget as Node)) setSvc(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { setSvc(false); sb.focus(); } });
+  const btn = document.getElementById('menu-btn') as HTMLButtonElement;
+  const menu = document.getElementById('mobile-menu') as HTMLElement;
+  const set = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.dataset.open = String(open);
+    menu.inert = !open;
+    btn.querySelector('.menu-open')?.classList.toggle('hidden', open);
+    btn.querySelector('.menu-close')?.classList.toggle('hidden', !open);
+  };
+  menu.inert = true;
+  btn.addEventListener('click', () => set(menu.dataset.open !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.dataset.open === 'true') { set(false); btn.focus(); } });
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => m.matches && set(false));
+</script>
+<script>
+  const hd = document.getElementById('site-header')!;
+  const onScroll = () => hd.dataset.scrolled = String(window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+</script>

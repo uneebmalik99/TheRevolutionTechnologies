@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { anchor, type Sub } from '../data/services';
+interface Props { groups: Sub[] }
+const { groups } = Astro.props;
+---
+<div class="grid gap-8">
+  {groups.map((g) => (
+    <section id={anchor(g.title)} aria-labelledby={`h-${anchor(g.title)}`} data-reveal>
+      <h3 id={`h-${anchor(g.title)}`} class="mb-4 font-display text-xl font-bold text-navy-900">{g.title}</h3>
+      <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {g.items.map((it) => (
+          <li class="card card-hover flex gap-3 p-5">
+            <Icon name="check-circle" class="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
+            <div><p class="font-display font-semibold text-navy-900">{it.name}</p>{it.desc && <p class="mt-1 text-sm leading-relaxed">{it.desc}</p>}</div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

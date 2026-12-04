@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Terms of Use" description="Terms for using the The Revolution Technologies website.">
+  <PageHeader title="Terms of use" description="Last updated 4 December 2026." />
+  <section class="section"><div class="container-x max-w-3xl space-y-6 leading-relaxed [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold">
+    <p class="rounded-xl bg-gold-400/20 p-4 text-sm">Draft prepared for the company to review with legal counsel before relying on it.</p>
+    <h2>Using this website</h2><p>This website provides information about the services of {SITE.name}. Content is provided for general information and does not constitute a binding offer. Project scope, price and timeline are agreed in a written proposal.</p>
+    <h2>Intellectual property</h2><p>Site content, logos and designs belong to {SITE.name} or its licensors. Client names and project images are shown with respect to their owners' rights.</p>
+    <h2>Liability</h2><p>We take care to keep the site accurate but provide it as is, without warranties, to the extent permitted by law.</p>
+    <h2>Contact</h2><p>Questions about these terms: <a class="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </div></section>
+</Base>

@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/sora';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Sora Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #051b33;
+  --color-navy-900: #082e53;
+  --color-navy-800: #0c3d6b;
+  --color-navy-700: #14508a;
+  --color-navy-100: #dbe7f3;
+  --color-navy-50: #f4f7fb;
+  --color-gold-400: #fece3c;
+  --color-gold-500: #f2b705;
+  --color-gold-600: #c89400;
+  --color-blue-500: #1e6fd9;
+  --color-ink: #0f172a;
+  --color-slate-body: #475569;
+  --color-line: #e2e8f0;
+  --shadow-card: 0 1px 2px rgb(8 46 83 / 0.06), 0 8px 24px -12px rgb(8 46 83 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(8 46 83 / 0.08), 0 18px 40px -16px rgb(8 46 83 / 0.3);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-slate-body antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-navy-900 tracking-tight; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-blue-500); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-gold-400); color: var(--color-navy-950); }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-16 md:py-24; }
+  .eyebrow { @apply mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-navy-700; }
+  .eyebrow::before { content: ''; @apply h-0.5 w-6 rounded bg-gold-400; }
+  .h-section { @apply text-3xl font-bold leading-tight md:text-4xl; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-gold { @apply bg-gold-400 text-navy-950 hover:bg-gold-500 active:translate-y-px; }
+  .btn-navy { @apply bg-navy-900 text-white hover:bg-navy-800 active:translate-y-px; }
+  .btn-ghost { @apply border border-navy-900/20 text-navy-900 hover:border-navy-900 hover:bg-navy-50; }
+  .btn-ghost-light { @apply border border-white/30 text-white hover:border-white hover:bg-white/10; }
+  .card { @apply rounded-2xl border border-line bg-white shadow-card; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift; }
+  .field { @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 aria-[invalid=true]:border-red-600; }
+}
+
+/* Entrance animation for above-the-fold content (CSS only, no JS needed). */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.enter { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+.enter-pop { animation: pop .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: 200ms; }
+
+/* Nav: animated underline, dropdown, mobile panel, scrolled state. */
+.nav-link { position: relative; }
+.nav-link::after { content: ''; position: absolute; left: .875rem; right: .875rem; bottom: .25rem; height: 2px; border-radius: 2px; background: var(--color-gold-400); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav-link:hover::after, .nav-link[aria-current='page']::after, .nav-link[aria-expanded='true']::after { transform: scaleX(1); }
+.dropdown { visibility: hidden; opacity: 0; transform: translateY(-8px) scale(.98); transform-origin: top left; transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+.dropdown[data-open='true'] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.dropdown a { opacity: 0; transform: translateX(-6px); transition: opacity .25s ease, transform .25s ease, background-color .15s; }
+.dropdown[data-open='true'] a { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 35ms); }
+.mobile-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s linear .3s; }
+.mobile-panel > div { overflow: hidden; }
+.mobile-panel[data-open='true'] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.mobile-panel li { opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .25s ease; }
+.mobile-panel[data-open='true'] li { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 30ms + 60ms); }
+#site-header { transition: box-shadow .25s ease, background-color .25s ease; }
+#site-header[data-scrolled='true'] { box-shadow: 0 6px 24px -12px rgb(8 46 83 / 0.35); }
+details > summary + * { animation: rise .3s ease both; }
+.card-hover:hover .lift-icon { transform: translateY(-2px) rotate(-4deg); }
+.lift-icon { transition: transform .25s ease; }
+
+/* Scroll reveal: only hides content when JS has confirmed it can reveal it. */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0ms); }
+.js [data-reveal='zoom'] { transform: scale(.95); }
+.js [data-reveal='left'] { transform: translateX(-24px); }
+.js [data-reveal='right'] { transform: translateX(24px); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .enter, .enter-pop, details > summary + * { animation: none; }
+  .dropdown, .dropdown a, .mobile-panel, .mobile-panel li { transition: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }

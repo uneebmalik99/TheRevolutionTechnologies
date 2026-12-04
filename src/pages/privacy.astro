@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Privacy Policy" description="How The Revolution Technologies handles personal information submitted through this website.">
+  <PageHeader title="Privacy policy" description="Last updated 4 December 2026." />
+  <section class="section"><div class="container-x max-w-3xl space-y-6 leading-relaxed [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold">
+    <p class="rounded-xl bg-gold-400/20 p-4 text-sm">Draft prepared for the company to review with legal counsel before relying on it.</p>
+    <h2>What we collect</h2><p>When you use the contact form we collect your name, email address, optional phone number, the service you are interested in and your message. We do not set advertising cookies.</p>
+    <h2>How we use it</h2><p>We use this information only to reply to your enquiry and to follow up about your project. Messages are delivered to our team by email through our email provider.</p>
+    <h2>Sharing and retention</h2><p>We do not sell your information. We keep enquiry emails for as long as needed to handle the conversation and our business records, then delete them.</p>
+    <h2>Your choices</h2><p>You can ask us to access, correct or delete your information at any time by emailing <a class="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <h2>Contact</h2><p>{SITE.name}, {SITE.address}.</p>
+  </div></section>
+</Base>

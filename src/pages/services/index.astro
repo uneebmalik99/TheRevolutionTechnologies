@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { pillars, countItems, totalServices, catalogue, anchor, process } from '../../data/services';
+---
+<Base title="Services" description={`Development, customer support, social media marketing and SEO, automation, e-commerce, lead generation and back-office services: ${totalServices} services from The Revolution Technologies.`}>
+  <PageHeader eyebrow="Our services" title="Everything your business needs, from one team" description={`${totalServices} services in ${catalogue.length} categories. Start with a headline area or browse the full catalogue below.`} />
+  <section class="section">
+    <div class="container-x">
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {pillars.map((p) => (
+          <li data-reveal>
+            <a href={`/services/${p.slug}/`} class="card card-hover group flex h-full flex-col p-7">
+              <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={p.icon} class="h-6 w-6" /></span>
+              <h2 class="font-display text-xl font-bold">{p.title}</h2>
+              <p class="mt-1 text-sm font-semibold text-navy-700">{p.headline}</p>
+              <p class="mt-3 flex-1 leading-relaxed">{p.intro}</p>
+              <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-900">{countItems(p)} services <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section bg-navy-50" id="catalogue">
+    <div class="container-x">
+      <SectionHead eyebrow="Full catalogue" title="All services at a glance" text="Every category and sub-category we offer." />
+      <div class="grid gap-6 lg:grid-cols-3">
+        {catalogue.map((c, i) => (
+          <section class="card p-6" data-reveal id={anchor(c.title)}>
+            <h3 class="font-display text-lg font-bold"><span class="mr-2 text-gold-600">{String(i + 1).padStart(2, '0')}</span>{c.title}</h3>
+            <ul class="mt-4 space-y-3 text-sm">
+              {c.subs.map((s) => <li><p class="font-semibold text-navy-900">{s.title}</p><p class="mt-0.5 leading-relaxed">{s.items.map((x) => x.name).join(' · ')}</p></li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-x">
+      <SectionHead eyebrow="How we work" title="A proven delivery process" center />
+      <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{process.map((s) => <li class="card p-6"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-navy-900 font-display text-sm font-bold text-white">{s.step}</span><h3 class="mt-4 font-display text-lg font-bold">{s.title}</h3><p class="mt-2 text-sm">{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

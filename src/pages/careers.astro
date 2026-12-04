@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import { jobs, benefits } from '../data/jobs';
+import { hiringFaqs } from '../data/faq';
+const schema = jobs.map((j) => ({ '@context': 'https://schema.org', '@type': 'JobPosting', title: j.title, description: `${j.description} Requirements: ${j.requirements.join('; ')}.`, employmentType: 'FULL_TIME', hiringOrganization: { '@type': 'Organization', name: 'The Revolution Technologies', sameAs: Astro.site?.href }, jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Rawalpindi', addressCountry: 'PK' } }, datePosted: '2026-12-04' }));
+---
+<Base title="Careers" description="Join The Revolution Technologies in Rawalpindi. Open roles for web developers, mobile app developers and UI/UX designers." schema={schema}>
+  <PageHeader eyebrow="Join our team" title="Build your career with us" description="Work on real products with a team of engineers, designers and operators who care about quality.">
+    <a href="#jobs" class="btn btn-gold">View openings</a>
+  </PageHeader>
+  <section class="section" id="jobs"><div class="container-x"><SectionHead eyebrow="Open roles" title="Current openings" />
+    <ul class="grid gap-4">
+      {jobs.map((j) => (
+        <li class="card" data-reveal>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 p-6 marker:hidden [&::-webkit-details-marker]:hidden">
+              <div><h3 class="font-display text-xl font-bold">{j.title}</h3><p class="mt-1 text-sm">{j.summary}</p></div>
+              <div class="flex items-center gap-3 text-sm"><span class="rounded-full bg-navy-50 px-3 py-1 font-medium text-navy-800">{j.department}</span><span class="hidden sm:inline">{j.location} · {j.type}</span><Icon name="chevron" class="h-5 w-5 transition-transform group-open:rotate-180" label="Toggle details" /></div>
+            </summary>
+            <div class="border-t border-line p-6">
+              <p class="leading-relaxed">{j.description}</p>
+              <h4 class="mt-5 font-display font-bold text-navy-900">Requirements</h4>
+              <ul class="mt-2 space-y-2">{j.requirements.map((r) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-gold-600" />{r}</li>)}</ul>
+              <a class="btn btn-navy mt-6" href={`/contact/?role=${j.id}#apply`}>Apply for this role</a>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul></div></section>
+  <section class="section bg-navy-50"><div class="container-x"><SectionHead eyebrow="Why join us" title="Benefits and culture" />
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{benefits.map((b) => <li class="card flex gap-4 p-6" data-reveal><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={b.icon} /></span><div><h3 class="font-display font-bold">{b.title}</h3><p class="mt-1 text-sm">{b.text}</p></div></li>)}</ul></div></section>
+  <section class="section"><div class="container-x max-w-3xl"><h2 class="mb-8 text-center text-3xl font-bold">Hiring FAQ</h2><Faq items={hiringFaqs} /></div></section>
+  <CtaBand title="Don't see your role?" text="Send your resume through the contact page and tell us what you do best." />
+</Base>

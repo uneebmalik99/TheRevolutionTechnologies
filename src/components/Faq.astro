@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import type { Faq } from '../data/faq';
+interface Props { items: Faq[]; schema?: boolean }
+const { items } = Astro.props;
+---
+<div class="divide-y divide-line rounded-2xl border border-line bg-white">
+  {items.map((f) => (
+    <details class="group px-5 py-1 md:px-6">
+      <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left font-display text-base font-semibold text-navy-900 marker:hidden [&::-webkit-details-marker]:hidden">
+        {f.q}<Icon name="chevron" class="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
+      </summary>
+      <p class="pb-5 pr-8 leading-relaxed">{f.a}</p>
+    </details>
+  ))}
+</div>

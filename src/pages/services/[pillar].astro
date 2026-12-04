@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ServiceGroups from '../../components/ServiceGroups.astro';
+import Icon from '../../components/Icon.astro';
+import { pillars, countItems, anchor } from '../../data/services';
+export function getStaticPaths() { return pillars.map((p) => ({ params: { pillar: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const others = pillars.filter((x) => x.slug !== p.slug);
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: p.title, description: p.intro, provider: { '@type': 'Organization', name: 'The Revolution Technologies' },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: p.title, itemListElement: p.groups.flatMap((g) => g.items.map((i) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: i.name, description: i.desc } }))) } }];
+---
+<Base title={`${p.title} Services`} description={`${p.intro} ${countItems(p)} services.`} schema={schema}>
+  <PageHeader eyebrow={`Services · ${p.title}`} title={p.headline} description={p.intro}>
+    <ul class="flex flex-wrap gap-2">{p.groups.map((g) => <li><a href={`#${anchor(g.title)}`} class="inline-flex rounded-full border border-white/25 px-3.5 py-1.5 text-sm text-white hover:border-gold-400 hover:text-gold-400">{g.title}</a></li>)}</ul>
+  </PageHeader>
+  <section class="section"><div class="container-x"><ServiceGroups groups={p.groups} /></div></section>
+  <section class="section bg-navy-50 !py-12">
+    <div class="container-x"><h2 class="mb-5 text-xl font-bold">More services</h2>
+      <ul class="flex flex-wrap gap-3">{others.map((o) => <li><a href={`/services/${o.slug}/`} class="btn btn-ghost bg-white"><Icon name={o.icon} class="h-4 w-4" />{o.title}</a></li>)}</ul>
+    </div>
+  </section>
+  <div class="pt-16 md:pt-24"><CtaBand title={`Talk to us about ${p.title.toLowerCase()}`} /></div>
+</Base>

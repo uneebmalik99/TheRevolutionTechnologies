@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import { SITE, STATS } from '../data/site';
+import { engagementFaqs } from '../data/faq';
+import photo from '../assets/brand/team-photo.png';
+const values = [
+  { icon: 'target', title: 'Mission-driven', text: 'We deliver sustainable digital solutions that create real business value and long-term success.' },
+  { icon: 'zap', title: 'Innovation first', text: 'We embrace new technologies and fresh ideas to keep our clients ahead in a changing landscape.' },
+  { icon: 'heart', title: 'Client-centric', text: 'We build lasting relationships through trust, transparency and consistent delivery.' },
+  { icon: 'globe', title: 'Global reach', text: 'We serve clients worldwide with scalable solutions that cross borders and industries.' },
+];
+const milestones = [
+  { year: '2015', title: 'Company founded', text: 'Started with a vision to revolutionise digital solutions.' },
+  { year: '2017', title: 'First major client', text: 'Secured partnerships with leading enterprises.' },
+  { year: '2019', title: 'Team expansion', text: 'Grew to 20+ talented professionals.' },
+  { year: '2021', title: 'Global recognition', text: 'Passed the 100+ successful projects milestone.' },
+];
+---
+<Base title="About Us" description={`The Revolution Technologies has built software and delivered digital services since ${SITE.founded}. Meet the company, our values and our story.`}>
+  <PageHeader eyebrow="Our story" title="Building the future of digital solutions" description="A purpose-driven team of developers, designers and operators dedicated to digital solutions that transform businesses." />
+  <section class="section">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow">Our mission</p><h2 class="h-section">Sustainable digital solutions for ambitious teams</h2>
+        <p class="mt-5 leading-relaxed">We are a purpose-driven team of developers, designers and strategists who aim to make your success scalable. We combine creativity and technical expertise to deliver solutions that exceed expectations.</p>
+        <p class="mt-4 leading-relaxed">We embrace fresh ideas and modern technologies to keep your business ahead in a fast-changing digital world.</p>
+        <dl class="mt-8 grid grid-cols-3 gap-6">{STATS.map((s) => <div><dd class="font-display text-3xl font-bold text-navy-900">{s.value}</dd><dt class="mt-1 text-sm">{s.label}</dt></div>)}</dl>
+      </div>
+      <Image src={photo} alt="The Revolution Technologies team celebrating together" widths={[500, 720]} sizes="(min-width:1024px) 40vw, 90vw" class="w-full rounded-2xl border border-line shadow-lift" />
+    </div>
+  </section>
+  <section class="section bg-navy-50"><div class="container-x"><SectionHead eyebrow="Values" title="What we stand for" />
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{values.map((v) => <li class="card p-6" data-reveal><span class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={v.icon} /></span><h3 class="font-display text-lg font-bold">{v.title}</h3><p class="mt-2 text-sm leading-relaxed">{v.text}</p></li>)}</ul></div></section>
+  <section class="section"><div class="container-x"><SectionHead eyebrow="Milestones" title="Our journey" />
+    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{milestones.map((m) => <li class="border-t-4 border-gold-400 pt-4" data-reveal><p class="font-display text-3xl font-extrabold text-navy-900">{m.year}</p><h3 class="mt-2 font-display font-bold">{m.title}</h3><p class="mt-1 text-sm">{m.text}</p></li>)}</ol></div></section>
+  <section class="section bg-navy-50"><div class="container-x max-w-3xl"><h2 class="mb-8 text-center text-3xl font-bold">Working with us</h2><Faq items={engagementFaqs} /></div></section>
+  <div class="pt-16 md:pt-24"><CtaBand /></div>
+</Base>

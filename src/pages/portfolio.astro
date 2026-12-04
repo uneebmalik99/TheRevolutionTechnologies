@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { projects, featured, platforms, upwork } from '../data/work';
+const count = (pl: string) => projects.filter((p) => p.platforms.includes(pl as never)).length;
+---
+<Base title="Portfolio" description="Web platforms, iOS apps and Android apps built by The Revolution Technologies for clients in shipping, e-commerce, hospitality, finance and more, with live links.">
+  <PageHeader eyebrow="Our work" title="Products we have designed, built and shipped" description={`${projects.length} live products across web, iOS and Android, with links to every site and store listing.`} />
+  <section class="section pb-8">
+    <div class="container-x">
+      <article class="card overflow-hidden" data-reveal>
+        <div class="grid gap-3 bg-navy-50 p-4 sm:grid-cols-3 md:p-6">
+          {featured.images.map((im) => <Image src={im.src} alt={im.alt} widths={[400, 700]} sizes="(min-width:640px) 30vw, 90vw" class="aspect-[16/10] w-full rounded-lg border border-line object-cover object-top" />)}
+        </div>
+        <div class="grid gap-6 p-6 md:grid-cols-[1.3fr_1fr] md:p-10">
+          <div><p class="eyebrow">{featured.badge}</p><h2 class="text-3xl font-bold">{featured.title}</h2><p class="mt-3 leading-relaxed">{featured.description}</p><a class="btn btn-navy mt-6" href={featured.href} target="_blank" rel="noopener noreferrer">View Envoy Hotel <Icon name="external" class="h-4 w-4" /><span class="sr-only">(opens in a new tab)</span></a></div>
+          <ul class="space-y-3">{featured.highlights.map((h) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-gold-600" />{h}</li>)}</ul>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-x">
+      <div role="group" aria-label="Filter projects by category" class="mb-8 flex flex-wrap gap-2" id="filters">
+        <button type="button" class="btn btn-navy" data-filter="all" aria-pressed="true">All ({projects.length})</button>
+        {platforms.map((c) => <button type="button" class="btn btn-ghost" data-filter={c} aria-pressed="false">{c === 'Web' ? 'Web apps' : c === 'iOS' ? 'iOS apps' : 'Android apps'} ({count(c)})</button>)}
+      </div>
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="projects">
+        {projects.map((p) => (
+          <li class="card card-hover flex flex-col overflow-hidden" data-platforms={p.platforms.join(',')}>
+            {p.image
+              ? <div class:list={['flex aspect-[4/3] items-center justify-center', p.logo ? 'bg-white p-8' : 'bg-navy-50']}><Image src={p.image} alt={p.imageAlt ?? p.title} widths={[400, 700]} sizes="(min-width:1024px) 30vw, (min-width:768px) 45vw, 90vw" class:list={[p.logo ? 'max-h-full w-auto max-w-full object-contain' : 'h-full w-full object-cover']} /></div>
+              : <div class="flex aspect-[4/3] items-center justify-center bg-navy-900 p-6 text-center font-display text-xl font-bold text-gold-400" aria-hidden="true">{p.title}</div>}
+            <div class="flex flex-1 flex-col p-5">
+              <ul class="flex flex-wrap gap-2" aria-label="Platforms">{p.platforms.map((t) => <li class="rounded-full bg-navy-50 px-2.5 py-1 text-xs font-semibold text-navy-800">{t}</li>)}</ul>
+              <h3 class="mt-3 text-lg font-bold">{p.title}</h3>
+              {p.description && <p class="mt-2 text-sm leading-relaxed">{p.description}</p>}
+              <ul class="mt-auto flex flex-wrap gap-x-4 gap-y-2 pt-4">
+                {p.links.map((l) => <li><a class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-navy-900 hover:underline" href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<span class="sr-only"> for {p.title} (opens in a new tab)</span><Icon name="external" class="h-3.5 w-3.5" /></a></li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p id="no-results" hidden class="py-10 text-center">No projects in this category yet.</p>
+      <p class="mt-10 text-center text-sm">More client work and reviews on our <a class="font-semibold underline" href={upwork} target="_blank" rel="noopener noreferrer">Upwork profile<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    </div>
+  </section>
+  <CtaBand title="Have a project in mind?" />
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+  const items = document.querySelectorAll<HTMLElement>('#projects > li');
+  const empty = document.getElementById('no-results')!;
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter!;
+    buttons.forEach((x) => { const on = x === b; x.setAttribute('aria-pressed', String(on)); x.classList.toggle('btn-navy', on); x.classList.toggle('btn-ghost', !on); });
+    let n = 0;
+    items.forEach((li) => { const show = f === 'all' || (li.dataset.platforms ?? '').split(',').includes(f); li.hidden = !show; if (show) n++; });
+    empty.hidden = n > 0;
+  }));
+</script>

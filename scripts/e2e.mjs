@@ -77,11 +77,33 @@ await p.screenshot({ path: '/tmp/shot-dropdown.png' });
 await p.locator('#svc-panel a[href="/services/ecommerce/"]').click(); await p.waitForURL('**/services/ecommerce/');
 ok((await p.locator('h1').innerText()).length > 0, 'dropdown navigates to pillar page');
 
+// Portfolio: one slider per category, a category nav that scrolls to each, arrows that move the track
 await p.goto(BASE + '/portfolio/');
-const total = await p.locator('#projects > li').count();
-await p.locator('#filters button[data-filter="iOS"]').click();
-const visible = await p.locator('#projects > li:visible').count();
-ok(visible > 0 && visible < total, `portfolio filter (${visible}/${total})`);
+const cats = await p.locator('.cat-chip[data-cat]').count();
+ok(cats >= 2 && (await p.locator('[data-slider]').count()) === cats, `portfolio has a slider for each of its ${cats} categories`);
+await p.locator('.cat-chip[data-cat="mobile"]').click();
+await p.waitForTimeout(1200);
+ok(await p.evaluate(() => { const r = document.getElementById('mobile').getBoundingClientRect(); return r.top > 60 && r.top < innerHeight * 0.45; }), 'category chip scrolls to its section below the sticky bars');
+ok((await p.locator('.cat-chip[data-cat="mobile"]').getAttribute('aria-current')) === 'true', 'category chip highlights the section in view');
+const slider = p.locator('#mobile [data-slider]');
+const track = slider.locator('[data-track]');
+ok(await slider.locator('[data-next]').isEnabled() && await slider.locator('[data-prev]').isDisabled(), 'slider starts at the first card (previous disabled, next enabled)');
+const x0 = await track.evaluate((e) => e.scrollLeft);
+await slider.locator('[data-next]').click(); await p.waitForTimeout(900);
+const x1 = await track.evaluate((e) => e.scrollLeft);
+ok(x1 > x0 + 100, `slider next moves the track (${Math.round(x0)} to ${Math.round(x1)})`);
+await slider.locator('[data-prev]').click(); await p.waitForTimeout(900);
+ok((await track.evaluate((e) => e.scrollLeft)) < x1 - 100, 'slider previous moves the track back');
+for (let k = 0; k < 12 && await slider.locator('[data-next]').isEnabled(); k++) { await slider.locator('[data-next]').click(); await p.waitForTimeout(500); }
+ok(await slider.locator('[data-next]').isDisabled(), 'slider reaches the last card (next disabled)');
+// Keyboard: the track is a focusable region and the arrow keys step one card at a time, despite scroll snapping
+await track.focus();
+const k0 = await track.evaluate((e) => e.scrollLeft);
+await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(700);
+const k1 = await track.evaluate((e) => e.scrollLeft);
+await p.keyboard.press('ArrowRight'); await p.waitForTimeout(700);
+const k2 = await track.evaluate((e) => e.scrollLeft);
+ok(k1 < k0 - 50 && k2 > k1 + 50, `slider scrolls by keyboard arrows (${Math.round(k0)}, ${Math.round(k1)}, ${Math.round(k2)})`);
 
 await p.goto(BASE + '/faq/');
 const d = p.locator('details').first(); await d.locator('summary').click();

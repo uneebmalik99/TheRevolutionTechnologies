@@ -10,6 +10,7 @@ import strongWomen from '../assets/work/strong-women.webp';
 import mesob from '../assets/partners/mesob.jpg';
 import afg from '../assets/partners/afg.webp';
 import line3 from '../assets/partners/3line.webp';
+import workflow from '../assets/work/automation-workflow.webp';
 
 /** Source: the company's portfolio document and media folder (4 Dec 2026). Admin/login portals are intentionally not linked. */
 export const platforms = ['Web', 'iOS', 'Android'] as const;
@@ -20,7 +21,21 @@ export interface Project {
   slug: string; title: string; platforms: Platform[];
   links: { label: string; href: string }[];
   description?: string; image?: ImageMetadata; imageAlt?: string; logo?: boolean; video?: Video;
+  /** 'contain' shows the whole picture (diagrams, portrait artwork) instead of filling and cropping the card frame. */
+  fit?: 'contain';
+  /** Extra portfolio categories. Web and mobile come from `platforms` (Web → web apps, iOS or Android → mobile apps). */
+  also?: Category[];
+  /** Tools or labels shown as chips beside the platforms, for example 'n8n'. */
+  tags?: string[];
 }
+
+/** Portfolio categories in display order. Each gets its own slider; empty ones are hidden. To add one, add it here, add its id to `Category`, and tag projects with `also`. */
+export type Category = 'web' | 'mobile' | 'automation';
+export const categories: { id: Category; title: string; text: string; icon: string }[] = [
+  { id: 'web', title: 'Web apps', text: 'Booking, finance, shipping and e-commerce platforms, portals and business websites.', icon: 'code' },
+  { id: 'mobile', title: 'Mobile apps', text: 'iOS and Android apps on the App Store and Google Play, from logistics and commerce to AI assistants and communities.', icon: 'phone' },
+  { id: 'automation', title: 'Automation & AI', text: 'Workflows that connect business tools, and products with AI at their core.', icon: 'zap' },
+];
 
 const web = (href: string, label = 'Visit website') => ({ label, href });
 const ios = (href: string) => ({ label: 'App Store', href });
@@ -33,12 +48,12 @@ export const projects: Project[] = [
   { slug: 'meksova', title: 'Meksova', platforms: ['Web'], links: [web('https://meksova.com/')], description: 'A finance business platform with a customer portal.', video: vid('meksova') },
   { slug: 'mesob-store', title: 'Mesob Store', platforms: ['Web', 'iOS'], links: [web('https://mesobstore.com/'), ios('https://apps.apple.com/us/app/mesob-store/id1617565954')],
     description: 'An e-commerce platform with a companion iOS app.', image: mesob, imageAlt: 'Mesob Store logo', logo: true, video: vid('mesob-store') },
-  { slug: 'gigaaa', title: 'GIGAAA AI Personal Assistant', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/gigaaa-ai-personal-assistant/id1166854619')],
+  { slug: 'gigaaa', title: 'GIGAAA AI Personal Assistant', platforms: ['iOS'], also: ['automation'], links: [ios('https://apps.apple.com/us/app/gigaaa-ai-personal-assistant/id1166854619')],
     description: 'An AI personal assistant app.', image: gigaaa, imageAlt: 'GIGAAA AI assistant workspace on a laptop and phone', video: vid('gigaaa-ai') },
   { slug: 'playdate', title: 'Playdate: Single Parent Dating', platforms: ['iOS', 'Android'], links: [ios('https://apps.apple.com/gb/app/playdate-single-parent-dating/id1543519091'), droid('https://play.google.com/store/apps/details?id=com.playdatedatingapp')],
     image: playdateA, imageAlt: 'Playdate app screens on phones' },
   { slug: 'strong-women-project', title: 'The Strong Women Project', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/the-strong-women-project/id6781627275')],
-    image: strongWomen, imageAlt: 'The Strong Women Project app screens' },
+    image: strongWomen, imageAlt: 'The Strong Women Project app screens', fit: 'contain' },
   { slug: 'nxt-flight', title: 'NXT Flight', platforms: ['Web'], links: [web('https://nxtflight.com/')], description: 'A travel and flight services platform.' },
   { slug: 'afg-shipping', title: 'AFG Shipping', platforms: ['Web', 'iOS'], links: [web('http://afgshipping.com/'), ios('https://apps.apple.com/in/app/afg-shipping/id6748060033')],
     description: 'A shipping and logistics solution on web and iOS.', image: afg, imageAlt: 'AFG Global Shipping logo', logo: true },
@@ -52,15 +67,28 @@ export const projects: Project[] = [
   { slug: 'itp', title: 'ITP', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/itp/id1378157057')] },
   { slug: 'olfat-export', title: 'Olfat Export', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/olfat-export/id6738284927')],
     description: 'Shipping management app with integrated payment processing and route optimization.', image: olfat, imageAlt: 'Olfat mobile app screens' },
-  { slug: 'nextup-sports-ai', title: 'NextUp Sports AI', platforms: ['iOS'], links: [ios('https://apps.apple.com/us/app/nextup-sports-ai/id6612027434')] },
+  { slug: 'nextup-sports-ai', title: 'NextUp Sports AI', platforms: ['iOS'], also: ['automation'], links: [ios('https://apps.apple.com/us/app/nextup-sports-ai/id6612027434')] },
   { slug: 'galaxy-shipping', title: 'Galaxy Shipping', platforms: ['Android'], links: [droid('https://play.google.com/store/apps/details?id=com.galaxyshipping.app')] },
   { slug: 'american-shipping-and-towing', title: 'American Shipping & Towing', platforms: ['Android'], links: [droid('https://play.google.com/store/apps/details?id=com.americanshippingandtowing')],
     description: 'Mobile solution for logistics management with real-time tracking and automated workflows.', image: americanShipping, imageAlt: 'American Shipping and Towing mobile app screens' },
   { slug: 'a42-app', title: 'A42 App', platforms: ['Android'], links: [droid('https://play.google.com/store/apps/details?id=com.a42appen')] },
+  { slug: 'hotel-guest-journey-automation', title: 'Hotel guest-journey automation', platforms: [], also: ['automation'], tags: ['n8n', 'Example workflow'], links: [],
+    description: 'An n8n workflow that moves bookings, guest messages and reminders between hotel systems without manual copying.', image: workflow, imageAlt: 'n8n workflow diagram for a hotel guest journey', fit: 'contain' },
 ];
 
+/** The categories a project is listed under, in display order. */
+export const categoriesOf = (p: Project): Category[] => {
+  const set = new Set<Category>(p.also ?? []);
+  if (p.platforms.includes('Web')) set.add('web');
+  if (p.platforms.some((x) => x === 'iOS' || x === 'Android')) set.add('mobile');
+  return categories.map((c) => c.id).filter((id) => set.has(id));
+};
+/** Projects with a picture or video first, otherwise in the order above. */
+export const showcaseOrder = (list: Project[]) => [...list].sort((a, b) => Number(Boolean(b.video || b.image)) - Number(Boolean(a.video || a.image)));
+export const inCategory = (id: Category) => showcaseOrder(projects.filter((p) => categoriesOf(p).includes(id)));
+
 export const featured = {
-  badge: 'Featured product', title: 'Envoy Hotel',
+  slug: 'envoy-hotel', badge: 'Featured product', title: 'Envoy Hotel',
   description: 'A hotel management platform that unifies booking systems, guest services and property operations, with AI-powered insights for personalised service.',
   highlights: ['Streamlined booking and check-in', 'Real-time room availability and inventory management', 'Personalised guest experiences powered by AI insights'],
   href: 'https://envoyhotel.com/',

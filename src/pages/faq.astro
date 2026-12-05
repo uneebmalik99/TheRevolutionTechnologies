@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
+import BgShapes from '../components/BgShapes.astro';
 import { generalFaqs, engagementFaqs, techFaqs, hiringFaqs } from '../data/faq';
 const sections = [{ id: 'general', t: 'General', i: generalFaqs }, { id: 'engagement', t: 'Working together', i: engagementFaqs }, { id: 'technology', t: 'Technology', i: techFaqs }, { id: 'hiring', t: 'Hiring', i: hiringFaqs }];
 const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sections.flatMap((s) => s.i).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base title="FAQ" description="Answers about pricing, timelines, ownership, support, technology and hiring at The Revolution Technologies." schema={schema}>
   <PageHeader eyebrow="FAQ" title="Frequently asked questions" description="Everything you need to know before you start." />
-  <section class="section"><div class="container-x max-w-3xl grid gap-12">
+  <section class="section relative isolate"><BgShapes layout="a" /><div class="container-x max-w-3xl grid gap-12">
     {sections.map((s) => <section id={s.id}><h2 class="mb-5 text-2xl font-bold">{s.t}</h2><Faq items={s.i} /></section>)}
   </div></section>
   <CtaBand title="Still have a question?" />

@@ -4,7 +4,7 @@ import { SITE } from '../data/site';
 const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const f = 'mb-1.5 block text-sm font-semibold text-navy-900';
 ---
-<form id="contact-form" method="post" action="/api/contact/" novalidate class="card grid gap-5 p-6 md:p-8">
+<form id="contact-form" method="post" action="/api/contact/" novalidate class="card grid gap-5 p-6 transition-shadow duration-300 focus-within:shadow-lift focus-within:ring-4 focus-within:ring-blue-500/10 md:p-8">
   <noscript><p class="rounded-lg bg-gold-400/20 p-3 text-sm">JavaScript is needed to send this form. Please email <a class="font-semibold underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> instead.</p></noscript>
   <div class="grid gap-5 md:grid-cols-2">
     <div><label class={f} for="c-name">Full name <span aria-hidden="true">*</span></label><input class="field" id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err" /><p id="c-name-err" class="mt-1 min-h-5 text-sm text-red-700" role="alert"></p></div>

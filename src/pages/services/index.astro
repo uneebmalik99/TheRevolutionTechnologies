@@ -5,12 +5,14 @@ import PageHeader from '../../components/PageHeader.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Illustration from '../../components/Illustration.astro';
+import BgShapes from '../../components/BgShapes.astro';
 import { pillarContent } from '../../data/pillar-content';
 import { pillars, countItems, totalServices, catalogue, anchor, process } from '../../data/services';
 ---
 <Base title="Services" description={`Development, customer support, social media marketing and SEO, automation, e-commerce, lead generation and back-office services: ${totalServices} services from The Revolution Technologies.`}>
   <PageHeader eyebrow="Our services" title="Everything your business needs, from one team" description={`${totalServices} services in ${catalogue.length} categories. Start with a headline area or browse the full catalogue below.`} />
-  <section class="section">
+  <section class="section relative isolate">
+    <BgShapes layout="a" />
     <div class="container-x">
       <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {pillars.map((p) => (
@@ -28,12 +30,13 @@ import { pillars, countItems, totalServices, catalogue, anchor, process } from '
       </ul>
     </div>
   </section>
-  <section class="section bg-navy-50" id="catalogue">
+  <section class="section relative isolate bg-navy-50" id="catalogue">
+    <BgShapes layout="c" />
     <div class="container-x">
       <SectionHead eyebrow="Full catalogue" title="All services at a glance" text="Every category and sub-category we offer." />
       <div class="grid gap-6 lg:grid-cols-3">
         {catalogue.map((c, i) => (
-          <section class="card p-6" data-reveal id={anchor(c.title)}>
+          <section class="card card-hover p-6" data-reveal id={anchor(c.title)}>
             <h3 class="font-display text-lg font-bold"><span class="mr-2 text-gold-600">{String(i + 1).padStart(2, '0')}</span>{c.title}</h3>
             <ul class="mt-4 space-y-3 text-sm">
               {c.subs.map((s) => <li><p class="font-semibold text-navy-900">{s.title}</p><p class="mt-0.5 leading-relaxed">{s.items.map((x) => x.name).join(' · ')}</p></li>)}
@@ -43,10 +46,11 @@ import { pillars, countItems, totalServices, catalogue, anchor, process } from '
       </div>
     </div>
   </section>
-  <section class="section">
+  <section class="section relative isolate">
+    <BgShapes layout="b" />
     <div class="container-x">
       <SectionHead eyebrow="How we work" title="A proven delivery process" center />
-      <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{process.map((s) => <li class="card p-6"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-navy-900 font-display text-sm font-bold text-white">{s.step}</span><h3 class="mt-4 font-display text-lg font-bold">{s.title}</h3><p class="mt-2 text-sm">{s.text}</p></li>)}</ol>
+      <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{process.map((s, i) => <li class="card card-hover p-6"><span style={`--i:${i}`} class="step-glow relative flex h-10 w-10 items-center justify-center rounded-full bg-navy-900 font-display text-sm font-bold text-white">{s.step}</span><h3 class="mt-4 font-display text-lg font-bold">{s.title}</h3><p class="mt-2 text-sm">{s.text}</p></li>)}</ol>
     </div>
   </section>
   <CtaBand />

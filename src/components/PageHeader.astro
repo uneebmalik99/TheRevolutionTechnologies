@@ -1,13 +1,25 @@
 ---
+import BgShapes from './BgShapes.astro';
 interface Props { eyebrow?: string; title: string; description?: string }
 const { eyebrow, title, description } = Astro.props;
+const words = title.split(' ');
+// One period of the wave is 1440 units wide and the path holds two, so sliding it by half loops seamlessly.
+const front = 'M0 40C240 80 480 80 720 40S1200 0 1440 40S1920 80 2160 40S2640 0 2880 40V80H0Z';
+const back = 'M0 30C240 70 480 70 720 30S1200 -10 1440 30S1920 70 2160 30S2640 -10 2880 30V80H0Z';
 ---
-<section class="no-reveal relative overflow-hidden bg-navy-900 text-white">
-  <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:48px 48px" aria-hidden="true"></div>
-  <div class="container-x relative py-16 md:py-24">
-    {eyebrow && <p style="--d:0ms" class="enter mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">{eyebrow}</p>}
-    <h1 style="--d:80ms" class="enter max-w-3xl font-display text-4xl font-extrabold leading-[1.1] !text-white md:text-5xl">{title}</h1>
-    {description && <p style="--d:160ms" class="enter mt-5 max-w-2xl text-lg leading-relaxed text-navy-100">{description}</p>}
-    <div style="--d:240ms" class="enter mt-8 empty:hidden"><slot /></div>
+<section class="no-reveal relative isolate overflow-hidden bg-navy-950 text-white">
+  <div class="ph-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 30%,#000 25%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 25%,transparent 70%)" aria-hidden="true"></div>
+  <BgShapes tone="dark" layout="hero" />
+  <div class="container-x relative pb-28 pt-16 md:pb-36 md:pt-24">
+    {eyebrow && <p style="--d:0ms" class="enter glass mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-400"><span class="art-pulse h-2 w-2 rounded-full bg-gold-400"></span>{eyebrow}</p>}
+    <h1 class="max-w-3xl font-display text-4xl font-extrabold leading-[1.1] !text-white md:text-5xl"><span class="sr-only">{title}</span><span aria-hidden="true">{words.map((w, i) => <><span class="open-word" style={`--w:${i}`}>{w}</span>{' '}</>)}</span></h1>
+    <span class="ph-bar" aria-hidden="true"></span>
+    {description && <p style="--d:350ms" class="enter mt-5 max-w-2xl text-lg leading-relaxed text-navy-100">{description}</p>}
+    <div style="--d:450ms" class="enter mt-8 empty:hidden"><slot /></div>
+  </div>
+  <div class="ph-wave" aria-hidden="true">
+    <svg viewBox="0 0 2880 80" preserveAspectRatio="none"><path d={back} /></svg>
+    <svg viewBox="0 0 2880 80" preserveAspectRatio="none"><path d={front} /></svg>
   </div>
 </section>

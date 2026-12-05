@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
+import BgShapes from './BgShapes.astro';
 const items = [
   { icon: 'cpu', t: 'AI receptionist', d: 'Answers, qualifies and books, day and night.' },
   { icon: 'headset', t: 'Chatbots and voice agents', d: 'Website chat and inbound calls handled for you.' },
@@ -15,7 +16,8 @@ const inputs = ['Forms and website', 'WhatsApp and SMS', 'Email inbox', 'CRM and
 const outputs = ['Instant replies', 'Bookings made', 'Records updated', 'Team alerted'];
 const tools = ['n8n', 'WhatsApp', 'Email', 'CRM', 'Google Sheets', 'Web forms', 'Calendars', 'Payments', 'Webhooks and APIs'];
 ---
-<section class="section">
+<section class="section relative isolate">
+  <BgShapes layout="b" />
   <div class="container-x">
     <SectionHead eyebrow="What we automate" title="Eight places most teams lose hours" text="Start with one, add the rest when it pays off." />
     <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -26,7 +28,8 @@ const tools = ['n8n', 'WhatsApp', 'Email', 'CRM', 'Google Sheets', 'Web forms', 
   </div>
 </section>
 
-<section class="section bg-navy-950 text-white">
+<section class="section relative isolate bg-navy-950 text-white">
+  <BgShapes tone="dark" layout="b" />
   <div class="container-x">
     <div class="mb-12 max-w-2xl" data-reveal><p class="eyebrow !text-gold-400">Watch it flow</p><h2 class="h-section !text-white">Inputs in, finished work out</h2><p class="mt-4 text-navy-100">Anything that arrives is read, decided on and routed by the automation, with a person in the loop where judgement is needed.</p></div>
     <div class="grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
@@ -41,7 +44,8 @@ const tools = ['n8n', 'WhatsApp', 'Email', 'CRM', 'Google Sheets', 'Web forms', 
   </div>
 </section>
 
-<section class="section">
+<section class="section relative isolate">
+  <BgShapes layout="c" />
   <div class="container-x grid gap-10 lg:grid-cols-2">
     <div>
       <p class="eyebrow">Estimate</p><h2 class="h-section">How much time could this free up?</h2>
@@ -57,10 +61,11 @@ const tools = ['n8n', 'WhatsApp', 'Email', 'CRM', 'Google Sheets', 'Web forms', 
   </div>
 </section>
 
-<section class="section bg-navy-50">
+<section class="section relative isolate bg-navy-50">
+  <BgShapes layout="b" />
   <div class="container-x">
     <SectionHead eyebrow="Integrations" title="Works with the tools you already use" text="Most tools that offer an API, webhook or integration can be connected. We confirm yours in the audit." />
-    <ul class="flex flex-wrap justify-center gap-3">{tools.map((t) => <li class="rounded-full border border-navy-900/15 bg-white px-5 py-2.5 text-sm font-medium text-navy-800 shadow-sm">{t}</li>)}</ul>
+    <ul class="flex flex-wrap justify-center gap-3">{tools.map((t) => <li class="rounded-full border border-navy-900/15 bg-white px-5 py-2.5 text-sm font-medium text-navy-800 shadow-sm transition hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-card">{t}</li>)}</ul>
   </div>
 </section>
 

@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import TechStack from '../components/TechStack.astro';
 import CtaBand from '../components/CtaBand.astro';
+import BgShapes from '../components/BgShapes.astro';
 import { stack, stackTotal } from '../data/stack';
 ---
 <Base title="Technology Stack" description={`The ${stackTotal}+ tools and technologies we use across web, mobile, AI, automation, outreach, support, marketing and back-office work.`}>
   <PageHeader eyebrow="Technology" title="The stack behind our services" description={`${stackTotal} tools and technologies across nine areas. We pick what fits your project rather than forcing one stack.`} />
-  <section class="section pt-8 md:pt-12">
+  <section class="section relative isolate pt-8 md:pt-12">
+    <BgShapes layout="b" />
     <div class="container-x">
       <ul class="mb-12 flex flex-wrap gap-2">{stack.map((s) => <li><a href={`#${s.id}`} class="inline-flex rounded-full border border-navy-900/15 px-3.5 py-1.5 text-sm font-medium text-navy-800 transition hover:border-navy-900 hover:bg-navy-900 hover:text-white">{s.title}</a></li>)}</ul>
       <TechStack sections={stack} />

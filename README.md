@@ -17,7 +17,7 @@ Astro 7 + TypeScript + Tailwind CSS 4. Pages are prerendered to static HTML; onl
 ## Content lives in `src/data/`
 
 - `services.ts` + `catalogue.json`: the 9-category / 105-service catalogue and the 7 service pillar pages built from it.
-- `work.ts`: portfolio entries (add a product by adding one object; images go in `src/assets/work/`).
+- `work.ts`: portfolio entries. Add a project by adding one object to `projects` (images go in `src/assets/work/`, videos and posters in `public/media/`). It appears in the Web apps slider if `platforms` includes `'Web'`, in Mobile apps if it includes `'iOS'` or `'Android'`, and in any extra category named in `also` (for example `also: ['automation']`). A project with no picture gets a designed placeholder card. To add a new category, add its id to `Category` and an entry to `categories`; empty categories are hidden.
 - `team.ts`, `jobs.ts`, `faq.ts`, `site.ts` (contact details, nav, headline figures).
 
 ## Contact form

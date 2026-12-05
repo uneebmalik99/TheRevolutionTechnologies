@@ -44,6 +44,25 @@
   .card { @apply rounded-2xl border border-line bg-white shadow-card; }
   .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift; }
   .field { @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 aria-[invalid=true]:border-red-600; }
+
+  /* Buttons: light sweeps across on hover, solid buttons lift, a trailing icon nudges forward. */
+  .btn { position: relative; isolation: isolate; overflow: hidden; }
+  .btn-gold::after, .btn-navy::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / .55) 50%, transparent 75%); transform: translateX(-130%); transition: transform .75s cubic-bezier(.2,.7,.2,1); }
+  .btn-navy::after { background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / .2) 50%, transparent 75%); }
+  .btn-gold:hover::after, .btn-navy:hover::after { transform: translateX(130%); }
+  .btn-gold:hover { translate: 0 -2px; box-shadow: 0 12px 28px -12px rgb(242 183 5 / .9); }
+  .btn-navy:hover { translate: 0 -2px; box-shadow: 0 12px 28px -12px rgb(8 46 83 / .75); }
+  .btn-ghost:hover, .btn-ghost-light:hover { translate: 0 -2px; }
+  .btn > svg:last-child { transition: translate .25s ease; }
+  .btn:hover > svg:last-child { translate: 3px 0; }
+
+  /* Cards that lift on hover also light up a gold-to-blue border. */
+  .card-hover { position: relative; }
+  .card-hover::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+    background: linear-gradient(135deg, var(--color-gold-400), rgb(30 111 217 / .55) 45%, transparent 75%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .card-hover:hover::after { opacity: 1; }
 }
 
 /* Entrance animation for above-the-fold content (CSS only, no JS needed). */
@@ -65,14 +84,14 @@
 .mobile-panel[data-open='true'] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .mobile-panel li { opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .25s ease; }
 .mobile-panel[data-open='true'] li { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 30ms + 60ms); }
-#site-header { transition: box-shadow .25s ease, background-color .25s ease; }
+#site-header { transition: box-shadow .25s ease, background-color .25s ease; view-transition-name: site-header; }
 #site-header[data-scrolled='true'] { box-shadow: 0 6px 24px -12px rgb(8 46 83 / 0.35); }
 details > summary + * { animation: rise .3s ease both; }
 .card-hover:hover .lift-icon { transform: translateY(-2px) rotate(-4deg); }
 .lift-icon { transition: transform .25s ease; }
 
 /* Scroll reveal: only hides content when JS has confirmed it can reveal it. */
-.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0ms); }
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease var(--d, 0ms), transform .6s ease var(--d, 0ms), translate .3s ease, scale .3s ease, box-shadow .3s ease, border-color .3s ease, background-color .3s ease; }
 .js [data-reveal='zoom'] { transform: scale(.95); }
 .js [data-reveal='left'] { transform: translateX(-24px); }
 .js [data-reveal='right'] { transform: translateX(24px); }
@@ -141,6 +160,203 @@ details > summary + * { animation: rise .3s ease both; }
 }
 
 /* Performance: skip rendering and animating what is off screen */
-.illo.paused *, .paused-anim, .paused-anim * { animation-play-state: paused !important; }
+.illo.paused *, .bg-shapes.paused *, .paused-anim, .paused-anim * { animation-play-state: paused !important; }
 main > section:not(:first-of-type), main > div > section { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 .marquee { will-change: transform; }
+
+/* ---------- Background shapes (BgShapes.astro) ----------
+   Blobs are radial gradients, never blur filters, and only transform and opacity animate, so motion stays on the compositor.
+   All motion is declared under prefers-reduced-motion: no-preference; with reduced motion the shapes are still. */
+.bg-shapes {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; contain: strict;
+  --b1: rgb(30 111 217 / .12); --b2: rgb(254 206 60 / .22); --ring: rgb(8 46 83 / .09); --ring2: rgb(242 183 5 / .5);
+  --dot: rgb(8 46 83 / .16); --a1: #f2b705; --a2: rgb(30 111 217 / .6); --a3: rgb(8 46 83 / .3);
+}
+.bg-shapes[data-tone='dark'] {
+  --b1: rgb(30 111 217 / .34); --b2: rgb(254 206 60 / .16); --ring: rgb(255 255 255 / .1); --ring2: rgb(254 206 60 / .4);
+  --dot: rgb(255 255 255 / .17); --a1: #fece3c; --a2: #5a9bf0; --a3: rgb(255 255 255 / .5);
+}
+.shp-flip { transform: scaleX(-1); }
+.shp { position: absolute; } /* no display here: it would beat the max-md:hidden utility */
+.shp-blob { border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); }
+.shp-ring, .shp-orbit { border-radius: 50%; border: 1.5px solid var(--ring); }
+.shp-ring.dash { border: 2px dashed var(--ring2); }
+.shp-orbit::after { content: ''; position: absolute; top: -5px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--a1); box-shadow: 0 0 14px 2px var(--a1); }
+.shp-dots { background: radial-gradient(var(--dot) 1.5px, transparent 1.8px) 0 0 / 18px 18px; -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent); mask-image: radial-gradient(closest-side, #000 35%, transparent); }
+.shp-acc { width: 1.4rem; height: 1.4rem; color: var(--c, var(--a1)); overflow: visible; }
+.shp-acc.wide { width: 3rem; height: 1rem; }
+.shp-diamond { width: .85rem; height: .85rem; border: 2px solid var(--c, var(--a2)); border-radius: 3px; rotate: 45deg; }
+.shp-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--c, var(--a1)); box-shadow: 0 0 12px var(--c, var(--a1)); }
+.shp-sys > * { position: absolute; }
+.shp-sys > :nth-child(1) { inset: 0; }
+.shp-sys > :nth-child(2) { inset: 14%; }
+.shp-sys > :nth-child(3) { inset: 27%; }
+.shp-sys > :nth-child(4) { inset: 6%; }
+.shp-sys > .sys-core { inset: 36%; border-radius: 50%; background: radial-gradient(closest-side, var(--b2), transparent); }
+@media (max-width: 767px) { .shp-sys { scale: .6; right: -14rem !important; opacity: .55; } }
+/* Pointer parallax: Base.astro sets --px and --py (-0.5 to 0.5) on the hero; --z is each layer's depth. */
+.bg-shapes[data-parallax] .shp { translate: calc(var(--px, 0) * var(--z, 20) * 2px) calc(var(--py, 0) * var(--z, 20) * 2px); transition: translate .9s cubic-bezier(.2,.7,.2,1); }
+.px-layer { translate: calc(var(--px, 0) * var(--z, 10) * 2px) calc(var(--py, 0) * var(--z, 10) * 2px); transition: translate .9s cubic-bezier(.2,.7,.2,1); }
+.px-tilt { transform: perspective(1400px) rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -7deg)); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: no-preference) {
+  .shp { animation: var(--anim, none); }
+  .shp-blob { --anim: shp-drift var(--dur, 26s) ease-in-out infinite alternate; }
+  .shp-ring { --anim: shp-breathe var(--dur, 14s) ease-in-out infinite; }
+  .shp-ring.dash, .shp-orbit { --anim: shp-spin var(--dur, 40s) linear infinite; }
+  .shp-dots { --anim: shp-bob var(--dur, 16s) ease-in-out infinite; }
+  .shp-acc, .shp-diamond, .shp-dot { --anim: shp-float var(--dur, 8s) ease-in-out var(--delay, 0s) infinite; }
+  .shp-sys > :nth-child(2) { animation: shp-spin 70s linear infinite; }
+  .shp-sys > :nth-child(3) { animation: shp-spin 22s linear infinite; }
+  .shp-sys > :nth-child(4) { animation: shp-spin 46s linear infinite reverse; }
+  .shp-sys > .sys-core { animation: shp-breathe 9s ease-in-out infinite; }
+}
+/* Outside heroes, shapes also drift at different depths as their section scrolls past. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bg-shapes:not([data-parallax]) .shp { animation: var(--anim, none), shp-par auto linear both; animation-timeline: auto, view(); }
+  }
+}
+@keyframes shp-drift { to { transform: translate3d(var(--dx, 40px), var(--dy, -30px), 0) scale(1.15); } }
+@keyframes shp-spin { to { transform: rotate(1turn); } }
+@keyframes shp-breathe { 50% { transform: scale(1.06); opacity: .55; } }
+@keyframes shp-bob { 50% { transform: translate3d(0, -16px, 0); } }
+@keyframes shp-float { 50% { transform: translate3d(0, -14px, 0) rotate(var(--r, 30deg)); } }
+@keyframes shp-par { from { translate: 0 var(--pz, 40px); } to { translate: 0 calc(var(--pz, 40px) * -1); } }
+
+/* ---------- Page header: glow, accent bar, animated wave edge ---------- */
+.ph-glow { background: radial-gradient(60rem 30rem at 85% -10%, rgb(20 80 138 / .6), transparent 60%), radial-gradient(40rem 26rem at -5% 110%, rgb(30 111 217 / .28), transparent 60%); }
+.ph-bar { display: block; width: 4.5rem; height: 4px; margin-top: 1.4rem; border-radius: 4px; background: linear-gradient(90deg, var(--color-gold-400), var(--color-blue-500)); transform-origin: left; }
+.ph-wave { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(2.5rem, 5vw, 4.5rem); overflow: hidden; pointer-events: none; }
+.ph-wave svg { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; }
+.ph-wave svg:first-child { fill: rgb(255 255 255 / .14); }
+.ph-wave svg:last-child { fill: var(--wave, #fff); }
+@media (prefers-reduced-motion: no-preference) {
+  .ph-bar { animation: grow-x .9s .6s cubic-bezier(.2,.7,.2,1) both; }
+  .ph-wave svg:first-child { animation: wave 30s linear infinite reverse; }
+  .ph-wave svg:last-child { animation: wave 20s linear infinite; }
+}
+@keyframes wave { to { transform: translateX(-50%); } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Scroll progress bar under the header (CSS scroll timeline; hidden where unsupported) ---------- */
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; background: linear-gradient(90deg, var(--color-gold-400), var(--color-blue-500)); transform: scaleX(0); transform-origin: 0 50%; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The var() keeps the minifier from folding animation-timeline into the shorthand, which browsers reject. */
+    .scroll-progress { animation: var(--sp-name, grow-x) auto linear both; animation-timeline: scroll(root block); }
+  }
+}
+
+/* ---------- Page transitions: content cross-fades and rises, the header stays put ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .22s ease both; }
+::view-transition-new(root) { animation: vt-in .42s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* ---------- Details that move ---------- */
+/* Section eyebrow line draws in when its block is revealed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] .eyebrow::before { transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2,.7,.2,1) .3s; }
+  .js .is-in .eyebrow::before { transform: none; }
+}
+/* Glass cards on dark sections lift and pick up a gold edge. */
+.glass.spot:hover { translate: 0 -4px; border-color: rgb(254 206 60 / .35); }
+/* Pictures and videos inside lifting cards zoom gently. */
+.js .card-hover img[data-reveal], .card-hover img, .card-hover video { transition: opacity .6s ease, transform .6s ease, scale .8s cubic-bezier(.2,.7,.2,1); }
+.card-hover:hover img, .card-hover:hover video { scale: 1.05; }
+.card-hover:hover .q-mark { rotate: -8deg; scale: 1.12; }
+.q-mark { transition: rotate .4s ease, scale .4s ease; }
+/* Marquees fade out at both edges. */
+.marquee-fade { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+/* Process steps: each number sends out a ring in turn. */
+.step-glow::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-gold-400); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .step-glow::after { animation: step-ping 6s ease-out infinite; animation-delay: calc(var(--i, 0) * 1.5s); } }
+@keyframes step-ping { 0% { transform: scale(1); opacity: .9; } 22%, 100% { transform: scale(1.9); opacity: 0; } }
+/* Line joining the steps on service pages draws across, then a glint travels along it. */
+.steps-line { background: linear-gradient(90deg, rgb(254 206 60 / 0), rgb(254 206 60 / .6), rgb(254 206 60 / 0)) center / 100% 1px no-repeat; }
+.steps-line::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 25%; background: radial-gradient(closest-side, rgb(254 206 60 / .95), transparent); transform: translateX(-100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .steps-line { transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.2,.7,.2,1) .3s; }
+  .js .is-in > .steps-line { transform: none; }
+  .steps-line::after { animation: glint 4.5s ease-in-out 1.6s infinite; }
+}
+@keyframes glint { to { transform: translateX(400%); } }
+/* Milestone bars fill when revealed. */
+.ms-line { display: block; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--color-gold-400), var(--color-gold-500)); transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] .ms-line { transform: scaleX(0); transition: transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--d, 0ms) + 250ms); }
+  .js .is-in .ms-line { transform: none; }
+}
+/* Team initials sit inside a slowly turning gradient ring. */
+.avatar-ring { position: relative; transition: scale .35s ease; }
+.avatar-ring::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--color-gold-400), var(--color-blue-500), transparent 55%, var(--color-gold-400));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); }
+.card-hover:hover .avatar-ring { scale: 1.06; }
+@media (prefers-reduced-motion: no-preference) { .avatar-ring::before { animation: shp-spin 7s linear infinite; } }
+/* Call-to-action band. */
+.cta-box { background: radial-gradient(40rem 22rem at 100% 0%, rgb(20 80 138 / .9), transparent 60%), linear-gradient(120deg, var(--color-navy-900), var(--color-navy-950)); }
+@media (prefers-reduced-motion: no-preference) { .btn-pulse { animation: btn-pulse 2.6s ease-out infinite; } }
+@keyframes btn-pulse { 0% { box-shadow: 0 0 0 0 rgb(254 206 60 / .55); } 70%, 100% { box-shadow: 0 0 0 14px rgb(254 206 60 / 0); } }
+/* Footer top edge with a travelling glint. */
+.footer-line { position: absolute; top: 0; left: 0; right: 0; height: 1px; overflow: hidden; background: linear-gradient(90deg, transparent, rgb(254 206 60 / .45), transparent); }
+.footer-line::after { content: ''; position: absolute; inset: 0; width: 20%; background: linear-gradient(90deg, transparent, var(--color-gold-400), transparent); transform: translateX(-100%); }
+@media (prefers-reduced-motion: no-preference) { .footer-line::after { animation: glint-wide 7s ease-in-out infinite; } }
+@keyframes glint-wide { to { transform: translateX(500%); } }
+/* Portfolio filter: cards that come back into view pop in. */
+@media (prefers-reduced-motion: no-preference) { .pf-in { animation: pop .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--pd, 0ms); } }
+/* FAQ rows respond to hover. */
+details > summary { transition: color .2s ease; }
+details > summary:hover { color: var(--color-navy-700); }
+/* 404 digits in a gold-to-blue gradient, bobbing one after another. */
+.nf-digit { display: inline-block; background: linear-gradient(135deg, var(--color-gold-400), var(--color-blue-500)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: no-preference) { .nf-digit { animation: art-float 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.45s); } }
+
+/* ---------- Portfolio: category nav and project sliders ---------- */
+.cat-nav { top: 4rem; }
+@media (min-width: 768px) { .cat-nav { top: 4.5rem; } }
+.cat-section { scroll-margin-top: 3rem; contain-intrinsic-size: auto 600px; }
+.cat-chip { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: .35rem .95rem; border: 1px solid rgb(8 46 83 / .16); border-radius: 9999px; background: #fff; color: var(--color-navy-800); font-size: .875rem; font-weight: 600; white-space: nowrap; transition: background-color .2s ease, border-color .2s ease, color .2s ease, translate .2s ease; }
+.cat-chip:hover { border-color: var(--color-navy-900); translate: 0 -1px; }
+.cat-chip[aria-current='true'] { background: var(--color-navy-900); border-color: var(--color-navy-900); color: #fff; }
+.cat-chip svg { color: var(--color-gold-600); transition: color .2s ease; }
+.cat-chip[aria-current='true'] svg { color: var(--color-gold-400); }
+.cat-count { min-width: 1.5rem; padding: 0 .4rem; border-radius: 9999px; background: var(--color-navy-50); color: var(--color-navy-800); font-size: .75rem; line-height: 1.5rem; text-align: center; transition: background-color .2s ease, color .2s ease; }
+.cat-chip[aria-current='true'] .cat-count { background: var(--color-gold-400); color: var(--color-navy-950); }
+
+/* Slider: a native scroll container with snap points. The track bleeds into the page gutters so card shadows are not clipped. */
+.slider-track { --g: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--g); margin-inline: calc(var(--g) * -1); padding: .5rem var(--g) 1.5rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.slider-track::-webkit-scrollbar { display: none; }
+.slider-track:focus-visible { outline-offset: -4px; border-radius: 1.25rem; }
+@media (min-width: 640px) { .slider-track { --g: 1.5rem; } }
+@media (min-width: 1024px) { .slider-track { --g: 2rem; } }
+.slider-list { display: flex; gap: 1.25rem; }
+/* A spacer after the last card gives the scroll range the same gutter as the start (end padding alone is not counted). */
+.slider-list::after { content: ''; flex: 0 0 var(--g); margin-left: -1.25rem; }
+.slider-item { flex: 0 0 var(--w, 85%); min-width: 0; scroll-snap-align: start; }
+.slider-item > article { height: 100%; }
+@media (min-width: 640px) { .slider-list { --w: calc((100% - 1.25rem) / 2.15); } }
+@media (min-width: 1024px) { .slider-list { --w: calc((100% - 3.75rem) / 3.3); } }
+@media (min-width: 1280px) { .slider-list { --w: calc((100% - 5rem) / 4.2); } }
+/* Edges fade where more cards wait off screen. */
+.slider[data-more-left] .slider-track { --fl: var(--g); }
+.slider[data-more-right] .slider-track { --fr: var(--g); }
+.slider[data-more-left] .slider-track, .slider[data-more-right] .slider-track { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); }
+/* Arrows, progress and fades need JavaScript; without it the track still scrolls by touch, wheel or keyboard. */
+.slider-nav, .slider-bar { display: none; }
+.js .slider-nav { display: flex; }
+.js .slider-bar { display: block; }
+.js .slider[data-fits] .slider-nav, .js .slider[data-fits] .slider-bar { display: none; }
+/* On phones the next card peeking in and the progress bar show it scrolls; swiping replaces the arrows. */
+@media (max-width: 639px) { .js .slider-nav { display: none; } }
+.slider-btn { display: inline-flex; height: 2.75rem; width: 2.75rem; align-items: center; justify-content: center; border: 1px solid rgb(8 46 83 / .18); border-radius: 9999px; background: #fff; color: var(--color-navy-900); transition: background-color .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease, scale .15s ease; }
+.slider-btn:hover:not(:disabled) { background: var(--color-navy-900); border-color: var(--color-navy-900); color: #fff; }
+.slider-btn:active:not(:disabled) { scale: .92; }
+.slider-btn:disabled { opacity: .35; cursor: default; }
+.slider-bar { height: 3px; margin-top: .25rem; border-radius: 3px; background: rgb(8 46 83 / .1); overflow: hidden; }
+.slider-bar > span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--color-gold-400), var(--color-blue-500)); will-change: transform; transition: transform .12s linear; }
+@media (prefers-reduced-motion: reduce) { .slider-bar > span { transition: none; } }
+/* Project cards without a picture: the dashed ring turns slowly. */
+@media (prefers-reduced-motion: no-preference) { .pc-ring { animation: shp-spin 26s linear infinite; } }

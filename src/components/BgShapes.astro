@@ -1,0 +1,100 @@
+---
+// Decorative animated background: soft colour blobs, rings, orbits, dot grids and small accents.
+// Put it inside an element that has `relative isolate`; it sits behind that element's content.
+// tone: colours for a light or dark background. layout: arrangement. flip: mirror left/right.
+// The "hero" layout follows the pointer (see Base.astro); the others drift and move with scroll.
+// Styles live in global.css (search "Background shapes"). Static under reduced motion.
+type Kind = 'blob' | 'ring' | 'dash' | 'orbit' | 'dots' | 'sys' | 'plus' | 'tri' | 'circle' | 'spark' | 'squiggle' | 'diamond' | 'dot';
+type Shape = { k: Kind; s: string; m?: boolean }; // s: inline style (position, size, variables); m: hidden on small screens
+interface Props { tone?: 'light' | 'dark'; layout?: 'a' | 'b' | 'c' | 'hero' | 'cta' | 'footer'; flip?: boolean; blobs?: boolean; class?: string }
+const { tone = 'light', layout = 'a', flip = false, blobs = true, class: cls = '' } = Astro.props;
+
+const L: Record<NonNullable<Props['layout']>, Shape[]> = {
+  a: [
+    { k: 'blob', s: 'width:36rem;height:36rem;top:-16rem;left:-14rem;--c:var(--b1);--dx:60px;--dy:40px;--dur:26s' },
+    { k: 'blob', s: 'width:32rem;height:32rem;bottom:-16rem;right:-12rem;--c:var(--b2);--dx:-50px;--dy:-30px;--dur:31s' },
+    { k: 'dash', s: 'width:clamp(6rem,11vw,10rem);height:clamp(6rem,11vw,10rem);top:2rem;right:4%;--dur:48s;--pz:50px' },
+    { k: 'orbit', s: 'width:15rem;height:15rem;bottom:-6rem;left:4%;--dur:30s;--pz:70px', m: true },
+    { k: 'dots', s: 'width:12rem;height:9rem;top:42%;right:1%;--pz:90px', m: true },
+    { k: 'plus', s: 'top:2.2rem;left:44%;--dur:9s;--pz:40px', m: true },
+    { k: 'spark', s: 'top:46%;left:.3rem;--dur:7s;--delay:-2s;--pz:80px', m: true },
+    { k: 'tri', s: 'bottom:2.6rem;right:36%;--c:var(--a2);--dur:10s;--delay:-4s;--pz:60px', m: true },
+    { k: 'diamond', s: 'bottom:28%;right:.6rem;--dur:8s;--delay:-1s;--pz:100px', m: true },
+    { k: 'dot', s: 'top:4.5rem;right:28%;--dur:6s;--delay:-3s;--pz:30px', m: true },
+  ],
+  b: [
+    { k: 'blob', s: 'width:34rem;height:34rem;top:-14rem;right:-12rem;--c:var(--b2);--dx:-40px;--dy:50px;--dur:28s' },
+    { k: 'blob', s: 'width:40rem;height:40rem;bottom:-22rem;left:18%;--c:var(--b1);--dx:50px;--dy:-40px;--dur:33s' },
+    { k: 'ring', s: 'width:26rem;height:26rem;top:-11rem;left:-9rem;--dur:14s;--pz:60px' },
+    { k: 'dash', s: 'width:8rem;height:8rem;bottom:-2rem;right:7%;--dur:40s;--pz:50px', m: true },
+    { k: 'dots', s: 'width:13rem;height:10rem;bottom:1.5rem;left:1%;--pz:70px', m: true },
+    { k: 'spark', s: 'top:2.4rem;right:32%;--dur:7s;--pz:50px' },
+    { k: 'plus', s: 'bottom:2.4rem;left:42%;--c:var(--a2);--dur:9s;--delay:-3s;--pz:60px', m: true },
+    { k: 'circle', s: 'top:38%;right:.3rem;--c:var(--a3);--dur:11s;--delay:-5s;--pz:110px', m: true },
+    { k: 'squiggle', s: 'top:2.6rem;left:6%;--dur:10s;--delay:-2s;--pz:40px', m: true },
+    { k: 'dot', s: 'top:55%;left:.6rem;--dur:6s;--delay:-1s;--pz:90px', m: true },
+  ],
+  c: [
+    { k: 'blob', s: 'width:30rem;height:30rem;top:-14rem;right:-10rem;--c:var(--b1);--dx:-40px;--dy:30px;--dur:27s' },
+    { k: 'blob', s: 'width:24rem;height:24rem;bottom:-12rem;left:-8rem;--c:var(--b2);--dx:40px;--dy:-30px;--dur:32s' },
+    { k: 'dash', s: 'width:9rem;height:9rem;bottom:2rem;left:2.5%;--dur:44s;--pz:60px', m: true },
+    { k: 'plus', s: 'top:2.2rem;right:12%;--dur:9s;--pz:40px' },
+    { k: 'dot', s: 'bottom:2.8rem;right:38%;--c:var(--a2);--dur:6s;--delay:-2s;--pz:50px', m: true },
+    { k: 'diamond', s: 'top:40%;left:.6rem;--dur:8s;--delay:-4s;--pz:90px', m: true },
+  ],
+  hero: [
+    { k: 'blob', s: 'width:40rem;height:40rem;top:-16rem;left:-14rem;--c:var(--b1);--dx:70px;--dy:50px;--dur:24s;--z:14' },
+    { k: 'blob', s: 'width:34rem;height:34rem;bottom:-18rem;right:8%;--c:var(--b2);--dx:-60px;--dy:-40px;--dur:29s;--z:22' },
+    { k: 'sys', s: 'width:36rem;height:36rem;top:calc(50% - 18rem);right:calc(12% - 18rem);--z:34' },
+    { k: 'dots', s: 'width:16rem;height:9rem;top:.5rem;left:30%;--z:12', m: true },
+    { k: 'plus', s: 'top:clamp(1.4rem,7vw,5.5rem);left:44%;--dur:9s;--z:44', m: true },
+    { k: 'spark', s: 'top:clamp(.8rem,4vw,3rem);left:20%;--dur:7s;--delay:-2s;--z:30' },
+    { k: 'tri', s: 'top:clamp(1.6rem,6vw,5rem);right:30%;--c:var(--a2);--dur:10s;--delay:-4s;--z:52', m: true },
+    { k: 'diamond', s: 'bottom:14%;right:40%;--c:var(--a3);--dur:8s;--delay:-1s;--z:38', m: true },
+    { k: 'dot', s: 'top:58%;right:26%;--dur:6s;--delay:-3s;--z:60', m: true },
+    { k: 'squiggle', s: 'top:clamp(1rem,3vw,2.5rem);left:60%;--c:var(--a2);--dur:11s;--delay:-5s;--z:26', m: true },
+    { k: 'spark', s: 'top:clamp(1rem,5vw,4.5rem);right:7%;--c:var(--a3);--dur:8s;--delay:-6s;--z:48' },
+  ],
+  footer: [
+    { k: 'blob', s: 'width:30rem;height:30rem;top:-14rem;left:-10rem;--c:var(--b1);--dx:50px;--dy:30px;--dur:27s' },
+    { k: 'blob', s: 'width:30rem;height:30rem;bottom:-16rem;right:-10rem;--c:var(--b2);--dx:-40px;--dy:-30px;--dur:32s' },
+    { k: 'dash', s: 'width:6rem;height:6rem;top:.5rem;right:3%;--dur:40s;--pz:30px', m: true },
+    { k: 'dots', s: 'width:14rem;height:4rem;top:0;left:44%;--pz:20px', m: true },
+    { k: 'plus', s: 'top:1.2rem;left:30%;--dur:9s;--pz:30px', m: true },
+    { k: 'dot', s: 'top:1.6rem;left:62%;--c:var(--a2);--dur:6s;--delay:-2s;--pz:30px', m: true },
+    { k: 'spark', s: 'bottom:1.5rem;left:50%;--dur:7s;--delay:-3s;--pz:20px', m: true },
+  ],
+  cta: [
+    { k: 'blob', s: 'width:26rem;height:26rem;top:-12rem;right:-6rem;--c:var(--b2);--dx:-40px;--dy:30px;--dur:22s' },
+    { k: 'blob', s: 'width:28rem;height:28rem;bottom:-16rem;left:-8rem;--c:var(--b1);--dx:50px;--dy:-20px;--dur:26s' },
+    { k: 'dash', s: 'width:12rem;height:12rem;top:-4rem;right:18%;--dur:40s;--pz:20px', m: true },
+    { k: 'orbit', s: 'width:18rem;height:18rem;bottom:-9rem;right:-3rem;--dur:26s;--pz:20px' },
+    { k: 'spark', s: 'top:1.4rem;left:46%;--dur:7s;--pz:20px', m: true },
+    { k: 'plus', s: 'bottom:1.4rem;left:30%;--c:var(--a2);--dur:9s;--delay:-3s;--pz:20px', m: true },
+    { k: 'dot', s: 'top:30%;right:6%;--dur:6s;--delay:-2s;--pz:20px' },
+  ],
+};
+const shapes = L[layout].filter((x) => blobs || x.k !== 'blob');
+const hide = (x: Shape) => (x.m ? 'max-md:hidden' : '');
+---
+<div class:list={['bg-shapes', flip && 'shp-flip', cls]} data-tone={tone} data-parallax={layout === 'hero' ? '' : undefined} aria-hidden="true">
+  {shapes.map((x) => {
+    if (x.k === 'blob') return <span class="shp shp-blob" style={x.s}></span>;
+    if (x.k === 'ring') return <span class:list={['shp shp-ring', hide(x)]} style={x.s}></span>;
+    if (x.k === 'dash') return <span class:list={['shp shp-ring dash', hide(x)]} style={x.s}></span>;
+    if (x.k === 'orbit') return <span class:list={['shp shp-orbit', hide(x)]} style={x.s}></span>;
+    if (x.k === 'dots') return <span class:list={['shp shp-dots', hide(x)]} style={x.s}></span>;
+    if (x.k === 'diamond') return <span class:list={['shp shp-diamond', hide(x)]} style={x.s}></span>;
+    if (x.k === 'dot') return <span class:list={['shp shp-dot', hide(x)]} style={x.s}></span>;
+    if (x.k === 'sys') return <span class="shp shp-sys" style={x.s}><span class="shp-ring"></span><span class="shp-ring dash"></span><span class="shp-orbit"></span><span class="shp-orbit"></span><span class="sys-core"></span></span>;
+    if (x.k === 'squiggle') return <svg class:list={['shp shp-acc wide', hide(x)]} style={x.s} viewBox="0 0 48 16" fill="none"><path d="M2 8c4-8 8-8 11 0s7 8 11 0 7-8 11 0 7 8 11 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>;
+    return (
+      <svg class:list={['shp shp-acc', hide(x)]} style={x.s} viewBox="0 0 24 24" fill="none">
+        {x.k === 'plus' && <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round" />}
+        {x.k === 'tri' && <path d="M12 3.5 21 19.5H3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />}
+        {x.k === 'circle' && <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2.6" />}
+        {x.k === 'spark' && <path d="M12 1.5c.7 5.3 2.7 8.1 10.5 10.5-7.8 2.4-9.8 5.2-10.5 10.5-.7-5.3-2.7-8.1-10.5-10.5C9.3 9.6 11.3 6.8 12 1.5Z" fill="currentColor" />}
+      </svg>
+    );
+  })}
+</div>

@@ -93,10 +93,29 @@ const org = {
         window.addEventListener('scroll', onScroll, { passive: true });
       }
 
-      // Pause looping illustrations that are off screen.
+      // Pause looping illustrations and background shapes that are off screen.
       if ('IntersectionObserver' in window) {
         const ill = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('paused', !e.isIntersecting)), { rootMargin: '80px' });
-        document.querySelectorAll('svg.illo').forEach((el) => ill.observe(el));
+        document.querySelectorAll('svg.illo, .bg-shapes').forEach((el) => ill.observe(el));
+      }
+
+      // Pointer parallax on heroes: shapes, floating chips and the hero card follow the mouse at different depths.
+      if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll<HTMLElement>('.bg-shapes[data-parallax]').forEach((layer) => {
+          const host = layer.parentElement;
+          if (!host) return;
+          let raf = 0, cx = 0, cy = 0;
+          host.addEventListener('pointermove', (e) => {
+            cx = e.clientX; cy = e.clientY;
+            if (!raf) raf = requestAnimationFrame(() => {
+              raf = 0;
+              const r = host.getBoundingClientRect();
+              host.style.setProperty('--px', ((cx - r.left) / r.width - 0.5).toFixed(3));
+              host.style.setProperty('--py', ((cy - r.top) / r.height - 0.5).toFixed(3));
+            });
+          });
+          host.addEventListener('pointerleave', () => { host.style.setProperty('--px', '0'); host.style.setProperty('--py', '0'); });
+        });
       }
 
       // Pointer spotlight on cards.
@@ -107,14 +126,21 @@ const org = {
         el.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!r) r = el.getBoundingClientRect(); if (!raf) raf = requestAnimationFrame(() => { raf = 0; el.style.setProperty('--mx', `${px - r.left}px`); el.style.setProperty('--my', `${py - r.top}px`); }); });
       });
 
-      // Count-up for hero statistics such as "150+".
-      document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      // Count-up for statistics such as "150+", started when the number scrolls into view.
+      const countUp = (el: HTMLElement) => {
         const m = /^(\d+)(.*)$/.exec(el.dataset.count || '');
-        if (!m || reduce) return;
+        if (!m) return;
         const end = Number(m[1]), suffix = m[2], t0 = performance.now(), dur = 1200;
         const tick = (t: number) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suffix; if (k < 1) requestAnimationFrame(tick); };
         el.textContent = '0' + suffix; requestAnimationFrame(tick);
-      });
+      };
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+      if (!reduce && counters.length) {
+        if ('IntersectionObserver' in window) {
+          const co = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { co.unobserve(e.target); countUp(e.target as HTMLElement); } }), { threshold: 0.4 });
+          counters.forEach((el) => co.observe(el));
+        } else counters.forEach(countUp);
+      }
     </script>
   </body>
 </html>

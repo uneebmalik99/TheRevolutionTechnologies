@@ -1,0 +1,61 @@
+---
+// Horizontal project slider: native scrolling with snap points (touch, trackpad and keyboard work as usual),
+// plus arrow buttons, a progress bar and edge fades. Controls hide when every card fits.
+import Icon from './Icon.astro';
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../data/work';
+interface Props { id: string; label: string; items: Project[] }
+const { id, label, items } = Astro.props;
+---
+<div class="slider" data-slider>
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+    <div class="min-w-0 flex-1"><slot name="head" /></div>
+    <div class="slider-nav flex items-center gap-2">
+      <button type="button" class="slider-btn" data-prev aria-controls={id} aria-label={`Previous ${label}`}><Icon name="arrow" class="h-5 w-5 rotate-180" /></button>
+      <button type="button" class="slider-btn" data-next aria-controls={id} aria-label={`Next ${label}`}><Icon name="arrow" class="h-5 w-5" /></button>
+    </div>
+  </div>
+  <div id={id} class="slider-track no-reveal" data-track tabindex="0" role="region" aria-label={label}>
+    <ul class="slider-list">
+      {items.map((p, i) => <li class="slider-item"><ProjectCard p={p} i={i} /></li>)}
+    </ul>
+  </div>
+  <div class="slider-bar" aria-hidden="true"><span data-bar></span></div>
+</div>
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const list = track.firstElementChild as HTMLElement;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const bar = root.querySelector<HTMLElement>('[data-bar]')!;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = track.scrollWidth - track.clientWidth, x = track.scrollLeft;
+      const start = x <= 2, end = x >= max - 2, fits = max <= 2;
+      prev.disabled = start || fits; next.disabled = end || fits;
+      root.toggleAttribute('data-fits', fits);
+      root.toggleAttribute('data-more-left', !start && !fits);
+      root.toggleAttribute('data-more-right', !end && !fits);
+      // Thumb width is the visible share; its offset follows the scroll position.
+      const f = fits || !track.scrollWidth ? 1 : track.clientWidth / track.scrollWidth;
+      bar.style.width = `${f * 100}%`;
+      bar.style.transform = `translateX(${fits ? 0 : (x / max) * ((1 - f) / f) * 100}%)`;
+    };
+    // One click moves by the number of cards that fit, so a full new set comes into view.
+    const page = () => {
+      const card = list.firstElementChild as HTMLElement | null;
+      if (!card) return track.clientWidth;
+      const step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 0);
+      return Math.max(1, Math.floor((track.clientWidth + 1) / step)) * step;
+    };
+    const go = (dir: number) => track.scrollBy({ left: dir * page(), behavior: reduce ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(() => update()).observe(track);
+    update();
+  });
+</script>

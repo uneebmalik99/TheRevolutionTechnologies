@@ -26,4 +26,6 @@ Astro 7 + TypeScript + Tailwind CSS 4. Pages are prerendered to static HTML; onl
 
 ## Deployment
 
-The server must run `node dist/server/entry.mjs` (see `.github/workflows/deploy.yml`, which builds, checks, tests and rsyncs `dist/` over SSH). Set `SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` in the server environment. A static-only host cannot serve the contact endpoint.
+Pushing to `main` runs `.github/workflows/deploy.yml`: it checks, tests, builds and copies `dist/client/` over SSH to `/var/www/trt-staging/`, the folder Nginx serves for therevolutiontechnologies.tech. It needs the `INTERSERVER_SSH_HOST`, `INTERSERVER_SSH_USER`, `INTERSERVER_SSH_PRIVATE_KEY` and `INTERSERVER_SSH_KNOWN_HOSTS` repository secrets.
+
+The live site is plain files, so `/api/contact` does not run there and the contact form opens the visitor's email app instead. To have the form send mail itself, run `node dist/server/entry.mjs` (with its `node_modules`) behind Nginx for `/api/contact/` and set `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM`.

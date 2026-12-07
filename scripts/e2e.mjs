@@ -147,6 +147,13 @@ await p.waitForFunction(() => document.getElementById('c-status').textContent.le
 const live = await p.locator('#c-status').innerText();
 console.log('  live /api/contact response shown to user:', live);
 ok(!/sent/i.test(live) || process.env.RESEND_API_KEY, 'form does not claim success when email is not configured');
+// Plain-file hosting has no endpoint: the visitor gets a ready-to-send email instead.
+await p.route('**/api/contact/', (r) => r.fulfill({ status: 405, contentType: 'text/html', body: '<h1>405 Not Allowed</h1>' }));
+await p.fill('#c-name', 'Test User'); await p.fill('#c-email', 'test@example.com'); await p.fill('#c-message', 'This is a test message from QA.');
+await p.locator('#c-submit').click();
+await p.waitForSelector('#c-status a[href^="mailto:"]');
+ok(/body=Name%3A%20Test%20User/.test(await p.locator('#c-status a').getAttribute('href')), 'static hosting: message is handed to the email app');
+await p.unroute('**/api/contact/');
 await p.route('**/api/contact/', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
 await p.fill('#c-name', 'Test User'); await p.fill('#c-email', 'test@example.com'); await p.fill('#c-message', 'This is a test message from QA.');
 await p.locator('#c-submit').click();

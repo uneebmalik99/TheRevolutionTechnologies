@@ -24,3 +24,9 @@ export const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&
 
 /** Subject/header values must never contain line breaks. */
 export const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ');
+
+/** Ready-to-send email link, used when the site is hosted as plain files and has no /api/contact. */
+export function mailtoLink(to: string, i: ContactInput): string {
+  const body = [`Name: ${i.name}`, `Email: ${i.email}`, `Phone: ${i.phone || '-'}`, `Interested in: ${i.service || '-'}`, '', i.message].join('\r\n');
+  return `mailto:${to}?subject=${encodeURIComponent(oneLine(`Website enquiry from ${i.name}`))}&body=${encodeURIComponent(body)}`;
+}

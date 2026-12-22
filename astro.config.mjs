@@ -11,7 +11,8 @@ export default defineConfig({
   site,
   trailingSlash: 'always',
   output: 'static',
-  adapter: cloudflare(),
+  // Prerender in Node: workerd's clock reads 1970 at module load, which broke "Years in business".
+  adapter: cloudflare({ prerenderEnvironment: 'node' }),
   integrations: [sitemap({ filter: (p) => !p.includes('/404') && !p.includes('/api/') })],
   vite: { plugins: [tailwindcss()] },
   image: { layout: 'constrained' },

@@ -26,6 +26,6 @@ Astro 7 + TypeScript + Tailwind CSS 4. Pages are prerendered to static HTML and 
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: it checks, tests, builds and copies `dist/client/` over SSH to `/var/www/trt-staging/`, the folder Nginx serves for therevolutiontechnologies.tech. It needs the `INTERSERVER_SSH_HOST`, `INTERSERVER_SSH_USER`, `INTERSERVER_SSH_PRIVATE_KEY` and `INTERSERVER_SSH_KNOWN_HOSTS` repository secrets.
+Pushing to `main` runs `.github/workflows/deploy.yml`: it checks, tests, builds and copies the generated static assets from `.cloudflare/output/v1/workers/default/assets/` over SSH to `/var/www/trt-staging/`, the folder Nginx serves for therevolutiontechnologies.tech. It needs the `INTERSERVER_SSH_HOST`, `INTERSERVER_SSH_USER`, `INTERSERVER_SSH_PRIVATE_KEY` and `INTERSERVER_SSH_KNOWN_HOSTS` repository secrets.
 
 The existing Nginx deployment serves the generated static files. Deploy the Worker separately with `npm run deploy` to enable `/api/contact` on Cloudflare.

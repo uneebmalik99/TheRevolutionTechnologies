@@ -23,6 +23,7 @@ const f = 'mb-1.5 block text-sm font-semibold text-navy-900';
 <script>
   import { parse, validate, mailtoLink } from '../lib/contact';
   import { SITE } from '../data/site';
+  type ContactResponse = { ok?: boolean; errors?: Record<string, unknown>; error?: string };
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const status = document.getElementById('c-status') as HTMLElement;
   const btn = document.getElementById('c-submit') as HTMLButtonElement;
@@ -50,7 +51,7 @@ const f = 'mb-1.5 block text-sm font-semibold text-navy-900';
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
       const res = await fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      const body = await res.json().catch(() => ({}));
+      const body = await res.json().catch(() => ({} as ContactResponse)) as ContactResponse;
       if (res.ok && body.ok) {
         form.reset();
         status.classList.add('text-green-700'); status.textContent = 'Thank you. Your message was sent and we will reply within one business day.';

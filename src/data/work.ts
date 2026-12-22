@@ -5,7 +5,6 @@ import envoyLuxury from '../assets/work/envoy-luxury.webp';
 import envoyDashboard from '../assets/work/envoy-dashboard.webp';
 import gigaaa from '../assets/work/gigaaa.webp';
 import playdateA from '../assets/work/playdate-a.webp';
-import playdateB from '../assets/work/playdate-b.webp';
 import strongWomen from '../assets/work/strong-women.webp';
 import mesob from '../assets/partners/mesob.jpg';
 import afg from '../assets/partners/afg.webp';

@@ -1,6 +1,6 @@
 # The Revolution Technologies website
 
-Astro 7 + TypeScript + Tailwind CSS 4. Pages are prerendered to static HTML; only `POST /api/contact` runs on the server (Node adapter, standalone).
+Astro 7 + TypeScript + Tailwind CSS 4. Pages are prerendered to static HTML and deployed to Cloudflare Workers with the Astro Cloudflare adapter. `POST /api/contact` runs in the Worker.
 
 ## Commands
 
@@ -8,8 +8,8 @@ Astro 7 + TypeScript + Tailwind CSS 4. Pages are prerendered to static HTML; onl
 | --- | --- |
 | `npm install` | Install dependencies (Node 20+). |
 | `npm run dev` | Dev server at http://localhost:4321. |
-| `npm run build` | Production build into `dist/` (`dist/client` static files, `dist/server` Node entry). |
-| `npm start` | Run the production server (`PORT`, `HOST` env vars). |
+| `npm run build` | Build the static pages and Cloudflare Worker into `dist/`. |
+| `npm run deploy` | Build and deploy the Worker with the Cloudflare CLI. |
 | `npx astro check` | Type and template checks. |
 | `npm test` | Unit tests (Vitest). |
 | `npm run test:e2e` | Browser checks against a running server (`BASE_URL`, `CHROMIUM_PATH` optional). |
@@ -22,10 +22,10 @@ Astro 7 + TypeScript + Tailwind CSS 4. Pages are prerendered to static HTML; onl
 
 ## Contact form
 
-`/api/contact` validates input, blocks bots (honeypot, rate limit, optional Cloudflare Turnstile) and sends email with Resend. Copy `.env.example` to `.env` and set `RESEND_API_KEY` (and verify the sending domain in Resend). Without a key the form tells visitors it is unavailable instead of pretending to send.
+`/api/contact` validates input, blocks bots (honeypot, rate limit, optional Cloudflare Turnstile) and sends email with Resend. Add `RESEND_API_KEY` as a Worker secret in Cloudflare. Optionally add `TURNSTILE_SECRET_KEY`, `CONTACT_TO` and `CONTACT_FROM` as Worker secrets or environment variables. For local Cloudflare development, put these values in `.dev.vars` (see `.env.example` for names). Without a Resend key the form reports that sending is unavailable.
 
 ## Deployment
 
 Pushing to `main` runs `.github/workflows/deploy.yml`: it checks, tests, builds and copies `dist/client/` over SSH to `/var/www/trt-staging/`, the folder Nginx serves for therevolutiontechnologies.tech. It needs the `INTERSERVER_SSH_HOST`, `INTERSERVER_SSH_USER`, `INTERSERVER_SSH_PRIVATE_KEY` and `INTERSERVER_SSH_KNOWN_HOSTS` repository secrets.
 
-The live site is plain files, so `/api/contact` does not run there and the contact form opens the visitor's email app instead. To have the form send mail itself, run `node dist/server/entry.mjs` (with its `node_modules`) behind Nginx for `/api/contact/` and set `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM`.
+The existing Nginx deployment serves the generated static files. Deploy the Worker separately with `npm run deploy` to enable `/api/contact` on Cloudflare.

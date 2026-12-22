@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { Resend } from 'resend';
 import { parse, validate, escapeHtml, oneLine } from '../../lib/contact';
 
@@ -26,21 +27,21 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (Object.keys(errors).length) return json({ ok: false, errors }, 422);
   if (limited(clientAddress ?? 'unknown')) return json({ ok: false, error: 'Too many messages. Please try again in a few minutes.' }, 429);
 
-  const key = import.meta.env.RESEND_API_KEY ?? process.env.RESEND_API_KEY;
+  const key = env.RESEND_API_KEY;
   if (!key) {
     console.error('[contact] RESEND_API_KEY is not set; message not sent');
     return json({ ok: false, error: 'Our contact form is temporarily unavailable. Please email us directly.' }, 503);
   }
 
-  const secret = import.meta.env.TURNSTILE_SECRET_KEY ?? process.env.TURNSTILE_SECRET_KEY;
+  const secret = env.TURNSTILE_SECRET_KEY;
   if (secret) {
     const token = typeof raw.turnstileToken === 'string' ? raw.turnstileToken : '';
     const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret, response: token }) }).then((x) => x.json()).catch(() => null) as { success?: boolean } | null;
     if (!r?.success) return json({ ok: false, error: 'Spam check failed. Please try again.' }, 400);
   }
 
-  const to = import.meta.env.CONTACT_TO ?? process.env.CONTACT_TO ?? 'info@therevolutiontechnologies.io';
-  const from = import.meta.env.CONTACT_FROM ?? process.env.CONTACT_FROM ?? 'TRT Website <noreply@therevolutiontechnologies.io>';
+  const to = env.CONTACT_TO ?? 'info@therevolutiontechnologies.io';
+  const from = env.CONTACT_FROM ?? 'TRT Website <noreply@therevolutiontechnologies.io>';
   const rows: [string, string][] = [['Name', input.name], ['Email', input.email], ['Phone', input.phone || '—'], ['Interested in', input.service || '—']];
   const html = `<h2>New website enquiry</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><th align="left">${k}</th><td>${escapeHtml(v)}</td></tr>`).join('')}</table><p style="white-space:pre-wrap">${escapeHtml(input.message)}</p>`;
   try {

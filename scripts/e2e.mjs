@@ -1,5 +1,5 @@
 // End-to-end checks against a running production server (default http://localhost:4321).
-// Usage: npm run build && PORT=4321 npm start &  then  npm run test:e2e
+// Usage: npm run build && npm run preview &  then  npm run test:e2e
 import { chromium } from 'playwright';
 
 const BASE = process.env.BASE_URL || 'http://localhost:4321';

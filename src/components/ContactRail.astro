@@ -1,0 +1,40 @@
+---
+// Quick contact links that stay on screen: a column on the right on wide screens, a row in the bottom corner on phones.
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+const linkedin = SITE.social.find((s) => s.icon === 'linkedin')!;
+const links = [
+  { label: 'Call us', href: SITE.phones[0].href, icon: 'call' },
+  { label: 'WhatsApp', href: SITE.whatsapp, icon: 'whatsapp', external: true },
+  { label: 'Email us', href: `mailto:${SITE.email}`, icon: 'mail' },
+  { label: 'LinkedIn', href: linkedin.href, icon: 'linkedin', external: true },
+];
+---
+<nav class="contact-rail no-reveal" aria-label="Quick contact">
+  <ul>
+    {links.map((l) => (
+      <li><a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined} aria-label={l.external ? `${l.label} (opens in a new tab)` : l.label}><Icon name={l.icon} class="h-5 w-5" /><span class="rail-tip" aria-hidden="true">{l.label}</span></a></li>
+    ))}
+  </ul>
+</nav>
+<script>
+  // Looks at what is behind the bar and switches its colours over dark sections.
+  const rail = document.querySelector<HTMLElement>('.contact-rail');
+  if (rail) {
+    const dark = '.bg-navy-950, .bg-navy-900, .cta-box, .ind-card, footer';
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const r = rail.getBoundingClientRect();
+      const behind = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((el) => !rail.contains(el));
+      rail.classList.toggle('on-dark', !!behind?.closest(dark));
+      // On phones it waits until the hero buttons have scrolled away, so it never sits on top of them.
+      rail.classList.toggle('at-top', window.scrollY < 240);
+    };
+    const later = () => { if (!raf) raf = requestAnimationFrame(check); };
+    window.addEventListener('scroll', later, { passive: true });
+    window.addEventListener('resize', later);
+    window.addEventListener('load', later);
+    check();
+  }
+</script>

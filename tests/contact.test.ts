@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { parse, validate, escapeHtml, oneLine, clean, mailtoLink } from '../src/lib/contact';
+import { describe, it, expect, vi } from 'vitest';
+import { parse, validate, escapeHtml, oneLine, clean, mailtoLink, saveToCrm, CRM_URL } from '../src/lib/contact';
 
 describe('contact validation', () => {
   const ok = { name: 'Ada Lovelace', email: 'ada@example.com', message: 'I need a website for my shop.' };
@@ -29,5 +29,22 @@ describe('email fallback', () => {
     expect([...url.searchParams.keys()]).toEqual(['subject', 'body']);
     expect(url.searchParams.get('subject')).toBe('Website enquiry from Ada Bcc: x@y.com');
     expect(url.searchParams.get('body')).toContain('Shop & app, 50% done?');
+  });
+});
+
+describe('CRM copy', () => {
+  const input = parse({ name: 'Ada Lovelace', email: 'ada@example.com', message: 'I need a website.' });
+  const reply = (body: object, status = 200) => vi.fn(async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
+  it('sends every field the CRM expects, as text', async () => {
+    const send = reply({ ok: true, persisted: true });
+    expect(await saveToCrm(input, send)).toBe(true);
+    const [url, init] = vi.mocked(send).mock.calls[0];
+    expect(url).toBe(CRM_URL);
+    expect(JSON.parse(String(init?.body))).toEqual({ name: 'Ada Lovelace', email: 'ada@example.com', phone: '', company: '', service: '', message: 'I need a website.', source: 'therevolutiontechnologies.tech' });
+  });
+  it('only counts a confirmed save as success', async () => {
+    expect(await saveToCrm(input, reply({ ok: true, persisted: false }))).toBe(false);
+    expect(await saveToCrm(input, reply({ ok: false }, 500))).toBe(false);
+    expect(await saveToCrm(input, vi.fn(async () => { throw new Error('offline'); }) as unknown as typeof fetch)).toBe(false);
   });
 });

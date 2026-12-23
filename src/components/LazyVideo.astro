@@ -23,6 +23,8 @@ const { src, poster, class: cls = '', ratio = '4 / 3' } = Astro.props;
     };
     const io = new IntersectionObserver((entries) => { entries.forEach((e) => ratios.set(e.target as HTMLVideoElement, e.isIntersecting ? e.intersectionRatio : 0)); pick(); }, { threshold: [0, 0.35, 0.6, 0.9] });
     document.querySelectorAll<HTMLVideoElement>('video.lazy-video').forEach((v) => io.observe(v));
+    // Videos added later, such as the copies in an auto-scrolling slider.
+    document.addEventListener('lazyvideo:add', (e) => io.observe((e as CustomEvent<HTMLVideoElement>).detail));
     document.addEventListener('visibilitychange', () => { if (document.hidden) { current?.pause(); } else { const c = current; current = null; if (c) { current = c; c.play().catch(() => {}); } } });
   }
 </script>

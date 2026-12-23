@@ -2,7 +2,6 @@ import type { ImageMetadata } from 'astro';
 import americanShipping from '../assets/work/american-shipping.webp';
 import olfat from '../assets/work/olfat-shipping.webp';
 import envoyLuxury from '../assets/work/envoy-luxury.webp';
-import envoyDashboard from '../assets/work/envoy-dashboard.webp';
 import gigaaa from '../assets/work/gigaaa.webp';
 import playdateA from '../assets/work/playdate-a.webp';
 import strongWomen from '../assets/work/strong-women.webp';
@@ -42,6 +41,7 @@ const droid = (href: string) => ({ label: 'Google Play', href });
 const vid = (n: string): Video => ({ src: `/media/${n}.mp4`, poster: `/media/${n}.jpg` });
 
 export const projects: Project[] = [
+  { slug: 'field', title: 'FIELD', platforms: ['Web'], tags: ['Mobile app', 'Machine app'], links: [], description: 'Our main product: a web portal, a mobile app and a machine app.' },
   { slug: 'envoy-hotel', title: 'Envoy Hotel', platforms: ['Web'], links: [web('https://envoyhotel.com/')],
     description: 'A hotel booking and management platform.', image: envoyLuxury, imageAlt: 'Envoy Hotel dashboard shown on a laptop and phone', video: vid('envoy-hotel') },
   { slug: 'meksova', title: 'Meksova', platforms: ['Web'], links: [web('https://meksova.com/')], description: 'A finance business platform with a customer portal.', video: vid('meksova') },
@@ -56,7 +56,7 @@ export const projects: Project[] = [
   { slug: 'nxt-flight', title: 'NXT Flight', platforms: ['Web'], links: [web('https://nxtflight.com/')], description: 'A travel and flight services platform.' },
   { slug: 'afg-shipping', title: 'AFG Shipping', platforms: ['Web', 'iOS'], links: [web('http://afgshipping.com/'), ios('https://apps.apple.com/in/app/afg-shipping/id6748060033')],
     description: 'A shipping and logistics solution on web and iOS.', image: afg, imageAlt: 'AFG Global Shipping logo', logo: true },
-  { slug: '3-line-shipping', title: '3 Line Shipping', platforms: ['Web'], links: [web('https://www.3lineshipping.net/'), web('https://threelineshipping.com/', 'Visit second site')],
+  { slug: '3-line-shipping', title: '3 Line Shipping', platforms: ['Web'], links: [web('https://www.3lineshipping.net/', 'Website'), web('https://threelineshipping.com/', 'Second site')],
     description: 'A shipping management platform.', image: line3, imageAlt: '3Line Shipping logo', logo: true },
   { slug: 'smile-union', title: 'Smile Union', platforms: ['Web'], links: [web('https://www.smileunion.eu/')], description: 'A business website.' },
   { slug: 'nrz-pakistan', title: 'NRZ Pakistan', platforms: ['Web'], links: [web('https://nrzpk.com/')] },
@@ -86,16 +86,17 @@ export const categoriesOf = (p: Project): Category[] => {
 export const showcaseOrder = (list: Project[]) => [...list].sort((a, b) => Number(Boolean(b.video || b.image)) - Number(Boolean(a.video || a.image)));
 export const inCategory = (id: Category) => showcaseOrder(projects.filter((p) => categoriesOf(p).includes(id)));
 
-export const featured = {
-  slug: 'envoy-hotel', badge: 'Featured product', title: 'Envoy Hotel',
-  description: 'A hotel management platform that unifies booking systems, guest services and property operations, with AI-powered insights for personalised service.',
-  highlights: ['Streamlined booking and check-in', 'Real-time room availability and inventory management', 'Personalised guest experiences powered by AI insights'],
-  href: 'https://envoyhotel.com/',
-  video: vid('envoy-hotel'),
-  images: [
-    { src: envoyLuxury, alt: 'Envoy Hotel dashboard shown on a laptop and phone' },
-    { src: envoyDashboard, alt: 'Envoy Hotel management dashboard with booking calendar' },
-  ],
+// FIELD is the featured product. The preview is a placeholder: when the real video and screenshots arrive, set
+// `video` to vid('field') (files in public/media) and replace `preview`, `images` and `href`.
+export const featured: {
+  slug: string; badge: string; title: string; description: string; highlights: string[];
+  href?: string; video?: Video; preview: string; images: { src: string; alt: string }[];
+} = {
+  slug: 'field', badge: 'Featured product', title: 'FIELD',
+  description: 'FIELD is our main product, built as a web portal, a mobile app and a machine app that belong together.',
+  highlights: ['FIELD web portal', 'FIELD mobile app', 'FIELD machine app'],
+  preview: '/media/field-demo.svg',
+  images: [],
 };
 
 export const upwork = 'https://www.upwork.com/freelancers/~014512981757da15ed?viewMode=1';

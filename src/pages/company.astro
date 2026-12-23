@@ -9,7 +9,7 @@ import Faq from '../components/Faq.astro';
 import BgShapes from '../components/BgShapes.astro';
 import { SITE, STATS } from '../data/site';
 import { engagementFaqs } from '../data/faq';
-import photo from '../assets/brand/team-photo.png';
+import photo from '../assets/brand/company-team.webp';
 const values = [
   { icon: 'target', title: 'Mission-driven', text: 'We deliver sustainable digital solutions that create real business value and long-term success.' },
   { icon: 'zap', title: 'Innovation first', text: 'We embrace new technologies and fresh ideas to keep our clients ahead in a changing landscape.' },
@@ -34,7 +34,7 @@ const milestones = [
         <p class="mt-4 leading-relaxed">We embrace fresh ideas and modern technologies to keep your business ahead in a fast-changing digital world.</p>
         <dl class="mt-8 grid grid-cols-3 gap-6">{STATS.map((s) => <div><dd data-count={s.value} class="font-display text-3xl font-bold text-navy-900">{s.value}</dd><dt class="mt-1 text-sm">{s.label}</dt></div>)}</dl>
       </div>
-      <Image src={photo} alt="The Revolution Technologies team celebrating together" widths={[500, 720]} sizes="(min-width:1024px) 40vw, 90vw" class="w-full rounded-2xl border border-line shadow-lift" />
+      <Image src={photo} alt="Four team members in blazers under a lit TRT, The Revolution Technologies sign" widths={[500, 720, 1080]} quality={85} sizes="(min-width:1024px) 40vw, 90vw" class="w-full rounded-2xl border border-line shadow-lift" />
     </div>
   </section>
   <section class="section relative isolate bg-navy-50"><BgShapes layout="b" /><div class="container-x"><SectionHead eyebrow="Values" title="What we stand for" />

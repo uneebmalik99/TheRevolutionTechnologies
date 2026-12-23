@@ -22,7 +22,9 @@ Astro 7 + TypeScript + Tailwind CSS 4. Pages are prerendered to static HTML and 
 
 ## Contact form
 
-`/api/contact` validates input, blocks bots (honeypot, rate limit, optional Cloudflare Turnstile) and sends email with Resend. Add `RESEND_API_KEY` as a Worker secret in Cloudflare. Optionally add `TURNSTILE_SECRET_KEY`, `CONTACT_TO` and `CONTACT_FROM` as Worker secrets or environment variables. For local Cloudflare development, put these values in `.dev.vars` (see `.env.example` for names). Without a Resend key the form reports that sending is unavailable.
+`/api/contact` validates input, blocks bots (honeypot, rate limit, optional Cloudflare Turnstile) and sends email with Resend. Add `RESEND_API_KEY` as a Worker secret in Cloudflare. Optionally add `TURNSTILE_SECRET_KEY`, `CONTACT_TO` and `CONTACT_FROM` as Worker secrets or environment variables. For local Cloudflare development, put these values in `.dev.vars` (see `.env.example` for names). 
+
+The browser also saves every enquiry in the company CRM (`saveToCrm` in `src/lib/contact.ts`; it appears under Website Forms, Incoming). This works on the static Nginx hosting too, where `/api/contact` does not exist. The visitor is thanked when the email was sent or the CRM confirms it stored the message. If neither worked, the form offers a ready-to-send email. `npm run test:e2e` replaces the CRM with a stand-in, so it never creates entries.
 
 ## Deployment
 

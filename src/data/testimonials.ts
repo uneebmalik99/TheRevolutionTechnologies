@@ -1,5 +1,7 @@
 // Client testimonials carried over word for word from the previous website and repository, as supplied by the business owner.
-export const testimonials = [
+// Add `source: 'https://...'` to a testimonial to show a link to where the quote was published.
+export interface Testimonial { quote: string; name: string; role: string; source?: string }
+export const testimonials: Testimonial[] = [
   { quote: 'They feel less like a vendor and more like a strategic co-founder. Every sprint ends with something tangible and thoughtful.', name: 'Sarah Bennett', role: 'Chief Digital Officer, Beacon Logistics' },
   { quote: 'From discovery to launch, their team challenged assumptions and shipped an experience our customers genuinely love.', name: 'Rizwan Khalid', role: 'Founder, PayFloat' },
   { quote: 'Malik is a motivated, hard-working CEO with exceptional skills and integrity. His leadership inspires the team to excel daily.', name: 'Malik Noman', role: 'COO - Amsev' },

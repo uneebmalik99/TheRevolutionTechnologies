@@ -25,6 +25,21 @@ export const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&
 /** Subject/header values must never contain line breaks. */
 export const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ');
 
+/** Company CRM that keeps every enquiry (Website Forms, Incoming). Public endpoint: it needs no key and accepts browser requests. */
+export const CRM_URL = 'https://trt-crm-2026.vercel.app/api/forms';
+
+/** The CRM expects every field as text, with "" for anything the form does not ask for. */
+export const crmBody = (i: ContactInput) => ({ name: i.name, email: i.email, phone: i.phone ?? '', company: '', service: i.service ?? '', message: i.message, source: 'therevolutiontechnologies.tech' });
+
+/** Saves an enquiry in the CRM. True only when the CRM confirms it was stored; never throws. */
+export async function saveToCrm(i: ContactInput, send: typeof fetch = fetch): Promise<boolean> {
+  try {
+    const res = await send(CRM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(crmBody(i)), keepalive: true, signal: AbortSignal.timeout(12_000) });
+    const body = await res.json() as { ok?: boolean; persisted?: boolean };
+    return res.ok && body.ok === true && body.persisted === true;
+  } catch { return false; }
+}
+
 /** Ready-to-send email link, used when the site is hosted as plain files and has no /api/contact. */
 export function mailtoLink(to: string, i: ContactInput): string {
   const body = [`Name: ${i.name}`, `Email: ${i.email}`, `Phone: ${i.phone || '-'}`, `Interested in: ${i.service || '-'}`, '', i.message].join('\r\n');

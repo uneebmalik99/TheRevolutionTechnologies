@@ -23,7 +23,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
   body { @apply bg-white font-sans text-slate-body antialiased; }
   h1, h2, h3, h4 { @apply font-display text-navy-900 tracking-tight; text-wrap: balance; }
   :focus-visible { outline: 3px solid var(--color-blue-500); outline-offset: 3px; border-radius: 4px; }
@@ -81,6 +81,9 @@
 .dropdown[data-open='true'] a { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 35ms); }
 .mobile-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s linear .3s; }
 .mobile-panel > div { overflow: hidden; }
+/* On short screens the open menu scrolls, so its last items stay reachable. */
+.mobile-panel[data-open='true'] > div { max-height: calc(100dvh - 4.5rem); overflow-y: auto; }
+@media (min-width: 768px) { .mobile-panel[data-open='true'] > div { max-height: calc(100dvh - 5rem); } }
 .mobile-panel[data-open='true'] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .mobile-panel li { opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .25s ease; }
 .mobile-panel[data-open='true'] li { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 30ms + 60ms); }
@@ -266,8 +269,6 @@ main > section:not(:first-of-type), main > div > section { content-visibility: a
 /* Pictures and videos inside lifting cards zoom gently. */
 .js .card-hover img[data-reveal], .card-hover img, .card-hover video { transition: opacity .6s ease, transform .6s ease, scale .8s cubic-bezier(.2,.7,.2,1); }
 .card-hover:hover img, .card-hover:hover video { scale: 1.05; }
-.card-hover:hover .q-mark { rotate: -8deg; scale: 1.12; }
-.q-mark { transition: rotate .4s ease, scale .4s ease; }
 /* Marquees fade out at both edges. */
 .marquee-fade { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 /* Process steps: each number sends out a ring in turn. */
@@ -315,8 +316,8 @@ details > summary:hover { color: var(--color-navy-700); }
 @media (prefers-reduced-motion: no-preference) { .nf-digit { animation: art-float 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.45s); } }
 
 /* ---------- Portfolio: category nav and project sliders ---------- */
-.cat-nav { top: 4rem; }
-@media (min-width: 768px) { .cat-nav { top: 4.5rem; } }
+.cat-nav { top: 4.5rem; }
+@media (min-width: 768px) { .cat-nav { top: 5rem; } }
 .cat-section { scroll-margin-top: 3rem; contain-intrinsic-size: auto 600px; }
 .cat-chip { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: .35rem .95rem; border: 1px solid rgb(8 46 83 / .16); border-radius: 9999px; background: #fff; color: var(--color-navy-800); font-size: .875rem; font-weight: 600; white-space: nowrap; transition: background-color .2s ease, border-color .2s ease, color .2s ease, translate .2s ease; }
 .cat-chip:hover { border-color: var(--color-navy-900); translate: 0 -1px; }
@@ -351,6 +352,8 @@ details > summary:hover { color: var(--color-navy-700); }
 .js .slider[data-fits] .slider-nav, .js .slider[data-fits] .slider-bar { display: none; }
 /* On phones the next card peeking in and the progress bar show it scrolls; swiping replaces the arrows. */
 @media (max-width: 639px) { .js .slider-nav { display: none; } }
+/* No snap points here: they fight the drift and would make the cards jump when the drift stops. */
+.slider[data-looping] .slider-track { scroll-snap-type: none; }
 .slider-btn { display: inline-flex; height: 2.75rem; width: 2.75rem; align-items: center; justify-content: center; border: 1px solid rgb(8 46 83 / .18); border-radius: 9999px; background: #fff; color: var(--color-navy-900); transition: background-color .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease, scale .15s ease; }
 .slider-btn:hover:not(:disabled) { background: var(--color-navy-900); border-color: var(--color-navy-900); color: #fff; }
 .slider-btn:active:not(:disabled) { scale: .92; }
@@ -360,3 +363,206 @@ details > summary:hover { color: var(--color-navy-700); }
 @media (prefers-reduced-motion: reduce) { .slider-bar > span { transition: none; } }
 /* Project cards without a picture: the dashed ring turns slowly. */
 @media (prefers-reduced-motion: no-preference) { .pc-ring { animation: shp-spin 26s linear infinite; } }
+
+/* ---------- Testimonial wheel ---------- */
+.wheel-quote blockquote { line-height: 1.55; color: var(--color-navy-900); }
+.wheel-quote figcaption { margin-top: .75rem; }
+.wheel-people, .wheel-ring { display: none; }
+.wheel-quote { max-width: 36rem; margin: 0 auto 2rem; text-align: center; }
+.js .wheel-stage { --dot: 2.75rem; container-type: inline-size; position: relative; width: min(100%, 40rem); aspect-ratio: 1; margin-inline: auto; }
+.js .wheel-ring { display: block; position: absolute; inset: calc(var(--dot) / 2); border: 1px dashed rgb(8 46 83 / .25); border-radius: 9999px; }
+.js .wheel-people { display: block; }
+.wheel-people li { position: absolute; z-index: 1; left: 50%; top: 50%; width: var(--dot); height: var(--dot); margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2); transform: rotate(calc(var(--a) + var(--turn, 0deg))) translateY(calc(var(--dot) / 2 - 50cqw)) rotate(calc(-1 * (var(--a) + var(--turn, 0deg)))); transition: transform .9s cubic-bezier(.6, .05, .25, 1); }
+.wheel-person { width: 100%; height: 100%; border-radius: 9999px; background: var(--color-navy-900); color: var(--color-gold-400); font-family: var(--font-display); font-size: .8rem; font-weight: 700; cursor: pointer; transition: scale .4s ease, background-color .4s ease, color .4s ease, box-shadow .4s ease; }
+.wheel-person:hover { scale: 1.1; }
+.wheel-person[aria-pressed='true'] { background: var(--color-gold-400); color: var(--color-navy-950); scale: 1.3; box-shadow: 0 0 0 .35rem rgb(245 184 46 / .25); }
+.js .wheel-quotes { position: absolute; inset: var(--dot); display: grid; place-items: center; padding: 6%; }
+.js .wheel-quote { grid-area: 1 / 1; margin: 0; font-size: .875rem; visibility: hidden; opacity: 0; translate: 0 .75rem; transition: opacity .4s ease, translate .4s ease, visibility .4s; }
+.js .wheel-quote.is-active { visibility: visible; opacity: 1; translate: none; transition-delay: .25s; }
+@media (min-width: 640px) { .js .wheel-stage { --dot: 3.5rem; } .js .wheel-quote { font-size: 1.125rem; } .wheel-person { font-size: .95rem; } }
+/* Phones: the circle is too small to hold a quote, so it goes underneath and a quote mark sits in the middle. */
+@media (max-width: 639px) {
+  .js .wheel-stage { aspect-ratio: auto; }
+  .wheel-people li { top: 50cqw; }
+  .js .wheel-ring { bottom: auto; height: calc(100cqw - var(--dot)); }
+  .js .wheel-stage::before { content: '“'; position: absolute; left: 0; right: 0; top: 32cqw; text-align: center; font-family: var(--font-display); font-size: 30cqw; line-height: 1.2; color: var(--color-gold-500); }
+  .js .wheel-quotes { position: static; padding: calc(100cqw + 1rem) 0 0; }
+  .js .wheel-quote { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wheel-people li, .wheel-person, .js .wheel-quote { transition: none; } }
+
+/* ---------- Hero typing ---------- */
+/* All phrases share one grid cell, so the headline is always as tall as its longest phrase. */
+.tw-stack { display: grid; text-wrap: wrap; }
+.tw-stack > .tw-line { grid-area: 1 / 1; visibility: hidden; }
+.tw-stack > .tw-line.is-active { visibility: visible; }
+.tw-rest { visibility: hidden; }
+.tw-caret { position: relative; }
+.tw-caret::after { content: ''; position: absolute; left: .06em; bottom: -.12em; width: .07em; min-width: 2px; height: 1em; background: var(--color-gold-400); animation: tw-blink 1s steps(1) infinite; }
+.tw-caret[hidden] { display: none; }
+@keyframes tw-blink { 50% { opacity: 0; } }
+/* Hide the finished text until the script takes over, so it never flashes before being typed. */
+/* If the script never arrives, the text appears by itself after a few seconds. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .tw-line:not(.is-ready), .tw-stack > .tw-line.is-active:not(.is-ready) { visibility: hidden; animation: tw-reveal 0s 4s forwards; } }
+@keyframes tw-reveal { to { visibility: visible; } }
+
+/* ---------- Client logo row ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .client-row { -webkit-mask-image: none; mask-image: none; }
+  .client-track { width: auto; }
+  .client-track > ul { flex-wrap: wrap; justify-content: center; flex-shrink: 1; row-gap: 1rem; padding-right: 0; }
+  .client-track > ul[aria-hidden] { display: none; }
+}
+
+/* ---------- Quick contact bar ---------- */
+.contact-rail { position: fixed; z-index: 40; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); }
+.contact-rail ul { display: flex; gap: .25rem; padding: .25rem; border: 1px solid rgb(255 255 255 / .18); border-radius: 9999px; background: rgb(6 27 50 / .92); box-shadow: 0 10px 30px -12px rgb(0 0 0 / .5); }
+.contact-rail a { position: relative; display: flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center; border-radius: 9999px; color: #fff; transition: background-color .2s ease, color .2s ease; }
+.contact-rail a:hover, .contact-rail a:focus-visible { background: var(--color-gold-400); color: var(--color-navy-950); }
+.contact-rail a:focus-visible { outline: 2px solid var(--color-gold-400); outline-offset: 2px; }
+.rail-tip { display: none; }
+@media (max-width: 639px) { .contact-rail { transition: opacity .3s ease, visibility .3s; } .contact-rail.at-top:not(:focus-within) { opacity: 0; visibility: hidden; } }
+/* Over a dark section the bar turns yellow with navy icons, so it stays easy to see. */
+.contact-rail ul { transition: background-color .3s ease, border-color .3s ease; }
+.contact-rail.on-dark ul { background: var(--color-gold-400); border-color: var(--color-gold-400); }
+.contact-rail.on-dark a { color: var(--color-navy-950); }
+.contact-rail.on-dark a:hover, .contact-rail.on-dark a:focus-visible { background: #fff; }
+.contact-rail.on-dark a:focus-visible { outline-color: #fff; }
+/* The column needs a free margin beside the page, so narrower screens keep the corner row. */
+@media (max-width: 1319px) { body:has(.contact-rail) footer { padding-bottom: 4rem; } }
+@media (min-width: 1320px) {
+  .contact-rail { right: .25rem; bottom: auto; top: 50%; translate: 0 -50%; }
+  .contact-rail ul { flex-direction: column; }
+  .contact-rail a { height: 2.25rem; width: 2.25rem; }
+  .rail-tip { display: block; position: absolute; right: calc(100% + .75rem); white-space: nowrap; border-radius: .5rem; background: var(--color-navy-950); color: #fff; padding: .25rem .625rem; font-size: .75rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .contact-rail a:hover .rail-tip, .contact-rail a:focus-visible .rail-tip { opacity: 1; }
+}
+
+/* ---------- Industries: stacked picture cards ---------- */
+/* This section is several screens tall, so it is laid out up front rather than estimated. */
+main > section:has(.ind) { content-visibility: visible; }
+.ind { display: grid; gap: 18vh; }
+.ind-card { position: sticky; top: 5.5rem; display: flex; align-items: flex-end; height: min(36rem, calc(100svh - 7rem)); overflow: hidden; border: 1px solid rgb(255 255 255 / .14); border-radius: 1.5rem; background: linear-gradient(135deg, #061b32, #0c3d6b); color: #fff; box-shadow: 0 -18px 40px -24px rgb(6 27 50 / .6); }
+.ind-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease, scale .8s cubic-bezier(.2,.7,.2,1); }
+.ind-text { position: relative; display: flex; flex-direction: column; width: 100%; padding: 5rem 1.5rem 1.5rem; background: linear-gradient(transparent, rgb(5 27 51 / .82) 32%, rgb(5 27 51 / .94)); }
+.ind-text .fx-ico, .ind-label { display: none; }
+@media (min-width: 1024px) { .ind-text { padding: 7rem 3rem 3rem; } .ind-text .fx-ico { display: flex; } }
+@media (hover: hover) and (pointer: fine) {
+  .ind-text { height: 100%; justify-content: center; padding-block: 2rem; background: none; opacity: 0; translate: 0 1.25rem; transition: opacity .4s ease, translate .5s cubic-bezier(.2,.7,.2,1); }
+  .ind-card:is(:hover, :focus-within) .ind-text { opacity: 1; translate: none; }
+  .ind-card:is(:hover, :focus-within) .ind-photo { opacity: .28; scale: 1.05; }
+  .ind-label { position: absolute; left: 1.5rem; bottom: 1.5rem; display: flex; align-items: center; gap: .6rem; padding: .6rem 1.1rem; border-radius: 999px; background: rgb(5 27 51 / .85); color: #fff; font-weight: 600; transition: opacity .3s ease; }
+  .ind-label svg { color: var(--color-gold-400); }
+  .ind-card:is(:hover, :focus-within) .ind-label { opacity: 0; }
+}
+/* Leave room under the card for the contact row. */
+@media (max-width: 1319px) { .ind-card { height: min(36rem, calc(100svh - 11rem)); } }
+@media (max-height: 560px) { .ind-card { position: relative; top: 0; height: auto; } .ind { gap: 1rem; } .ind-text { min-height: 20rem; justify-content: flex-end; } }
+
+/* ---------- How we work: animated flow ---------- */
+.flow { position: relative; display: grid; gap: 1.25rem; }
+.flow-step { position: relative; display: flex; gap: 1rem; }
+.flow-node { position: relative; z-index: 1; display: flex; height: 3rem; width: 3rem; flex-shrink: 0; align-items: center; justify-content: center; border: 2px solid var(--color-gold-400); border-radius: 9999px; background: var(--color-navy-950); color: var(--color-gold-400); font-family: var(--font-display); font-weight: 700; font-size: .875rem; }
+.flow-card { flex: 1; border-radius: 1rem; padding: 1.5rem; }
+.flow-line { display: none; }
+/* Stacked: a short connector from each step to the next one. */
+@media (max-width: 1023px) { .flow-step:not(:last-child)::after { content: ''; position: absolute; left: calc(1.5rem - 1px); top: 3rem; bottom: -1.25rem; width: 2px; background: rgb(255 255 255 / .16); } }
+.flow-line::after { content: ''; position: absolute; left: -4px; top: 0; width: 10px; height: 10px; border-radius: 9999px; background: var(--color-gold-400); box-shadow: 0 0 18px 6px rgb(254 206 60 / .55); }
+@media (min-width: 1024px) {
+  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flow-step { flex-direction: column; align-items: center; text-align: center; }
+  .flow-line { display: block; position: absolute; left: 12.5%; right: 12.5%; top: calc(1.5rem - 1px); height: 2px; background: rgb(255 255 255 / .16); }
+  .flow-line::after { left: 0; top: -4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-node { animation: flow-node 8s ease infinite; animation-delay: calc(var(--i) * 2s); }
+  .flow-card { animation: flow-card 8s ease infinite; animation-delay: calc(var(--i) * 2s); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) { .flow-line::after { animation: flow-right 8s linear infinite; } }
+@keyframes flow-right { 0% { left: 0; opacity: 1; } 75% { left: 100%; opacity: 1; } 85%, 100% { left: 100%; opacity: 0; } }
+@keyframes flow-node { 0%, 22% { background: var(--color-gold-400); color: var(--color-navy-950); scale: 1.15; } 30%, 100% { scale: 1; } }
+@keyframes flow-card { 0%, 22% { translate: 0 -6px; border-color: rgb(254 206 60 / .8); background: rgb(255 255 255 / .16); } 30%, 100% { translate: none; } }
+
+/* ---------- Technology cards ---------- */
+.tech-art { position: relative; display: flex; height: 9rem; align-items: center; justify-content: center; margin: -1.5rem -1.5rem 1.25rem; overflow: hidden; background: radial-gradient(70% 100% at 50% 100%, rgb(30 111 217 / .45), transparent 70%); }
+.tech-ring { position: absolute; border: 1px dashed rgb(254 206 60 / .4); border-radius: 9999px; height: 7rem; width: 7rem; }
+.tech-ring + .tech-ring { height: 12rem; width: 12rem; border-color: rgb(255 255 255 / .16); }
+.tech-ring::after { content: ''; position: absolute; top: 50%; left: -4px; height: 8px; width: 8px; border-radius: 9999px; background: var(--color-gold-400); box-shadow: 0 0 12px 3px rgb(254 206 60 / .6); }
+.tech-ico { position: relative; display: flex; height: 4rem; width: 4rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 1.1rem; background: linear-gradient(135deg, var(--color-gold-400), #ffe28a); color: var(--color-navy-950); box-shadow: 0 0 34px rgb(254 206 60 / .45); }
+@media (prefers-reduced-motion: no-preference) { .tech-ring { animation: shp-spin 12s linear infinite; } .tech-ring + .tech-ring { animation: shp-spin 22s linear infinite reverse; } .tech-ico { animation: tech-float 3.5s ease-in-out infinite alternate; } }
+@keyframes tech-float { to { translate: 0 -8px; } }
+
+/* ---------- One hover effect for cards across the site: lift, gold edge, glow and a tilting icon ---------- */
+.spot, .card, .flow-card, .ind-card { transition-property: translate, border-color, box-shadow, opacity, transform, background-color; }
+@media (hover: hover) {
+  .spot:hover, .card:hover, .flow-card:hover, .faq-flow details:hover { border-color: rgb(254 206 60 / .8); box-shadow: 0 20px 44px -24px rgb(254 206 60 / .55); }
+  .spot:hover, .card:hover, .flow-card:hover { translate: 0 -5px; }
+}
+.fx-ico { transition: rotate .3s ease, scale .3s ease; }
+.spot:hover .fx-ico, .card:hover .fx-ico, .flow-card:hover .fx-ico, .ind-card:hover .fx-ico, .faq-flow details:hover summary::before { rotate: -8deg; scale: 1.1; }
+
+/* ---------- FAQ that opens as you scroll (home) ---------- */
+.faq-flow { display: grid; gap: .75rem; counter-reset: faq; }
+.faq-flow details { counter-increment: faq; border: 1px solid var(--color-line); border-radius: 1rem; background: #fff; padding: .25rem 1.25rem; transition: opacity .5s ease, translate .5s ease, border-color .3s ease, box-shadow .3s ease; }
+.faq-flow summary::before { content: counter(faq, decimal-leading-zero); display: flex; height: 2.25rem; width: 2.25rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: .6rem; background: var(--color-navy-50); font-size: .8rem; transition: background-color .3s ease, color .3s ease; }
+.faq-flow summary > span { margin-right: auto; }
+@media (min-width: 1024px) { .faq-head { position: sticky; top: 7rem; align-self: start; } }
+.faq-flow details[open] { border-color: var(--color-navy-900); box-shadow: 0 16px 34px -22px rgb(8 46 83 / .55); }
+.faq-flow details[open] summary::before { background: var(--color-navy-900); color: var(--color-gold-400); }
+
+/* ---------- Testimonial source link ---------- */
+.wheel-source { display: inline-block; margin-top: .25rem; font-size: .75rem; font-weight: 600; color: var(--color-navy-700); text-decoration: underline; }
+
+/* ---------- Aurora backdrop (Aurora.astro): only transforms animate, and no blur filters ---------- */
+.aurora { position: absolute; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; border-radius: 50%; }
+.aurora i:nth-child(1) { width: 60rem; height: 44rem; left: -18rem; top: -20rem; background: radial-gradient(closest-side, rgb(30 111 217 / .5), transparent); }
+.aurora i:nth-child(2) { width: 52rem; height: 40rem; right: -14rem; top: -8rem; background: radial-gradient(closest-side, rgb(254 206 60 / .2), transparent); }
+.aurora i:nth-child(3) { width: 56rem; height: 36rem; left: 30%; bottom: -20rem; background: radial-gradient(closest-side, rgb(56 160 235 / .36), transparent); }
+.aurora canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .aurora i:nth-child(1) { animation: aurora-a 16s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2) { animation: aurora-b 20s ease-in-out infinite alternate; }
+  .aurora i:nth-child(3) { animation: aurora-c 18s ease-in-out infinite alternate; }
+}
+@keyframes aurora-a { to { transform: translate3d(22rem, 10rem, 0) scale(1.2); } }
+@keyframes aurora-b { to { transform: translate3d(-20rem, 8rem, 0) scale(1.15); } }
+@keyframes aurora-c { to { transform: translate3d(-16rem, -10rem, 0) scale(1.25); } }
+
+/* ---------- Headings that arrive word by word (split in Base.astro) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hw { display: inline-block; opacity: 0; transform: perspective(600px) translateY(.7em) rotateX(-50deg); transform-origin: 50% 100%; transition: opacity .55s ease, transform .75s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--w) * 65ms + 120ms); }
+  .is-in .hw { opacity: 1; transform: none; }
+}
+
+/* ---------- Pointer tilt on cards, magnetic buttons ---------- */
+.js .tilt, .js .tilt[data-reveal].is-in { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out, translate .3s ease, border-color .3s ease, box-shadow .3s ease, background-color .3s ease; }
+.btn { transform: translate(var(--bx, 0), var(--by, 0)); }
+/* A light sweeps across solid buttons on hover. */
+.btn-gold, .btn-navy { background-image: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / .55) 50%, transparent 60%); background-size: 250% 100%; background-position: 120% 0; background-repeat: no-repeat; }
+.btn-navy { background-image: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / .22) 50%, transparent 60%); }
+@media (prefers-reduced-motion: no-preference) { .btn-gold:hover, .btn-navy:hover { animation: btn-sweep .8s ease-out; } }
+@keyframes btn-sweep { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+
+/* ---------- Featured product: light travels round the edge ---------- */
+@property --ring-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.ring-glow { position: relative; }
+.ring-glow::before { content: ''; position: absolute; inset: -2px; padding: 3px; border-radius: 1.1rem; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--ring-a), transparent 50%, var(--color-blue-500) 70%, var(--color-gold-400) 90%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@media (prefers-reduced-motion: no-preference) { .ring-glow::before { animation: ring-turn 6s linear infinite; } }
+@keyframes ring-turn { to { --ring-a: 360deg; } }
+
+/* ---------- Scroll-linked depth: the hero visual recedes, the featured product grows in ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-visual > .px-tilt { animation: var(--hv, recede) auto linear both; animation-timeline: scroll(root block); animation-range: 0 700px; }
+    .ring-glow { animation: var(--rg, grow-in) auto linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes recede { to { scale: .92; translate: 0 3rem; } }
+@keyframes grow-in { from { scale: .88; } to { scale: 1; } }
+
+/* A slider that scrolls by itself shows no arrows. They stay when motion is reduced and it does not scroll. */
+.js .slider[data-looping] .slider-nav { display: none; }

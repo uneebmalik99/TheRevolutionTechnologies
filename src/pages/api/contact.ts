@@ -48,7 +48,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     if (!r?.success) return json({ ok: false, error: 'Spam check failed. Please try again.' }, 400);
   }
 
-  const to = contactEnv.CONTACT_TO ?? 'info@therevolutiontechnologies.io';
+  const to = contactEnv.CONTACT_TO ?? 'aden@therevolutiontechnologies.tech';
   const from = contactEnv.CONTACT_FROM ?? 'TRT Website <noreply@therevolutiontechnologies.io>';
   const rows: [string, string][] = [['Name', input.name], ['Email', input.email], ['Phone', input.phone || '—'], ['Interested in', input.service || '—']];
   const html = `<h2>New website enquiry</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><th align="left">${k}</th><td>${escapeHtml(v)}</td></tr>`).join('')}</table><p style="white-space:pre-wrap">${escapeHtml(input.message)}</p>`;

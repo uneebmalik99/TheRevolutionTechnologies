@@ -8,9 +8,9 @@ const path = Astro.url.pathname;
 const active = (href: string) => path === href || path.startsWith(href);
 ---
 <header id="site-header" class="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-  <div class="container-x flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+  <div class="container-x flex h-[4.5rem] items-center justify-between gap-4 md:h-20">
     <a href="/" class="flex shrink-0 items-center" aria-label="The Revolution Technologies — home">
-      <Image src={logo} alt="The Revolution Technologies" height={48} loading="eager" class="h-10 w-auto md:h-12" />
+      <Image src={logo} alt="The Revolution Technologies" height={82} loading="eager" class="h-12 w-auto md:h-16" />
     </a>
     <nav aria-label="Primary" class="hidden lg:block">
       <ul class="flex items-center gap-1">

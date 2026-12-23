@@ -1,0 +1,66 @@
+---
+// Testimonials on a turning wheel: client initials ride a circle clockwise (up the left, down the right) and the
+// quote of whoever reaches the top shows in the middle. Without JavaScript it is a plain list of quotes.
+import { initials } from '../data/team';
+import { testimonials } from '../data/testimonials';
+const step = 360 / testimonials.length;
+---
+<div class="wheel no-reveal" data-wheel>
+  <div class="wheel-stage">
+    <div class="wheel-ring" aria-hidden="true"></div>
+    <ul class="wheel-people" aria-label="Choose a testimonial">
+      {testimonials.map((t, i) => (
+        <li style={`--a:${-i * step}deg`}><button type="button" class="wheel-person" data-person aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Show testimonial from ${t.name}`}>{initials(t.name)}</button></li>
+      ))}
+    </ul>
+    <div class="wheel-quotes" data-quotes aria-live="polite">
+      {testimonials.map((t, i) => (
+        <figure class:list={['wheel-quote', i === 0 && 'is-active']} data-quote>
+          <blockquote>“{t.quote}”</blockquote>
+          <figcaption><span class="block font-display font-bold text-navy-900">{t.name}</span><span class="block text-xs sm:text-sm">{t.role}</span>{t.source && <a class="wheel-source" href={t.source} target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> for {t.name}, opens in a new tab</span></a>}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</div>
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-wheel]').forEach((root) => {
+    const people = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-person]'));
+    const quotes = Array.from(root.querySelectorAll<HTMLElement>('[data-quote]'));
+    const live = root.querySelector<HTMLElement>('[data-quotes]')!;
+    const n = people.length, step = 360 / n;
+    let turns = 0, timer = 0, hover = false, focus = false, visible = false, chosen = false;
+    const show = (t: number) => {
+      turns = t;
+      const active = ((turns % n) + n) % n;
+      // The angle keeps counting up, so the wheel never spins backwards when it wraps round.
+      root.style.setProperty('--turn', `${turns * step}deg`);
+      people.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
+      quotes.forEach((q, i) => q.classList.toggle('is-active', i === active));
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      const playing = !reduce && !chosen && !hover && !focus && visible;
+      // Screen readers hear a quote when the visitor picks it, not every time the wheel turns by itself.
+      live.setAttribute('aria-live', playing ? 'off' : 'polite');
+      if (playing) timer = window.setTimeout(() => { show(turns + 1); schedule(); }, 5000);
+    };
+    // Shortest way round to the chosen person.
+    const pick = (i: number) => {
+      let d = (((i - turns) % n) + n) % n;
+      if (d > n / 2) d -= n;
+      // A visitor's own choice stays on screen (and is announced); the wheel stops turning by itself.
+      chosen = true;
+      schedule();
+      show(turns + d);
+    };
+    people.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    const stage = root.querySelector<HTMLElement>('.wheel-stage')!;
+    stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
+    stage.addEventListener('pointerleave', () => { hover = false; schedule(); });
+    stage.addEventListener('focusin', (e) => { focus = (e.target as HTMLElement).matches(':focus-visible'); schedule(); });
+    stage.addEventListener('focusout', () => { focus = false; schedule(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.3 }).observe(stage);
+  });
+</script>

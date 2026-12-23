@@ -12,7 +12,7 @@ const ogImage = new URL(image, Astro.site).href;
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: Astro.site?.href,
   logo: new URL('/icon-512.png', Astro.site).href, foundingDate: String(SITE.founded), email: SITE.email,
-  telephone: '+92516112452', sameAs: SITE.social.filter((s) => s.icon !== 'whatsapp').map((s) => s.href),
+  telephone: '+923490764229', sameAs: SITE.social.filter((s) => s.icon !== 'whatsapp').map((s) => s.href),
   address: { '@type': 'PostalAddress', streetAddress: 'Office no 12, Aries Tower, Maryam Business Center, Murree Rd, Shamsabad', addressLocality: 'Rawalpindi', addressCountry: 'PK' },
 };
 ---
@@ -78,6 +78,40 @@ const org = {
         }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
         els.forEach((el) => io.observe(el));
       } else els.forEach((el) => el.classList.add('is-in'));
+
+      // Section headings arrive word by word once their block is revealed.
+      if (!reduce) document.querySelectorAll<HTMLElement>('main h2').forEach((h) => {
+        if (h.childElementCount || !h.closest('[data-reveal]') || h.classList.contains('sr-only')) return;
+        const words = (h.textContent ?? '').trim().split(/\s+/);
+        h.replaceChildren(...words.flatMap((word, i) => {
+          const s = document.createElement('span');
+          s.className = 'hw'; s.textContent = word; s.style.setProperty('--w', String(i));
+          return i ? [document.createTextNode(' '), s] : [s];
+        }));
+      });
+
+      // Mouse only: cards tilt towards the pointer and buttons lean to it. Handled on the document so cloned slider cards work too.
+      if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const kinds = '.btn, main .spot, main .card-hover, main article.card';
+        let el: HTMLElement | null = null, box = new DOMRect(), frame = 0, x = 0, y = 0;
+        const release = () => { if (el) ['--rx', '--ry', '--bx', '--by'].forEach((k) => el?.style.removeProperty(k)); el = null; };
+        const apply = () => {
+          frame = 0;
+          if (!el || !box.width || !box.height) return;
+          const dx = (x - box.left) / box.width - 0.5, dy = (y - box.top) / box.height - 0.5;
+          if (el.classList.contains('btn')) { el.style.setProperty('--bx', `${(dx * 10).toFixed(1)}px`); el.style.setProperty('--by', `${(dy * 8).toFixed(1)}px`); return; }
+          const max = box.width > 640 ? 3 : 8; // wide cards need less turn for the same effect
+          el.style.setProperty('--ry', `${(dx * max).toFixed(2)}deg`); el.style.setProperty('--rx', `${(-dy * max).toFixed(2)}deg`);
+        };
+        document.addEventListener('pointermove', (e) => {
+          const next = (e.target as Element).closest?.<HTMLElement>(kinds) ?? null;
+          if (next !== el) { release(); el = next; if (el) { box = el.getBoundingClientRect(); if (!el.classList.contains('btn')) el.classList.add('tilt'); } }
+          x = e.clientX; y = e.clientY;
+          if (el && !frame) frame = requestAnimationFrame(apply);
+        }, { passive: true });
+        document.addEventListener('pointerleave', release);
+        window.addEventListener('scroll', release, { passive: true });
+      }
 
       // Safety net: anything at or above the viewport bottom is revealed, so jumping to an anchor and scrolling back up never leaves hidden blocks.
       if (!reduce) {

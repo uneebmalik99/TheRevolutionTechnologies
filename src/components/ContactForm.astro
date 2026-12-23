@@ -1,10 +1,12 @@
 ---
 import { pillars } from '../data/services';
 import { SITE } from '../data/site';
+import { jobs } from '../data/jobs';
 const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const f = 'mb-1.5 block text-sm font-semibold text-navy-900';
 ---
-<form id="contact-form" method="post" action="/api/contact/" novalidate class="card grid gap-5 p-6 transition-shadow duration-300 focus-within:shadow-lift focus-within:ring-4 focus-within:ring-blue-500/10 md:p-8">
+<span id="apply"></span>
+<form id="contact-form" method="post" action="/api/contact/" novalidate data-roles={JSON.stringify(Object.fromEntries(jobs.map((j) => [j.id, j.title])))} class="card grid gap-5 p-6 transition-shadow duration-300 focus-within:shadow-lift focus-within:ring-4 focus-within:ring-blue-500/10 md:p-8">
   <noscript><p class="rounded-lg bg-gold-400/20 p-3 text-sm">JavaScript is needed to send this form. Please email <a class="font-semibold underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> instead.</p></noscript>
   <div class="grid gap-5 md:grid-cols-2">
     <div><label class={f} for="c-name">Full name <span aria-hidden="true">*</span></label><input class="field" id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err" /><p id="c-name-err" class="mt-1 min-h-5 text-sm text-red-700" role="alert"></p></div>
@@ -21,7 +23,7 @@ const f = 'mb-1.5 block text-sm font-semibold text-navy-900';
   <p class="text-xs text-slate-500">We use your details only to reply to your enquiry. See our <a class="underline" href="/privacy/">privacy policy</a>.</p>
 </form>
 <script>
-  import { parse, validate, mailtoLink } from '../lib/contact';
+  import { parse, validate, mailtoLink, saveToCrm } from '../lib/contact';
   import { SITE } from '../data/site';
   type ContactResponse = { ok?: boolean; errors?: Record<string, unknown>; error?: string };
   const form = document.getElementById('contact-form') as HTMLFormElement;
@@ -38,6 +40,12 @@ const f = 'mb-1.5 block text-sm font-semibold text-navy-900';
     Object.entries(errors).forEach(([k, v]) => setErr(k, String(v)));
     (form.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus();
   };
+  // "Apply for this role" on the careers page arrives as ?role=<id>.
+  const role = (JSON.parse(form.dataset.roles || '{}') as Record<string, string>)[new URLSearchParams(location.search).get('role') ?? ''];
+  if (role) {
+    (document.getElementById('c-service') as unknown as { value: string }).value = 'Careers';
+    (document.getElementById('c-message') as unknown as { value: string }).value = `I would like to apply for the ${role} role.`;
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     fields.forEach((k) => setErr(k, ''));
@@ -49,24 +57,24 @@ const f = 'mb-1.5 block text-sm font-semibold text-navy-900';
     const errors = validate(input);
     if (Object.keys(errors).length) return showErrors(errors);
     btn.disabled = true; btn.textContent = 'Sending…';
+    const thanks = () => { form.reset(); status.classList.add('text-green-700'); status.textContent = 'Thank you. Your message was sent and we will reply within one business day.'; };
+    const fail = (text: string) => { status.classList.add('text-red-700'); status.textContent = text; };
     try {
-      const res = await fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      const body = await res.json().catch(() => ({} as ContactResponse)) as ContactResponse;
-      if (res.ok && body.ok) {
-        form.reset();
-        status.classList.add('text-green-700'); status.textContent = 'Thank you. Your message was sent and we will reply within one business day.';
-      } else if (body.errors) {
-        showErrors(body.errors);
-      } else if ([404, 405, 503].includes(res.status)) {
-        // No mail service behind the site: hand the message to the visitor's own email app.
+      if (input.website) return thanks(); // honeypot: only bots fill the hidden field, so nothing is sent
+      // The email and the CRM copy are separate: the visitor is thanked if either one has the message.
+      const res = await fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(() => null);
+      const body = await res?.json().catch(() => ({})) as ContactResponse | undefined ?? {};
+      if (body.errors) return showErrors(body.errors);
+      if (res && [400, 429].includes(res.status)) return fail(body.error || 'Something went wrong. Please email us directly.'); // spam check or too many messages
+      const emailed = !!res?.ok && !!body.ok;
+      const saved = saveToCrm(input);
+      if (emailed || await saved) return thanks();
+      if (res && [404, 405, 503].includes(res.status)) {
+        // Neither worked: hand the message to the visitor's own email app.
         const link = Object.assign(document.createElement('a'), { href: mailtoLink(SITE.email, input), textContent: 'Open email', className: 'font-semibold underline' });
         status.replaceChildren(`Your email app should open with your message ready. Press send there, or write to ${SITE.email}. `, link);
         window.location.href = link.href;
-      } else {
-        status.classList.add('text-red-700'); status.textContent = body.error || 'Something went wrong. Please email us directly.';
-      }
-    } catch {
-      status.classList.add('text-red-700'); status.textContent = 'Network error. Please check your connection or email us directly.';
+      } else fail(res ? body.error || 'Something went wrong. Please email us directly.' : 'Network error. Please check your connection or email us directly.');
     } finally { btn.disabled = false; btn.textContent = 'Send message'; }
   });
 </script>

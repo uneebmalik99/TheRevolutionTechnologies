@@ -1,4 +1,11 @@
 import catalogueJson from './catalogue.json';
+/* Industry photos are from Unsplash (free for commercial use, no credit needed: unsplash.com/license). */
+import ecommerce from '../assets/industries/ecommerce.jpg';
+import logistics from '../assets/industries/logistics.jpg';
+import healthcare from '../assets/industries/healthcare.jpg';
+import hospitality from '../assets/industries/hospitality.jpg';
+import fintech from '../assets/industries/fintech.jpg';
+import software from '../assets/industries/software.jpg';
 
 export interface Item { name: string; desc: string }
 export interface Sub { title: string; items: Item[] }
@@ -83,11 +90,11 @@ export const process = [
 ];
 
 export const industries = [
-  { icon: 'bag', title: 'E-commerce & retail', text: 'Storefronts, inventory, chat support and abandoned-cart recovery.' },
-  { icon: 'truck', title: 'Logistics & shipping', text: 'Dispatch, fleet tracking, route planning and customer portals.' },
-  { icon: 'heart', title: 'Healthcare', text: 'Patient portals, scheduling, reactivation and admin support.' },
-  { icon: 'building', title: 'Hospitality & travel', text: 'Booking systems, guest messaging and front-desk cover.' },
-  { icon: 'wallet', title: 'Fintech', text: 'Payments, onboarding and dashboards engineered for trust.' },
-  { icon: 'settings', title: 'Software houses', text: 'Outbound and delivery capacity under your own brand.' },
+  { icon: 'bag', image: ecommerce, alt: 'Clothes hanging on racks in a shop', title: 'E-commerce & retail', text: 'Storefronts, inventory, chat support and abandoned-cart recovery.' },
+  { icon: 'truck', image: logistics, alt: 'Stacked shipping containers and cranes at a port', title: 'Logistics & shipping', text: 'Dispatch, fleet tracking, route planning and customer portals.' },
+  { icon: 'heart', image: healthcare, alt: 'Hands typing on a laptop next to a stethoscope', title: 'Healthcare', text: 'Patient portals, scheduling, reactivation and admin support.' },
+  { icon: 'building', image: hospitality, alt: 'Hotel reception under a gold chandelier', title: 'Hospitality & travel', text: 'Booking systems, guest messaging and front-desk cover.' },
+  { icon: 'wallet', image: fintech, alt: 'A phone held to a card terminal to pay', title: 'Fintech', text: 'Payments, onboarding and dashboards engineered for trust.' },
+  { icon: 'settings', image: software, alt: 'People working at computers in an office in the evening', title: 'Software offices', text: 'Outbound and delivery capacity under your own brand.' },
 ];
 

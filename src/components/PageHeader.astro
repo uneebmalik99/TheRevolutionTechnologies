@@ -1,5 +1,6 @@
 ---
 import BgShapes from './BgShapes.astro';
+import Aurora from './Aurora.astro';
 interface Props { eyebrow?: string; title: string; description?: string }
 const { eyebrow, title, description } = Astro.props;
 const words = title.split(' ');
@@ -10,6 +11,7 @@ const back = 'M0 30C240 70 480 70 720 30S1200 -10 1440 30S1920 70 2160 30S2640 -
 <section class="no-reveal relative isolate overflow-hidden bg-navy-950 text-white">
   <div class="ph-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
   <div class="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 30%,#000 25%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 25%,transparent 70%)" aria-hidden="true"></div>
+  <Aurora network />
   <BgShapes tone="dark" layout="hero" />
   <div class="container-x relative pb-28 pt-16 md:pb-36 md:pt-24">
     {eyebrow && <p style="--d:0ms" class="enter glass mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-400"><span class="art-pulse h-2 w-2 rounded-full bg-gold-400"></span>{eyebrow}</p>}

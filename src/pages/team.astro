@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -16,7 +17,11 @@ const groups = [{ id: 'Leadership', title: 'Leaders guiding the company' }, { id
         <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.filter((m) => m.group === g.id).map((m) => (
             <li class="card card-hover p-6 text-center" data-reveal>
-              <div class="avatar-ring mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-navy-900 font-display text-3xl font-bold text-gold-400" aria-hidden="true">{initials(m.name)}</div>
+              <div class="avatar-ring mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-navy-900 font-display text-3xl font-bold text-gold-400">
+                {m.photo
+                  ? <span class="block h-full w-full overflow-hidden rounded-full"><Image src={m.photo} alt={`Photo of ${m.name}`} width={224} height={224} class="h-full w-full object-cover" /></span>
+                  : <span aria-hidden="true">{initials(m.name)}</span>}
+              </div>
               <h3 class="mt-5 font-display text-lg font-bold">{m.name}</h3>
               <p class="mt-1 text-sm font-semibold text-navy-700">{m.title}</p>
             </li>
@@ -25,5 +30,5 @@ const groups = [{ id: 'Leadership', title: 'Leaders guiding the company' }, { id
       </div>
     </section>
   ))}
-  <div class="pt-16 md:pt-24"><CtaBand title="Want to join us?" text="See our open roles or send us your resume." primary={{ label: 'View careers', href: '/careers/' }} secondary={{ label: 'Contact us', href: '/contact/' }} /></div>
+  <div class="pt-16 md:pt-24"><CtaBand title="Want to join us?" text="See what working here is like, or send us your resume." primary={{ label: 'View careers', href: '/careers/' }} secondary={{ label: 'Contact us', href: '/contact/' }} /></div>
 </Base>

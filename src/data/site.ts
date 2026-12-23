@@ -4,9 +4,8 @@ export const SITE = {
   tagline: 'Technology that moves your business forward',
   description:
     'The Revolution Technologies designs and builds web platforms, mobile apps, AI solutions and custom software for businesses. Delivering digital solutions since 2015 from Rawalpindi, Pakistan.',
-  email: 'info@therevolutiontechnologies.io',
+  email: 'aden@therevolutiontechnologies.tech',
   phones: [
-    { label: '051-611-2452', href: 'tel:+92516112452' },
     { label: '0349-076-4229', href: 'tel:+923490764229' },
   ],
   whatsapp: 'https://wa.me/923490764229',

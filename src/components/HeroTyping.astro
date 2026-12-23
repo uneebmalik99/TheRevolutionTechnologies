@@ -1,0 +1,86 @@
+---
+// Hero headline and intro that type themselves out. The headline types first, then the intro, then the end of the
+// headline is erased and retyped with the next phrase, in a loop. Untyped text keeps its space, so nothing moves.
+// Screen readers get the plain sentences. With reduced motion or without JavaScript the first phrase simply shows.
+interface Props { lead: string; phrases: string[]; intro: string }
+const { lead, phrases, intro } = Astro.props;
+---
+<div data-hero-typing data-lead={lead.length + 1}>
+  <h1 style="--d:80ms" class="enter font-display text-4xl font-extrabold leading-[1.05] !text-white sm:text-5xl xl:text-[3.5rem]">
+    <span class="sr-only">{lead} {phrases[0]}</span>
+    <span class="tw-stack" aria-hidden="true">
+      {phrases.map((phrase, i) => (
+        <span class:list={['tw-line', i === 0 && 'is-active']} data-line><span data-text>{lead} </span><span class="text-gold-400" data-text>{phrase}</span></span>
+      ))}
+    </span>
+  </h1>
+  <p style="--d:160ms" class="enter mt-6 max-w-xl text-lg leading-relaxed text-navy-100">
+    <span class="sr-only">{intro}</span>
+    <span class="tw-line is-active" aria-hidden="true" data-intro><span data-text>{intro}</span></span>
+  </p>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hero-typing]');
+  if (root && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Splits each text into a typed and a not-yet-typed part, with the caret between them.
+    const typer = (line: HTMLElement) => {
+      const parts = Array.from(line.querySelectorAll<HTMLElement>('[data-text]')).map((el) => {
+        const text = el.textContent ?? '';
+        const typed = document.createElement('span'), rest = document.createElement('span');
+        rest.className = 'tw-rest';
+        rest.textContent = text;
+        el.textContent = '';
+        el.appendChild(typed);
+        el.appendChild(rest);
+        return { text, typed, rest };
+      });
+      const caret = document.createElement('span');
+      caret.className = 'tw-caret';
+      const set = (n: number) => {
+        let left = n;
+        parts.forEach((p, i) => {
+          const k = Math.max(0, Math.min(p.text.length, left));
+          p.typed.textContent = p.text.slice(0, k);
+          p.rest.textContent = p.text.slice(k);
+          if (left >= 0 && (left < p.text.length || i === parts.length - 1)) { p.rest.parentNode!.insertBefore(caret, p.rest); left = -1; } else left -= k;
+        });
+      };
+      set(0);
+      line.classList.add('is-ready');
+      return { set, caret, length: parts.reduce((sum, p) => sum + p.text.length, 0) };
+    };
+    const lines = Array.from(root.querySelectorAll<HTMLElement>('[data-line]'));
+    const heads = lines.map(typer);
+    const intro = typer(root.querySelector<HTMLElement>('[data-intro]')!);
+    const lead = Number(root.dataset.lead);
+
+    // Waiting stops while the hero is off screen, so the loop costs nothing further down the page.
+    let visible = true, wake = () => {};
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(root);
+    const wait = async (ms: number) => {
+      await new Promise((r) => setTimeout(r, ms));
+      if (!visible) await new Promise<void>((r) => { wake = r; });
+    };
+    const run = async (t: { set: (n: number) => void }, from: number, to: number, ms: number) => {
+      const dir = to > from ? 1 : -1;
+      for (let n = from; n !== to; ) { n += dir; t.set(n); await wait(ms); }
+    };
+    (async () => {
+      // The headline and the intro type at the same time, so the intro is never left blank.
+      await wait(400);
+      await Promise.all([run(heads[0], 0, heads[0].length, 45), run(intro, 0, intro.length, 12)]);
+      intro.caret.hidden = true;
+      for (let i = 0; heads.length > 1; ) {
+        await wait(2200);
+        await run(heads[i], heads[i].length, lead, 24);
+        const next = (i + 1) % heads.length;
+        heads[next].set(lead);
+        lines[i].classList.remove('is-active');
+        lines[next].classList.add('is-active');
+        i = next;
+        await wait(250);
+        await run(heads[i], lead, heads[i].length, 55);
+      }
+    })();
+  }
+</script>

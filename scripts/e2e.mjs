@@ -109,10 +109,11 @@ await p.goto(BASE + '/faq/');
 const d = p.locator('details').first(); await d.locator('summary').click();
 ok(await d.evaluate((e) => e.open), 'FAQ accordion opens');
 
+// Scrolls are instant: with smooth scrolling a tall page is still travelling when the check runs.
 // Scroll reveal: after scrolling the full page every reveal target must be visible
 for (const r of ['/', '/services/', '/services/automation/', '/portfolio/', '/company/', '/careers/']) {
   await p.goto(BASE + r);
-  await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+  await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 60)); } });
   await p.waitForTimeout(900);
   const hidden = await p.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter((e) => !e.hidden && !e.classList.contains('is-in')).length);
   const n = await p.evaluate(() => document.querySelectorAll('[data-reveal]').length);
@@ -121,10 +122,10 @@ for (const r of ['/', '/services/', '/services/automation/', '/portfolio/', '/co
 // Jump straight to the bottom and back: skipped blocks must still appear
 for (const r of ['/', '/services/development/']) {
   await p.goto(BASE + r);
-  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await p.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
   await p.waitForTimeout(300);
-  await p.evaluate(() => window.scrollTo(0, 0));
-  await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 900) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } });
+  await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 900) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 40)); } });
   await p.waitForTimeout(900);
   const hid = await p.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter((e) => !e.hidden && !e.classList.contains('is-in')).length);
   ok(hid === 0, `fast scroll ${r}: ${hid} blocks stayed hidden`);
@@ -137,6 +138,12 @@ const rp = await rm.newPage(); await rp.goto(BASE + '/services/');
 ok(await rp.evaluate(() => [...document.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1')), 'reduced motion: nothing is hidden');
 
 // Contact form: validation, honest failure without credentials, success path with mocked API
+// The CRM is always replaced here, so test runs never create real entries.
+let crmUp = false; const crmHits = [];
+await p.route('https://trt-crm-2026.vercel.app/**', (r) => {
+  if (r.request().method() === 'POST') crmHits.push(r.request().postDataJSON());
+  return r.fulfill({ status: crmUp ? 200 : 500, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'Content-Type' }, contentType: 'application/json', body: JSON.stringify({ ok: crmUp, persisted: crmUp }) });
+});
 await p.goto(BASE + '/contact/');
 await p.locator('#c-submit').click();
 await p.waitForFunction(() => document.getElementById('c-email-err').textContent.length > 0);
@@ -153,6 +160,12 @@ await p.fill('#c-name', 'Test User'); await p.fill('#c-email', 'test@example.com
 await p.locator('#c-submit').click();
 await p.waitForSelector('#c-status a[href^="mailto:"]');
 ok(/body=Name%3A%20Test%20User/.test(await p.locator('#c-status a').getAttribute('href')), 'static hosting: message is handed to the email app');
+// Same hosting with the CRM working: the enquiry is stored, so the visitor is thanked.
+crmUp = true; crmHits.length = 0;
+await p.fill('#c-name', 'Test User'); await p.fill('#c-email', 'test@example.com'); await p.fill('#c-message', 'This is a test message from QA.');
+await p.locator('#c-submit').click();
+await p.waitForFunction(() => /Thank you/.test(document.getElementById('c-status').textContent));
+ok(crmHits.length === 1 && crmHits[0].email === 'test@example.com' && crmHits[0].source === 'therevolutiontechnologies.tech', 'static hosting: enquiry is saved in the CRM once and the visitor is thanked');
 await p.unroute('**/api/contact/');
 await p.route('**/api/contact/', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
 await p.fill('#c-name', 'Test User'); await p.fill('#c-email', 'test@example.com'); await p.fill('#c-message', 'This is a test message from QA.');

@@ -1,16 +1,38 @@
 ---
 import Icon from './Icon.astro';
 import type { Faq } from '../data/faq';
-interface Props { items: Faq[]; schema?: boolean }
-const { items } = Astro.props;
+interface Props { items: Faq[]; schema?: boolean; flow?: boolean }
+const { items, flow = false } = Astro.props;
 ---
-<div class="divide-y divide-line rounded-2xl border border-line bg-white">
+<div class:list={flow ? ['faq-flow no-reveal'] : ['divide-y divide-line rounded-2xl border border-line bg-white']} data-faq-flow={flow ? '' : undefined}>
   {items.map((f) => (
-    <details class="group px-5 py-1 md:px-6">
+    <details class:list={['group', !flow && 'px-5 py-1 md:px-6']}>
       <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left font-display text-base font-semibold text-navy-900 marker:hidden [&::-webkit-details-marker]:hidden">
-        {f.q}<Icon name="chevron" class="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
+        <span>{f.q}</span><Icon name="chevron" class="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
       </summary>
       <p class="pb-5 pr-8 leading-relaxed">{f.a}</p>
     </details>
   ))}
 </div>
+<script>
+  // On the home page each answer opens in full as it scrolls up into view and closes again as it scrolls back down.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-faq-flow]').forEach((root) => {
+    if (calm) return;
+    const items = Array.from(root.querySelectorAll('details'));
+    // A question the visitor has clicked is left the way they set it.
+    items.forEach((d) => d.querySelector('summary')!.addEventListener('click', () => d.setAttribute('data-touched', '')));
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.72;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      // One pass from the top: opening an answer pushes the later ones down before they are measured.
+      items.forEach((d) => { if (!d.hasAttribute('data-touched')) d.open = atEnd || d.getBoundingClientRect().top < line; });
+    };
+    const later = () => { if (!raf) raf = requestAnimationFrame(update); };
+    window.addEventListener('scroll', later, { passive: true });
+    window.addEventListener('resize', later);
+    update();
+  });
+</script>

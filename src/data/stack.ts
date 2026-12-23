@@ -588,4 +588,3 @@ export function stackFor(slug: string): StackSection[] {
 }
 
 export const stackTotal = new Set(stack.flatMap((s) => s.rows.flatMap((r) => r.items))).size;
-export const homeTicker = ['React', 'Next.js', 'Node.js', 'TypeScript', 'Python', 'Flutter', 'React Native', 'Swift', 'Kotlin', 'AWS', 'Docker', 'PostgreSQL', 'MongoDB', 'GraphQL', 'n8n', 'OpenAI (GPT)', 'Anthropic Claude', 'Shopify'];

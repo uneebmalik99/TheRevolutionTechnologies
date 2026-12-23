@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import BgShapes from './BgShapes.astro';
 import { SITE, NAV } from '../data/site';
 import { pillars } from '../data/services';
-const year = new Date().getFullYear();
+const year = Math.max(2027, new Date().getFullYear()); // 2027 on request; moves on by itself after that
 ---
 <footer class="relative isolate overflow-hidden bg-navy-950 text-white/75 [&_nav_a]:inline-block [&_nav_a]:transition [&_nav_a:hover]:translate-x-1">
   <BgShapes tone="dark" layout="footer" />

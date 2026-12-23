@@ -1,19 +1,21 @@
 ---
 // Horizontal project slider: native scrolling with snap points (touch, trackpad and keyboard work as usual),
 // plus arrow buttons, a progress bar and edge fades. Controls hide when every card fits.
+// With `auto` there are no arrow buttons: the cards drift sideways in an endless loop. It stops on hover,
+// keyboard focus or touch, while off screen, and never starts for visitors who prefer reduced motion.
 import Icon from './Icon.astro';
 import ProjectCard from './ProjectCard.astro';
 import type { Project } from '../data/work';
-interface Props { id: string; label: string; items: Project[] }
-const { id, label, items } = Astro.props;
+interface Props { id: string; label: string; items: Project[]; auto?: boolean }
+const { id, label, items, auto = false } = Astro.props;
 ---
-<div class="slider" data-slider>
+<div class="slider" data-slider data-auto={auto ? '' : undefined}>
   <div class="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
     <div class="min-w-0 flex-1"><slot name="head" /></div>
-    <div class="slider-nav flex items-center gap-2">
-      <button type="button" class="slider-btn" data-prev aria-controls={id} aria-label={`Previous ${label}`}><Icon name="arrow" class="h-5 w-5 rotate-180" /></button>
-      <button type="button" class="slider-btn" data-next aria-controls={id} aria-label={`Next ${label}`}><Icon name="arrow" class="h-5 w-5" /></button>
-    </div>
+      <div class="slider-nav flex items-center gap-2">
+        <button type="button" class="slider-btn" data-prev aria-controls={id} aria-label={`Previous ${label}`}><Icon name="arrow" class="h-5 w-5 rotate-180" /></button>
+        <button type="button" class="slider-btn" data-next aria-controls={id} aria-label={`Next ${label}`}><Icon name="arrow" class="h-5 w-5" /></button>
+      </div>
   </div>
   <div id={id} class="slider-track no-reveal" data-track tabindex="0" role="region" aria-label={label}>
     <ul class="slider-list">
@@ -27,15 +29,24 @@ const { id, label, items } = Astro.props;
   document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]')!;
     const list = track.firstElementChild as HTMLElement;
-    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
-    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
     const bar = root.querySelector<HTMLElement>('[data-bar]')!;
     let raf = 0;
+    let loop = 0; // Width of one full set of cards once auto-scrolling has duplicated them; 0 otherwise.
     const update = () => {
       raf = 0;
+      if (loop) {
+        root.removeAttribute('data-fits');
+        const f = Math.min(1, track.clientWidth / loop);
+        root.setAttribute('data-more-left', ''); root.setAttribute('data-more-right', '');
+        bar.style.width = `${f * 100}%`;
+        bar.style.transform = `translateX(${((track.scrollLeft % loop) / loop / f) * 100}%)`;
+        return;
+      }
       const max = track.scrollWidth - track.clientWidth, x = track.scrollLeft;
       const start = x <= 2, end = x >= max - 2, fits = max <= 2;
-      prev.disabled = start || fits; next.disabled = end || fits;
+      if (prev && next) { prev.disabled = start || fits; next.disabled = end || fits; }
       root.toggleAttribute('data-fits', fits);
       root.toggleAttribute('data-more-left', !start && !fits);
       root.toggleAttribute('data-more-right', !end && !fits);
@@ -52,10 +63,61 @@ const { id, label, items } = Astro.props;
       return Math.max(1, Math.floor((track.clientWidth + 1) / step)) * step;
     };
     const go = (dir: number) => track.scrollBy({ left: dir * page(), behavior: reduce ? 'auto' : 'smooth' });
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
+    prev?.addEventListener('click', () => go(-1));
+    next?.addEventListener('click', () => go(1));
     track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     if ('ResizeObserver' in window) new ResizeObserver(() => update()).observe(track);
     update();
+
+    if (!root.hasAttribute('data-auto') || reduce || list.children.length < 5) return;
+    const originals = Array.from(list.children) as HTMLElement[];
+    const copies = originals.map((li) => {
+      const copy = li.cloneNode(true) as HTMLElement;
+      // Copies are visual only: hidden from screen readers and skipped by the Tab key, but still clickable.
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('a').forEach((a) => (a.tabIndex = -1));
+      copy.querySelectorAll('video').forEach((v) => v.removeAttribute('src'));
+      list.appendChild(copy);
+      copy.querySelectorAll('video').forEach((v) => document.dispatchEvent(new CustomEvent('lazyvideo:add', { detail: v })));
+      return copy;
+    });
+    // Sizes are zero while the section is still skipped by content-visibility; measure again once it is laid out.
+    const measure = () => { loop = Math.max(0, copies[0].offsetLeft - originals[0].offsetLeft); update(); };
+    new ResizeObserver(measure).observe(list);
+    measure();
+    root.setAttribute('data-looping', '');
+
+    const SPEED = 40; // pixels per second
+    let hover = false, focus = false, touch = false, visible = false;
+    let waitUntil = 0, pos = 0, written = -1, last = 0, frame = 0;
+    const hold = () => { waitUntil = performance.now() + 2500; };
+    const tick = (now: number) => {
+      const dt = last ? Math.min(now - last, 50) : 0;
+      last = now;
+      if (!loop) measure();
+      if (loop && !hover && !focus && !touch && now > waitUntil) {
+        // Re-read the position if the visitor scrolled since the last frame.
+        if (Math.abs(track.scrollLeft - written) > 1) pos = track.scrollLeft;
+        pos = (pos + (SPEED * dt) / 1000) % loop;
+        track.scrollLeft = pos;
+        written = track.scrollLeft;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const run = () => {
+      if (visible && !frame) { last = 0; written = -1; frame = requestAnimationFrame(tick); }
+      if (!visible && frame) { cancelAnimationFrame(frame); frame = 0; }
+    };
+    // Only real mouse movement pauses it: a page scrolling under a resting cursor must not.
+    track.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) hover = true; });
+    track.addEventListener('pointerleave', () => { hover = false; });
+    track.addEventListener('focusin', (e) => { focus = (e.target as HTMLElement).matches(':focus-visible'); });
+    track.addEventListener('focusout', () => { focus = false; });
+    track.addEventListener('touchstart', () => { touch = true; }, { passive: true });
+    const release = () => { touch = false; hold(); };
+    track.addEventListener('touchend', release);
+    track.addEventListener('touchcancel', release);
+    track.addEventListener('wheel', () => hold(), { passive: true });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(track);
   });
 </script>

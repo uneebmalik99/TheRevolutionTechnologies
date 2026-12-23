@@ -12,6 +12,7 @@ import { stack, stackTotal } from '../data/stack';
     <BgShapes layout="b" />
     <div class="container-x">
       <ul class="mb-12 flex flex-wrap gap-2">{stack.map((s) => <li><a href={`#${s.id}`} class="inline-flex rounded-full border border-navy-900/15 px-3.5 py-1.5 text-sm font-medium text-navy-800 transition hover:border-navy-900 hover:bg-navy-900 hover:text-white">{s.title}</a></li>)}</ul>
+      <h2 class="sr-only">Tools by area</h2>
       <TechStack sections={stack} />
     </div>
   </section>

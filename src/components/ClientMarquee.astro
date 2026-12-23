@@ -1,0 +1,33 @@
+---
+// Client and project names in one endlessly scrolling row. Hovering pauses it; with reduced motion it is a still,
+// wrapped list. Projects without a logo file get a monogram and their name. To add one, add it to `clients`.
+import { Image } from 'astro:assets';
+import mesob from '../assets/partners/mesob.jpg';
+import afg from '../assets/partners/afg.webp';
+import line3 from '../assets/partners/3line.webp';
+import envoy from '../assets/partners/envoy-continental.png';
+import type { ImageMetadata } from 'astro';
+const clients: { n: string; i?: ImageMetadata; label?: boolean }[] = [
+  { n: 'FIELD' }, { n: 'Mesob Store', i: mesob, label: true }, { n: 'Envoy Continental Hotel', i: envoy }, { n: 'AFG Global Shipping', i: afg },
+  { n: 'Meksova' }, { n: '3Line Shipping', i: line3 }, { n: 'GIGAAA AI' }, { n: 'NXT Flight' }, { n: 'Smile Union' },
+  { n: 'Playdate' }, { n: 'Olfat Export' }, { n: 'Galaxy Shipping' }, { n: 'NextUp Sports AI' }, { n: 'Kreenex' },
+];
+const mono = (n: string) => n.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+---
+<div class="client-row marquee-fade min-w-0 overflow-hidden">
+  <div class="marquee client-track flex w-max py-1">
+    {[0, 1].map((copy) => (
+      <ul class="flex shrink-0 items-center gap-12 pr-12" aria-hidden={copy ? 'true' : undefined}>
+        {clients.map((c) => (
+          <li class="flex shrink-0 items-center">
+            {c.i ? (
+              <span class="flex items-center gap-2.5 whitespace-nowrap"><Image src={c.i} alt={c.label ? '' : c.n} height={48} loading="eager" class="h-12 w-auto max-w-[10rem] rounded-lg object-contain" />{c.label && <span class="font-display text-lg font-bold text-navy-900">{c.n}</span>}</span>
+            ) : (
+              <span class="flex items-center gap-2.5 whitespace-nowrap"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 font-display text-xs font-bold text-gold-400" aria-hidden="true">{mono(c.n)}</span><span class="font-display text-lg font-bold text-navy-900">{c.n}</span></span>
+            )}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>

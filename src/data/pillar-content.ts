@@ -27,6 +27,7 @@ export const pillarContent: Record<string, PillarContent> = {
     ],
     faqs: [
       { q: 'Can you build a SaaS product from scratch?', a: 'Yes. We plan accounts, roles, billing, dashboards and APIs together, release a focused first version, then grow it with real user feedback.' },
+      { q: 'Do you build CMS, LMS and CRM systems?', a: 'Yes. We build content management systems for websites, learning management systems for courses and training, and CRMs for leads and customers. Each is shaped around how your team works and can connect to the tools you already use.' },
       { q: 'Do you build native or cross-platform mobile apps?', a: 'Both. We use Swift and Kotlin for native work and Flutter or React Native when one codebase for iOS and Android makes more sense.' },
       { q: 'Can you redesign and speed up our current website?', a: 'Yes. We rebuild old sites into fast, mobile-first ones and keep your content, URLs and search rankings in mind during the move.' },
     ],

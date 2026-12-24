@@ -373,6 +373,18 @@
      {
       "name": "Web App Development",
       "desc": "dashboards, portals and internal tools"
+     },
+     {
+      "name": "CMS Development",
+      "desc": "edit pages, posts and media without a developer"
+     },
+     {
+      "name": "LMS Development",
+      "desc": "courses, lessons, quizzes and learner progress"
+     },
+     {
+      "name": "CRM Development",
+      "desc": "leads, deals and follow-ups in one pipeline"
      }
     ]
    }

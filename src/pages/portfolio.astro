@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import LazyVideo from '../components/LazyVideo.astro';
 import BgShapes from '../components/BgShapes.astro';
 import ProjectSlider from '../components/ProjectSlider.astro';
-import { projects, featured, categories, inCategory, upwork } from '../data/work';
+import { projectCount, featured, categories, inCategory, upwork } from '../data/work';
 
 // The featured product has its own block, so the sliders leave it out. Categories with no projects are hidden.
 // A project can sit in several categories (for example a web platform with an iOS app).
@@ -17,7 +17,7 @@ const shapes = ['b', 'c', 'a'] as const;
 const noun = (n: number) => (n === 1 ? 'project' : 'projects');
 ---
 <Base title="Portfolio" description="Web platforms, iOS and Android apps and automation workflows built by The Revolution Technologies for clients in shipping, e-commerce, hospitality, finance and more, with live links.">
-  <PageHeader eyebrow="Our work" title="Products we have designed, built and shipped" description={`Web platforms, mobile apps and automation workflows: ${projects.length} projects, with links to every live site and store listing.`} />
+  <PageHeader eyebrow="Our work" title="Products we have designed, built and shipped" description={`Web platforms, mobile apps and automation workflows: ${projectCount} projects, with links to live sites and store listings.`} />
 
   <div>
     <!-- Category navigation: sticks under the header and highlights the category in view. -->
@@ -63,7 +63,7 @@ const noun = (n: number) => (n === 1 ? 'project' : 'projects');
               <div class="flex items-center gap-4">
                 <span class="lift-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={g.icon} class="h-6 w-6" /></span>
                 <div class="min-w-0">
-                  <p class="eyebrow !mb-1">{g.items.length} {noun(g.items.length)}</p>
+                  <p class="eyebrow !mb-1">{g.items.every((x) => x.sample) ? 'Sample previews' : `${g.items.length} ${noun(g.items.length)}`}</p>
                   <h2 id={`h-${g.id}`} class="text-2xl font-bold leading-tight md:text-3xl">{g.title}</h2>
                 </div>
               </div>

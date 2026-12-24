@@ -47,7 +47,7 @@ export interface Pillar {
 export const pillars: Pillar[] = [
   { slug: 'development', title: 'Development', icon: 'code',
     headline: 'Web, mobile, AI and SaaS products',
-    intro: 'Full-stack web applications, mobile apps, AI and machine-learning features and SaaS products, from MVP to full product.',
+    intro: 'Full-stack web applications, mobile apps, CMS, LMS and CRM systems, AI features and SaaS products, from MVP to full product.',
     groups: [...cat('Website Development'), ...cat('App Development'), sub('AI & Automation', 'AI Agents & Industry Systems')] },
   { slug: 'customer-support', title: 'Customer Support', icon: 'headset',
     headline: 'Support teams and call handling, in your name',

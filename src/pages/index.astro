@@ -19,10 +19,10 @@ import { featuredPillars, countItems, totalServices, process } from '../data/ser
 import { stack, stackTotal } from '../data/stack';
 import { pillarContent } from '../data/pillar-content';
 import { homeFaqs } from '../data/faq';
-import { projects, featured, categories, showcaseOrder } from '../data/work';
+import { projects, projectCount, featured, categories, showcaseOrder } from '../data/work';
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 // Projects with a picture or video, apart from the featured one, shown in a slider under it.
-const recent = showcaseOrder(projects.filter((p) => p.slug !== featured.slug && (p.video || p.image)));
+const recent = showcaseOrder(projects.filter((p) => p.slug !== featured.slug && (p.video || p.image || p.preview)));
 const techIcon: Record<string, string> = { web: 'globe', mobile: 'phone', desktop: 'monitor', 'ai-automation': 'cpu', 'lead-generation': 'target', 'support-dispatch': 'headset', 'seo-marketing': 'trending', 'back-office': 'briefcase', infrastructure: 'settings' };
 const span = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2'];
 ---
@@ -103,7 +103,7 @@ const span = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2'
           <h3 class="text-3xl font-bold">{featured.title}</h3>
           <p class="mt-4 leading-relaxed">{featured.description}</p>
           <ul class="mt-5 space-y-2">{featured.highlights.map((h) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-gold-600" />{h}</li>)}</ul>
-          <div class="mt-7 flex flex-wrap gap-3">{featured.href && <a class="btn btn-navy" href={featured.href} target="_blank" rel="noopener noreferrer">View live site <Icon name="external" class="h-4 w-4" /></a>}<a class="btn btn-ghost" href="/portfolio/">All {projects.length} projects</a></div>
+          <div class="mt-7 flex flex-wrap gap-3">{featured.href && <a class="btn btn-navy" href={featured.href} target="_blank" rel="noopener noreferrer">View live site <Icon name="external" class="h-4 w-4" /></a>}<a class="btn btn-ghost" href="/portfolio/">All {projectCount} projects</a></div>
         </div>
       </article>
       <div class="mt-12">

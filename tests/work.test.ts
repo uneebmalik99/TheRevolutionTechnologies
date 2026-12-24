@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { projects, categories, categoriesOf, inCategory, showcaseOrder, featured, type Project } from '../src/data/work';
+import { projects, projectCount, categories, categoriesOf, inCategory, showcaseOrder, featured, type Project } from '../src/data/work';
 
 // These guard the portfolio data, so a new project cannot silently disappear from the sliders.
 describe('portfolio categories', () => {
@@ -35,12 +35,18 @@ describe('portfolio categories', () => {
     for (const x of projects) for (const l of x.links) expect(l.href, `${x.slug}: ${l.label}`).toMatch(/^https?:\/\//);
   });
 
+  it('samples have no links and are not counted as projects', () => {
+    const samples = projects.filter((x) => x.sample);
+    for (const x of samples) expect(x.links, x.slug).toEqual([]);
+    expect(projectCount).toBe(projects.length - samples.length);
+  });
+
   it('inCategory returns each project once, with pictures and videos first', () => {
     for (const c of categories) {
       const list = inCategory(c.id);
       expect(new Set(list.map((x) => x.slug)).size).toBe(list.length);
-      const firstBare = list.findIndex((x) => !x.video && !x.image);
-      if (firstBare >= 0) expect(list.slice(firstBare).every((x) => !x.video && !x.image)).toBe(true);
+      const firstBare = list.findIndex((x) => !x.video && !x.image && !x.preview);
+      if (firstBare >= 0) expect(list.slice(firstBare).every((x) => !x.video && !x.image && !x.preview)).toBe(true);
     }
   });
   it('showcaseOrder keeps the original order within each group', () => {

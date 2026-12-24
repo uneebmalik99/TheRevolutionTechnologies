@@ -25,13 +25,18 @@ export interface Project {
   also?: Category[];
   /** Tools or labels shown as chips beside the platforms, for example 'n8n'. */
   tags?: string[];
+  /** Path of a drawing in public/ shown when there is no real picture yet. */
+  preview?: string;
+  /** Placeholder entry: its card is labelled "Sample preview" and it is left out of the project count. */
+  sample?: boolean;
 }
 
 /** Portfolio categories in display order. Each gets its own slider; empty ones are hidden. To add one, add it here, add its id to `Category`, and tag projects with `also`. */
-export type Category = 'web' | 'mobile' | 'automation';
+export type Category = 'web' | 'mobile' | 'systems' | 'automation';
 export const categories: { id: Category; title: string; text: string; icon: string }[] = [
   { id: 'web', title: 'Web apps', text: 'Booking, finance, shipping and e-commerce platforms, portals and business websites.', icon: 'code' },
   { id: 'mobile', title: 'Mobile apps', text: 'iOS and Android apps on the App Store and Google Play, from logistics and commerce to AI assistants and communities.', icon: 'phone' },
+  { id: 'systems', title: 'CMS, LMS & CRM', text: 'Systems to run your website content, online courses and customer relationships.', icon: 'layers' },
   { id: 'automation', title: 'Automation & AI', text: 'Workflows that connect business tools, and products with AI at their core.', icon: 'zap' },
 ];
 
@@ -73,7 +78,16 @@ export const projects: Project[] = [
   { slug: 'a42-app', title: 'A42 App', platforms: ['Android'], links: [droid('https://play.google.com/store/apps/details?id=com.a42appen')] },
   { slug: 'hotel-guest-journey-automation', title: 'Hotel guest-journey automation', platforms: [], also: ['automation'], tags: ['n8n', 'Example workflow'], links: [],
     description: 'An n8n workflow that moves bookings, guest messages and reminders between hotel systems without manual copying.', image: workflow, imageAlt: 'n8n workflow diagram for a hotel guest journey', fit: 'contain' },
+  // Samples until the real projects arrive. To swap one: put in the real title, description, links and image (or video), then remove `preview` and `sample`.
+  { slug: 'sample-cms', title: 'Content Management System', platforms: [], also: ['systems'], tags: ['CMS', 'Web'], links: [], sample: true, preview: '/media/systems/cms.svg',
+    description: 'Edit pages, blog posts and media, then publish without a developer.', imageAlt: 'Sample CMS screen with a list of pages and their publishing status' },
+  { slug: 'sample-lms', title: 'Learning Management System', platforms: [], also: ['systems'], tags: ['LMS', 'Web'], links: [], sample: true, preview: '/media/systems/lms.svg',
+    description: 'Courses and quizzes, with every learner’s progress in view.', imageAlt: 'Sample LMS screen with a video lesson and course progress' },
+  { slug: 'sample-crm', title: 'Customer Relationship Management', platforms: [], also: ['systems'], tags: ['CRM', 'Web'], links: [], sample: true, preview: '/media/systems/crm.svg',
+    description: 'Leads, deals and follow-ups in one shared pipeline.', imageAlt: 'Sample CRM screen with deals in pipeline columns' },
 ];
+/** Real projects only; use this for any figure shown on the site. */
+export const projectCount = projects.filter((p) => !p.sample).length;
 
 /** The categories a project is listed under, in display order. */
 export const categoriesOf = (p: Project): Category[] => {
@@ -82,8 +96,9 @@ export const categoriesOf = (p: Project): Category[] => {
   if (p.platforms.some((x) => x === 'iOS' || x === 'Android')) set.add('mobile');
   return categories.map((c) => c.id).filter((id) => set.has(id));
 };
+const hasPicture = (p: Project) => Boolean(p.video || p.image || p.preview);
 /** Projects with a picture or video first, otherwise in the order above. */
-export const showcaseOrder = (list: Project[]) => [...list].sort((a, b) => Number(Boolean(b.video || b.image)) - Number(Boolean(a.video || a.image)));
+export const showcaseOrder = (list: Project[]) => [...list].sort((a, b) => Number(hasPicture(b)) - Number(hasPicture(a)));
 export const inCategory = (id: Category) => showcaseOrder(projects.filter((p) => categoriesOf(p).includes(id)));
 
 // FIELD is the featured product. The preview is a placeholder: when the real video and screenshots arrive, set

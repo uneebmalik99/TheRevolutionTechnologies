@@ -1,6 +1,8 @@
 ---
-// Testimonials on a turning wheel: client initials ride a circle clockwise (up the left, down the right) and the
+// Testimonials on a turning wheel: client photos (or initials) ride a circle clockwise (up the left, down the right) and the
 // quote of whoever reaches the top shows in the middle. Without JavaScript it is a plain list of quotes.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import { initials } from '../data/team';
 import { testimonials } from '../data/testimonials';
 const step = 360 / testimonials.length;
@@ -10,14 +12,14 @@ const step = 360 / testimonials.length;
     <div class="wheel-ring" aria-hidden="true"></div>
     <ul class="wheel-people" aria-label="Choose a testimonial">
       {testimonials.map((t, i) => (
-        <li style={`--a:${-i * step}deg`}><button type="button" class="wheel-person" data-person aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Show testimonial from ${t.name}`}>{initials(t.name)}</button></li>
+        <li style={`--a:${-i * step}deg`}><button type="button" class="wheel-person" data-person aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Show testimonial from ${t.name}`}>{t.photo ? <Image src={t.photo} alt="" width={92} height={92} layout="none" /> : initials(t.name)}</button></li>
       ))}
     </ul>
     <div class="wheel-quotes" data-quotes aria-live="polite">
       {testimonials.map((t, i) => (
         <figure class:list={['wheel-quote', i === 0 && 'is-active']} data-quote>
           <blockquote>“{t.quote}”</blockquote>
-          <figcaption><span class="block font-display font-bold text-navy-900">{t.name}</span><span class="block text-xs sm:text-sm">{t.role}</span>{t.source && <a class="wheel-source" href={t.source} target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> for {t.name}, opens in a new tab</span></a>}</figcaption>
+          <figcaption><span class="block font-display font-bold text-navy-900">{t.name}</span><span class="block text-xs sm:text-sm">{t.role}</span>{t.platform?.url && <a class="btn btn-ghost mt-3" href={t.platform.url} target="_blank" rel="noopener noreferrer">Read on {t.platform.name}<Icon name="arrow-up-right" class="h-4 w-4" /><span class="sr-only"> (review by {t.name}, opens in a new tab)</span></a>}</figcaption>
         </figure>
       ))}
     </div>

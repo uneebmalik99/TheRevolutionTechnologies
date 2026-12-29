@@ -13,6 +13,7 @@ import LazyVideo from '../components/LazyVideo.astro';
 import BgShapes from '../components/BgShapes.astro';
 import Aurora from '../components/Aurora.astro';
 import ProjectSlider from '../components/ProjectSlider.astro';
+import ProcessScene from '../components/ProcessScene.astro';
 import TestimonialWheel from '../components/TestimonialWheel.astro';
 import { SITE, STATS } from '../data/site';
 import { featuredPillars, countItems, totalServices, process } from '../data/services';
@@ -136,7 +137,7 @@ const span = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2'
       <div class="no-reveal relative">
       <span class="flow-line" aria-hidden="true"></span>
       <ol class="flow">
-        {process.map((s, i) => <li class="flow-step" style={`--i:${i}`}><span class="flow-node">{s.step}</span><div class="flow-card glass" data-spot><h3 class="font-display text-lg font-bold !text-white">{s.title}</h3><p class="mt-2 text-sm leading-relaxed text-navy-100">{s.text}</p></div></li>)}
+        {process.map((s, i) => <li class="flow-step" style={`--i:${i}`}><span class="flow-node">{s.step}</span><div class="flow-card glass" data-spot><ProcessScene step={i} /><div><h3 class="font-display text-lg font-bold !text-white">{s.title}</h3><p class="mt-2 text-sm leading-relaxed text-navy-100">{s.text}</p></div></div></li>)}
       </ol>
       </div>
     </div>

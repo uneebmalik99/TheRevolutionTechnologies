@@ -463,11 +463,14 @@ main > section:has(.ind) { content-visibility: visible; }
 @media (max-height: 560px) { .ind-card { position: relative; top: 0; height: auto; } .ind { gap: 1rem; } .ind-text { min-height: 20rem; justify-content: flex-end; } }
 
 /* ---------- How we work: animated flow ---------- */
+/* One cycle lights the steps in turn, a quarter each; the scene in a card (ProcessScene.astro) plays with its step. */
+.no-reveal:has(> .flow) { --flow: 12s; }
 .flow { position: relative; display: grid; gap: 1.25rem; }
 .flow-step { position: relative; display: flex; gap: 1rem; }
 .flow-node { position: relative; z-index: 1; display: flex; height: 3rem; width: 3rem; flex-shrink: 0; align-items: center; justify-content: center; border: 2px solid var(--color-gold-400); border-radius: 9999px; background: var(--color-navy-950); color: var(--color-gold-400); font-family: var(--font-display); font-weight: 700; font-size: .875rem; }
 .flow-card { flex: 1; border-radius: 1rem; padding: 1.5rem; }
 .flow-line { display: none; }
+@media (min-width: 640px) and (max-width: 1023px) { .flow-card { display: flex; align-items: center; gap: 1.75rem; } }
 /* Stacked: a short connector from each step to the next one. */
 @media (max-width: 1023px) { .flow-step:not(:last-child)::after { content: ''; position: absolute; left: calc(1.5rem - 1px); top: 3rem; bottom: -1.25rem; width: 2px; background: rgb(255 255 255 / .16); } }
 .flow-line::after { content: ''; position: absolute; left: -4px; top: 0; width: 10px; height: 10px; border-radius: 9999px; background: var(--color-gold-400); box-shadow: 0 0 18px 6px rgb(254 206 60 / .55); }
@@ -478,13 +481,13 @@ main > section:has(.ind) { content-visibility: visible; }
   .flow-line::after { left: 0; top: -4px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .flow-node { animation: flow-node 8s ease infinite; animation-delay: calc(var(--i) * 2s); }
-  .flow-card { animation: flow-card 8s ease infinite; animation-delay: calc(var(--i) * 2s); }
+  .flow-node { animation: flow-node var(--flow) ease infinite; animation-delay: calc(var(--i) * var(--flow) / 4); }
+  .flow-card { animation: flow-card var(--flow) ease infinite; animation-delay: calc(var(--i) * var(--flow) / 4); }
 }
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) { .flow-line::after { animation: flow-right 8s linear infinite; } }
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) { .flow-line::after { animation: flow-right var(--flow) linear infinite; } }
 @keyframes flow-right { 0% { left: 0; opacity: 1; } 75% { left: 100%; opacity: 1; } 85%, 100% { left: 100%; opacity: 0; } }
-@keyframes flow-node { 0%, 22% { background: var(--color-gold-400); color: var(--color-navy-950); scale: 1.15; } 30%, 100% { scale: 1; } }
-@keyframes flow-card { 0%, 22% { translate: 0 -6px; border-color: rgb(254 206 60 / .8); background: rgb(255 255 255 / .16); } 30%, 100% { translate: none; } }
+@keyframes flow-node { 0%, 22% { background: var(--color-gold-400); color: var(--color-navy-950); scale: 1.15; } 25%, 100% { background: var(--color-navy-950); color: var(--color-gold-400); scale: 1; } }
+@keyframes flow-card { 0%, 22% { translate: 0 -6px; border-color: rgb(254 206 60 / .8); background: rgb(255 255 255 / .16); } 27%, 100% { translate: none; border-color: rgb(255 255 255 / .16); background: rgb(255 255 255 / .08); } }
 
 /* ---------- Technology cards ---------- */
 .tech-art { position: relative; display: flex; height: 9rem; align-items: center; justify-content: center; margin: -1.5rem -1.5rem 1.25rem; overflow: hidden; background: radial-gradient(70% 100% at 50% 100%, rgb(30 111 217 / .45), transparent 70%); }

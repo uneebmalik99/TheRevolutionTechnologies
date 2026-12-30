@@ -1,5 +1,61 @@
 [
  {
+  "title": "LMS, Campus & CRM Systems",
+  "subs": [
+   {
+    "title": "Learning Management System (LMS)",
+    "items": [
+     {
+      "name": "LMS Development",
+      "desc": "courses, lessons, quizzes and learner progress"
+     },
+     {
+      "name": "Online Exams & Assignments",
+      "desc": "quizzes, submissions and grading in one place"
+     },
+     {
+      "name": "Student & Teacher Portals",
+      "desc": "classes, materials and results for each login"
+     }
+    ]
+   },
+   {
+    "title": "Campus Management System",
+    "items": [
+     {
+      "name": "College & University Management System",
+      "desc": "departments, programmes, students and staff in one system"
+     },
+     {
+      "name": "Admissions & Enrolment",
+      "desc": "online applications, document checks and registration"
+     },
+     {
+      "name": "Timetable & Attendance",
+      "desc": "class schedules and daily attendance records"
+     },
+     {
+      "name": "Fees & Results Management",
+      "desc": "fee records, exam marks and result cards"
+     }
+    ]
+   },
+   {
+    "title": "Customer Relationship Management (CRM)",
+    "items": [
+     {
+      "name": "CRM Development",
+      "desc": "leads, deals and follow-ups in one pipeline"
+     },
+     {
+      "name": "Admissions CRM",
+      "desc": "student enquiries tracked from first contact to enrolment"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "title": "Lead Generation",
   "subs": [
    {
@@ -377,14 +433,6 @@
      {
       "name": "CMS Development",
       "desc": "edit pages, posts and media without a developer"
-     },
-     {
-      "name": "LMS Development",
-      "desc": "courses, lessons, quizzes and learner progress"
-     },
-     {
-      "name": "CRM Development",
-      "desc": "leads, deals and follow-ups in one pipeline"
      }
     ]
    }

@@ -9,14 +9,14 @@ import BgShapes from '../../components/BgShapes.astro';
 import { pillarContent } from '../../data/pillar-content';
 import { pillars, countItems, totalServices, catalogue, anchor, process } from '../../data/services';
 ---
-<Base title="Services" description={`Development, customer support, social media marketing and SEO, automation, e-commerce, lead generation and back-office services: ${totalServices} services from The Revolution Technologies.`}>
+<Base title="Services" description={`LMS, campus management and CRM systems, development, customer support, social media marketing and SEO, automation, e-commerce, lead generation and back-office services: ${totalServices} services from The Revolution Technologies.`}>
   <PageHeader eyebrow="Our services" title="Everything your business needs, from one team" description={`${totalServices} services in ${catalogue.length} categories. Start with a headline area or browse the full catalogue below.`} />
   <section class="section relative isolate">
     <BgShapes layout="a" />
     <div class="container-x">
       <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {pillars.map((p) => (
-          <li data-reveal>
+        {pillars.map((p, i) => (
+          <li data-reveal class:list={[i === 0 && 'lg:col-span-2']}>
             <a href={`/services/${p.slug}/`} class="card card-hover spot group relative flex h-full flex-col overflow-hidden p-7">
               <Illustration art={pillarContent[p.slug].art} class="pointer-events-none absolute -bottom-8 -right-10 w-56 opacity-[0.18] transition duration-500 group-hover:scale-105 group-hover:opacity-35" />
               <span class="relative mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={p.icon} class="h-6 w-6" /></span>

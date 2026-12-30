@@ -1,5 +1,5 @@
 export interface PillarContent {
-  art: 'dev' | 'support' | 'marketing' | 'automation' | 'ecommerce' | 'leads' | 'backoffice';
+  art: 'education' | 'dev' | 'support' | 'marketing' | 'automation' | 'ecommerce' | 'leads' | 'backoffice';
   lead: string;
   forWho: string[];
   benefits: { title: string; text: string; icon: string }[];
@@ -9,6 +9,29 @@ export interface PillarContent {
 
 /** Written service copy. It describes how we work; it makes no unverifiable performance claims. */
 export const pillarContent: Record<string, PillarContent> = {
+  'lms-campus-crm': {
+    art: 'education',
+    lead: 'We build the systems a college, university or training business runs on. Teaching happens in the learning management system, admissions, timetables, fees and results live in the campus management system, and the CRM follows every enquiry. Take one of them, or connect all three so information is entered once.',
+    forWho: ['Colleges and universities replacing paper files and spreadsheets', 'Schools, academies and training companies that teach online or in class', 'Businesses that need a CRM shaped around their own sales and follow-up process'],
+    benefits: [
+      { icon: 'book', title: 'Teaching in one place', text: 'Courses, lessons, assignments, quizzes and progress for every class, on a computer or a phone.' },
+      { icon: 'building', title: 'The whole campus connected', text: 'Admissions, enrolment, timetables, attendance, fees and results share the same student record.' },
+      { icon: 'users', title: 'The right view for each person', text: 'Students, teachers, office staff and management each sign in to what they need, and nothing more.' },
+      { icon: 'target', title: 'No enquiry forgotten', text: 'The CRM shows who asked, who is following up and what happens next, for students or customers.' },
+    ],
+    steps: [
+      { title: 'Map how you work', text: 'We go through your departments, roles, forms and reports, and agree what the first release must cover.' },
+      { title: 'Design the screens', text: 'You review clickable screens for students, teachers and staff before we build.' },
+      { title: 'Build and move data', text: 'We build module by module, and bring over existing student or customer records.' },
+      { title: 'Train and support', text: 'We train your team, go live in stages and keep improving the system with you.' },
+    ],
+    faqs: [
+      { q: 'What is the difference between an LMS and a campus management system?', a: 'An LMS is for teaching: courses, lessons, assignments, quizzes and progress. A campus management system runs the institution around it: admissions, enrolment, timetables, attendance, fees and results. They can be separate or work as one.' },
+      { q: 'Can we start with one part and add more later?', a: 'Yes. Begin with the part that costs you the most time, such as admissions or online courses. We plan the data so that other modules can be added later.' },
+      { q: 'Can you move our existing records?', a: 'Yes. We can import records from spreadsheets or from an older system that allows an export, and check them with your team before going live.' },
+      { q: 'Do you build a CRM for businesses outside education?', a: 'Yes. We build CRMs for leads, deals and follow-ups in any business, and connect them to your website forms, email and other tools.' },
+    ],
+  },
   development: {
     art: 'dev',
     lead: 'We design and build the software your business runs on: customer-facing websites, internal web apps, SaaS products and mobile apps for iOS and Android. One team owns the product from first sketch to store listing, so decisions about design, data and infrastructure stay consistent.',

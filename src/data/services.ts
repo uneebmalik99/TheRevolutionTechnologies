@@ -45,9 +45,13 @@ export interface Pillar {
  * (catalogue.json, from the company's category tree), so nothing is written twice.
  */
 export const pillars: Pillar[] = [
+  { slug: 'lms-campus-crm', title: 'LMS, Campus & CRM', icon: 'graduation',
+    headline: 'Systems for colleges, universities and growing teams',
+    intro: 'Learning management systems for courses and exams, campus management for colleges and universities, and CRMs that keep every enquiry and follow-up in one place.',
+    groups: cat('LMS, Campus & CRM Systems') },
   { slug: 'development', title: 'Development', icon: 'code',
     headline: 'Web, mobile, AI and SaaS products',
-    intro: 'Full-stack web applications, mobile apps, CMS, LMS and CRM systems, AI features and SaaS products, from MVP to full product.',
+    intro: 'Full-stack web applications, mobile apps, CMS websites, AI features and SaaS products, from MVP to full product.',
     groups: [...cat('Website Development'), ...cat('App Development'), sub('AI & Automation', 'AI Agents & Industry Systems')] },
   { slug: 'customer-support', title: 'Customer Support', icon: 'headset',
     headline: 'Support teams and call handling, in your name',
@@ -79,7 +83,7 @@ export const pillars: Pillar[] = [
     groups: cat('Back Office & Specialist Services') },
 ];
 
-export const featuredPillars = pillars.slice(0, 5);
+export const featuredPillars = pillars.slice(0, 6);
 export const countItems = (p: Pillar) => p.groups.reduce((n, g) => n + g.items.length, 0);
 
 export const process = [

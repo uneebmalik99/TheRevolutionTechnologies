@@ -571,6 +571,7 @@ export const stack: StackSection[] = [
 
 /** Which stack rows each service page shows. `rows` omitted = every row of the section. */
 export const pillarStack: Record<string, { section: string; rows?: string[] }[]> = {
+  'lms-campus-crm': [{ section: 'web' }, { section: 'infrastructure', rows: ['Cloud', 'Containers & CI/CD'] }],
   development: [{ section: 'web' }, { section: 'mobile' }, { section: 'desktop' }, { section: 'infrastructure', rows: ['Cloud', 'Containers & CI/CD', 'Version Control'] }],
   'customer-support': [{ section: 'support-dispatch' }],
   'social-media-marketing': [{ section: 'seo-marketing' }],

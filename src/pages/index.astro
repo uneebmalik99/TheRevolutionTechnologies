@@ -25,7 +25,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 // Projects with a picture or video, apart from the featured one, shown in a slider under it.
 const recent = showcaseOrder(projects.filter((p) => p.slug !== featured.slug && (p.video || p.image || p.preview)));
 const techIcon: Record<string, string> = { web: 'globe', mobile: 'phone', desktop: 'monitor', 'ai-automation': 'cpu', 'lead-generation': 'target', 'support-dispatch': 'headset', 'seo-marketing': 'trending', 'back-office': 'briefcase', infrastructure: 'settings' };
-const span = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2'];
+const span = ['lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2'];
 ---
 <Base title="Software, Automation & Customer Support Company" schema={[faqSchema]}>
   <span class="open-sweep" aria-hidden="true"></span>
@@ -72,18 +72,18 @@ const span = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2'
   <section class="section relative isolate bg-navy-50" id="services">
     <BgShapes layout="a" />
     <div class="container-x">
-      <SectionHead eyebrow="What we do" title="Five ways we grow your business" text={`${totalServices} services across development, support, marketing, automation and e-commerce. Pick one or combine them in a single team.`} />
+      <SectionHead eyebrow="What we do" title="Six ways we grow your business" text={`${totalServices} services across LMS, campus and CRM systems, development, support, marketing, automation and e-commerce. Pick one or combine them in a single team.`} />
       <ul class="grid gap-5 lg:grid-cols-6">
         {featuredPillars.map((p, i) => (
           <li class={span[i]}>
-            <a href={`/services/${p.slug}/`} class:list={['spot group relative flex h-full min-h-[18rem] flex-col overflow-hidden rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lift', i < 2 ? 'border-navy-900 bg-navy-900 text-white' : 'border-line bg-white']}>
-              <Illustration art={pillarContent[p.slug].art} class:list={['pointer-events-none absolute -bottom-8 -right-10 w-56 transition duration-500 group-hover:scale-105', i < 2 ? 'opacity-90' : 'opacity-[0.13] group-hover:opacity-30']} />
-              <span class:list={['fx-ico relative mb-5 flex h-12 w-12 items-center justify-center rounded-xl', i < 2 ? 'bg-gold-400 text-navy-950' : 'bg-navy-900 text-gold-400']}><Icon name={p.icon} class="h-6 w-6" /></span>
+            <a href={`/services/${p.slug}/`} class:list={['spot group relative flex h-full min-h-[18rem] flex-col overflow-hidden rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lift', i < 3 ? 'border-navy-900 bg-navy-900 text-white' : 'border-line bg-white']}>
+              <Illustration art={pillarContent[p.slug].art} class:list={['pointer-events-none absolute -bottom-8 -right-10 w-56 transition duration-500 group-hover:scale-105', i === 0 && 'lg:-bottom-14 lg:right-10 lg:w-[30rem]', i < 3 ? 'opacity-90' : 'opacity-[0.13] group-hover:opacity-30']} />
+              <span class:list={['fx-ico relative mb-5 flex h-12 w-12 items-center justify-center rounded-xl', i < 3 ? 'bg-gold-400 text-navy-950' : 'bg-navy-900 text-gold-400']}><Icon name={p.icon} class="h-6 w-6" /></span>
               {p.slug === 'development' && <span class="absolute right-7 top-7 flex h-12 w-12 items-center justify-center rounded-xl bg-gold-400 text-navy-950" title="Mobile apps"><Icon name="phone" class="h-6 w-6" label="Mobile apps" /></span>}
-              <h3 class:list={['relative font-display text-2xl font-bold', i < 2 && '!text-white']}>{p.title}</h3>
-              <p class:list={['relative mt-1 text-sm font-semibold', i < 2 ? 'text-gold-400' : 'text-navy-700']}>{p.headline}</p>
-              <p class:list={['relative mt-3 max-w-sm flex-1 leading-relaxed', i < 2 ? 'text-navy-100' : '']}>{p.intro}</p>
-              <span class:list={['relative mt-6 inline-flex items-center gap-2 text-sm font-semibold', i < 2 ? 'text-white' : 'text-navy-900']}>{countItems(p)} services <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+              <h3 class:list={['relative font-display text-2xl font-bold', i < 3 && '!text-white']}>{p.title}</h3>
+              <p class:list={['relative mt-1 text-sm font-semibold', i < 3 ? 'text-gold-400' : 'text-navy-700']}>{p.headline}</p>
+              <p class:list={['relative mt-3 flex-1 leading-relaxed', i === 0 ? 'max-w-xl' : 'max-w-sm', i < 3 ? 'text-navy-100' : '']}>{p.intro}</p>
+              <span class:list={['relative mt-6 inline-flex items-center gap-2 text-sm font-semibold', i < 3 ? 'text-white' : 'text-navy-900']}>{countItems(p)} services <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
             </a>
           </li>
         ))}

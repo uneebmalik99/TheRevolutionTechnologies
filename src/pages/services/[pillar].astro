@@ -22,6 +22,8 @@ const c = pillarContent[p.slug];
 const techSections = stackFor(p.slug);
 const mockKind: Record<string, 'support' | 'marketing' | 'ecommerce' | 'leads' | 'backoffice'> = { 'customer-support': 'support', 'social-media-marketing': 'marketing', ecommerce: 'ecommerce', 'lead-generation': 'leads', 'back-office': 'backoffice' };
 const names = p.groups.flatMap((g) => g.items.map((i) => i.name));
+/** Lower case for use inside a sentence, keeping short forms such as LMS, CRM and SEO. */
+const lowerTitle = p.title.split(' ').map((w) => (/^[A-Z]{2,}\W*$/.test(w) ? w : w.toLowerCase())).join(' ');
 const others = pillars.filter((x) => x.slug !== p.slug);
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const schema = [faqSchema, { '@context': 'https://schema.org', '@type': 'Service', name: p.title, description: p.intro, provider: { '@type': 'Organization', name: 'The Revolution Technologies' },
@@ -45,6 +47,8 @@ const schema = [faqSchema, { '@context': 'https://schema.org', '@type': 'Service
         <div class="open-visual relative">
           {p.slug === 'development'
             ? <div class="relative"><div class="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-gold-400/25 via-transparent to-blue-500/30 blur-2xl" aria-hidden="true"></div><div class="px-tilt relative overflow-hidden rounded-2xl border border-white/15 bg-navy-950 shadow-lift"><div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5"><span class="h-2.5 w-2.5 rounded-full bg-gold-400"></span><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span><span class="h-2.5 w-2.5 rounded-full bg-white/60"></span></div><LazyVideo src="/media/full-stack.mp4" poster="/media/full-stack.jpg" class="w-full" ratio="16 / 9" /></div></div>
+            : p.slug === 'lms-campus-crm'
+            ? <figure class="px-tilt overflow-hidden rounded-2xl border border-white/15 bg-navy-950 shadow-lift"><img src="/media/systems/lms.svg" alt="Sample LMS screen with a video lesson and course progress" width="800" height="600" class="h-auto w-full" /><figcaption class="border-t border-white/10 px-4 py-2.5 text-center text-xs text-navy-100">Sample preview of an LMS screen</figcaption></figure>
             : <ServiceMock kind={mockKind[p.slug]} />}
         </div>
       </div>
@@ -131,5 +135,5 @@ const schema = [faqSchema, { '@context': 'https://schema.org', '@type': 'Service
       <ul class="flex flex-wrap gap-3">{others.map((o) => <li><a href={`/services/${o.slug}/`} class="btn btn-ghost bg-white"><Icon name={o.icon} class="h-4 w-4" />{o.title}</a></li>)}</ul>
     </div>
   </section>
-  <div class="pt-16 md:pt-24"><CtaBand title={`Talk to us about ${p.title.toLowerCase()}`} /></div>
+  <div class="pt-16 md:pt-24"><CtaBand title={`Talk to us about ${lowerTitle}`} /></div>
 </Base>

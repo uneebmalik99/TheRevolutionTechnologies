@@ -1,6 +1,6 @@
 ---
 // Original vector illustrations, one per service area. Decorative.
-interface Props { art: 'dev' | 'support' | 'marketing' | 'automation' | 'ecommerce' | 'leads' | 'backoffice'; class?: string }
+interface Props { art: 'education' | 'dev' | 'support' | 'marketing' | 'automation' | 'ecommerce' | 'leads' | 'backoffice'; class?: string }
 const { art, class: cls = '' } = Astro.props;
 ---
 <svg viewBox="0 0 520 400" class:list={['illo', cls]} fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -9,6 +9,17 @@ const { art, class: cls = '' } = Astro.props;
   </defs>
   <circle cx="260" cy="200" r="170" fill="#fece3c" opacity=".08" class="art-pulse"/>
   <circle cx="260" cy="200" r="120" stroke="#fece3c" stroke-opacity=".25" stroke-dasharray="4 8"/>
+  {art === 'education' && (<g>
+    <g class="art-float">
+      <rect x="60" y="130" width="270" height="190" rx="16" fill="#0c3d6b"/><rect x="60" y="130" width="270" height="34" rx="16" fill="#051b33"/>
+      <circle cx="84" cy="147" r="5" fill="#fece3c"/><circle cx="102" cy="147" r="5" fill="#1e6fd9"/><circle cx="120" cy="147" r="5" fill="#dbe7f3"/>
+      {[186, 228, 270].map((y, i) => (<g><rect x="84" y={y} width="28" height="28" rx="8" fill={i === 1 ? '#1e6fd9' : '#fece3c'}/><rect x="126" y={y + 9} width="176" height="10" rx="5" fill="#dbe7f3" opacity=".25"/><rect x="126" y={y + 9} width={[150, 104, 62][i]} height="10" rx="5" fill="#dbe7f3"/></g>))}
+    </g>
+    <g class="art-float-b">
+      <path d="M322 128v44c0 20 76 20 76 0v-44" fill="#1e6fd9"/><path d="M360 66 462 112 360 158 258 112Z" fill="#fece3c"/><path d="M360 112l78 12v52" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="438" cy="184" r="9" fill="#fff"/>
+      <rect x="350" y="222" width="112" height="98" rx="16" fill="#fff"/><circle cx="406" cy="254" r="15" fill="#082e53"/><path d="M378 300a28 28 0 0 1 56 0Z" fill="#082e53"/>
+    </g>
+  </g>)}
   {art === 'dev' && (<g>
     <g class="art-float">
       <rect x="60" y="70" width="320" height="220" rx="16" fill="#0c3d6b"/>

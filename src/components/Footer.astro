@@ -37,7 +37,7 @@ const year = Math.max(2027, new Date().getFullYear()); // 2027 on request; moves
       <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Get in touch</h2>
       <ul class="space-y-4 text-sm">
         <li class="flex gap-3"><Icon name="pin" class="mt-0.5 h-5 w-5 shrink-0 text-gold-400" /><span>{SITE.address}</span></li>
-        <li class="flex gap-3"><Icon name="mail" class="mt-0.5 h-5 w-5 shrink-0 text-gold-400" /><a class="break-all hover:text-gold-400" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li class="flex gap-3"><Icon name="mail" class="mt-0.5 h-5 w-5 shrink-0 text-gold-400" /><span class="flex flex-col">{SITE.footerEmails.map((e) => <a class="break-all hover:text-gold-400" href={`mailto:${e}`}>{e}</a>)}</span></li>
         <li class="flex gap-3"><Icon name="call" class="mt-0.5 h-5 w-5 shrink-0 text-gold-400" /><span class="flex flex-col">{SITE.phones.map((p) => <a class="hover:text-gold-400" href={p.href}>{p.label}</a>)}</span></li>
       </ul>
     </div>

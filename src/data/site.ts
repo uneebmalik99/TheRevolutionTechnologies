@@ -5,6 +5,8 @@ export const SITE = {
   description:
     'The Revolution Technologies designs and builds web platforms, mobile apps, AI solutions and custom software for businesses. Delivering digital solutions since 2015 from Rawalpindi, Pakistan.',
   email: 'aden@therevolutiontechnologies.tech',
+  /** Addresses listed in the footer; `email` stays the main one. */
+  footerEmails: ['aden@therevolutiontechnologies.tech', 'uneeb@therevolutiontechnologies.tech'],
   phones: [
     { label: '0349-076-4229', href: 'tel:+923490764229' },
   ],
